@@ -360,7 +360,16 @@
   </details>
   <details>
     <summary>寫入後再量一次 <span class="tag verified">已實測</span></summary>
-    <p>0.50 m 的讀數會跟著 No. 12、No. 13 的改動一起變，只做一輪 No. 11 可能差很多。再量一次，調整值是 <code>00</code>（或 <code>01</code>、<code>FF</code>）就算到位。</p>
+    <p>0.50 m 的讀數會跟著 No. 12、No. 13 的改動一起變，只做一輪 No. 11 可能差很多。遠距離也會：只改 No. 12 和 No. 14，沒動的 No. 13 在 2.00 m 的讀數掉了約 4 階。</p>
+    <p>所以每次寫入後四個距離都要重量，調整值是 <code>00</code>（或 <code>01</code>、<code>FF</code>）就算到位。</p>
+  </details>
+  <details>
+    <summary>同樣的值，讀數會浮動 <span class="tag verified">已實測</span></summary>
+    <p>No. 12 同樣是 <code>EB</code>，兩次量測在 1.00 m 讀到 <code>72EX</code> 和 <code>732X</code>，差約 4 階；0.50 m 單次讀數就在 <code>5477</code>–<code>549F</code> 之間跳。反覆幾輪仍差 1–2 階，多半是量測浮動，可以停手。</p>
+  </details>
+  <details>
+    <summary>來回過頭時取中間值 <span class="tag verified">已實測</span></summary>
+    <p>No. 14 寫 <code>EF</code> 時 2.95 m 低約 4 階，改成 <code>EB</code> 變成高約 4 階：只降 4 階，讀數卻升了 8 階。照公式再算只會在兩個值之間來回，改取中間的 <code>ED</code>。</p>
   </details>
   <details>
     <summary>讀數在跳，或出現 FFFF <span class="tag inferred">推論</span></summary>
@@ -382,20 +391,23 @@
 
 <section id="case" aria-labelledby="case-h">
   <h2 id="case-h">實例</h2>
-  <p class="sub">一台對焦偏前的 G2，調了被動 AF 的三個距離，前後量了幾輪。表中是「項目的值 · 讀數」。</p>
+  <p class="sub">一台對焦偏前的 G2，被動 AF 分兩次調整。表中是「項目的值 · 讀數」，最後一欄只有值。</p>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>項目</th><th class="num">調整前</th><th class="num">調整後</th><th class="num">基準值</th></tr></thead>
+      <thead><tr><th>項目</th><th class="num">調整前</th><th class="num">第一次</th><th class="num">最後</th></tr></thead>
       <tbody>
-        <tr><td>No. 11<br><span class="ref">0.50 m</span></td><td class="num">EF · 521F</td><td class="num">EC · 547X</td><td class="num">5477</td></tr>
-        <tr><td>No. 12<br><span class="ref">1.00 m</span></td><td class="num">FA · 71F1</td><td class="num">EB · 72EX</td><td class="num">72EE</td></tr>
-        <tr><td>No. 13<br><span class="ref">2.00 m</span></td><td class="num">F5 · 80B1</td><td class="num">E8 · 81BX</td><td class="num">81A2</td></tr>
+        <tr><td>No. 11<br><span class="ref">0.50 m</span></td><td class="num">EF · 521F</td><td class="num">EC · 547X</td><td class="num">F0</td></tr>
+        <tr><td>No. 12<br><span class="ref">1.00 m</span></td><td class="num">FA · 71F1</td><td class="num">EB · 72EX</td><td class="num">ED</td></tr>
+        <tr><td>No. 13<br><span class="ref">2.00 m</span></td><td class="num">F5 · 80B1</td><td class="num">E8 · 81BX</td><td class="num">EE</td></tr>
+        <tr><td>No. 14<br><span class="ref">2.95 m</span></td><td class="num">F5 · 85FX</td><td class="num">沒調</td><td class="num">ED</td></tr>
       </tbody>
     </table>
   </div>
   <ul>
-    <li>No. 11 第一輪寫成 <code>C9</code>（<code>EF</code> + <code>DA</code>），0.50 m 的讀數衝到 <code>56A8</code>，重量後修正為 <code>EC</code>。</li>
-    <li>主動 AF 和 2.95 m 沒有調。調整後實拍正常。</li>
+    <li>第一次：No. 11 先寫成 <code>C9</code>（<code>EF</code> + <code>DA</code>），0.50 m 的讀數衝到 <code>56A8</code>，重量後修正為 <code>EC</code>。</li>
+    <li>之後重量：No. 12、No. 13 的值沒變，1.00 m 卻讀到 <code>732X</code>、2.00 m 讀到 <code>822X</code>，沒調過的 2.95 m 是 <code>85FX</code>。</li>
+    <li>第二次：四個距離一起調，來回了四輪。No. 12 寫 <code>EE</code> 偏低、<code>EC</code> 偏高，No. 14 寫 <code>EF</code> 偏低、<code>EB</code> 偏高，最後取中間值後停手。</li>
+    <li>主動 AF 沒有調。</li>
   </ul>
 </section>
 
