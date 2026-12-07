@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contax G2 AF 校正筆記</title>
+<meta name="description" content="Contax G2 被動／主動 AF 校正的實作步驟、目標值與十六進位計算器。非官方整理。">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --surface: #f3f3f1;
+    --card: #ffffff;
+    --content: #1b1c1e;
+    --secondary: #585b62;
+    --hairline: #d8d8d4;
+    --accent: #0a5cad;
+    --ok: #176b35;
+    --warn: #8a4f00;
+    --warn-bg: #fff6e5;
+    --ok-bg: #eaf6ee;
+    --lcd-bg: #c6cfb9;
+    --lcd-ink: #1c2419;
+    --lcd-ghost: rgba(28, 36, 25, 0.09);
+    --field: #ffffff;
+    --radius: 14px;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #131415;
+      --card: #1c1d1f;
+      --content: #f1f1ef;
+      --secondary: #a6a9b0;
+      --hairline: #313337;
+      --accent: #79b8ff;
+      --ok: #6fd08c;
+      --warn: #f0b35a;
+      --warn-bg: #2b2212;
+      --ok-bg: #14261a;
+      --lcd-bg: #b4bea6;
+      --lcd-ink: #161d14;
+      --lcd-ghost: rgba(22, 29, 20, 0.1);
+      --field: #131415;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--content);
+    font: 17px/1.65 var(--sans);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* 頁首 */
+  header.hero { padding: 56px 0 28px; }
+  .eyebrow { color: var(--secondary); font-size: 15px; margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { font-size: 19px; color: var(--secondary); margin: 0 0 28px; max-width: 34em; }
+  .lcd {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--lcd-bg); color: var(--lcd-ink);
+    border-radius: 10px; padding: 12px 16px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.28);
+  }
+  .lcd svg { display: block; height: 34px; width: auto; }
+  .lcd .seg-on { fill: var(--lcd-ink); }
+  .lcd .seg-off { fill: var(--lcd-ghost); }
+  .lcd-tag { font: 600 12px/1 var(--sans); letter-spacing: 0.06em; opacity: 0.75; }
+  .hero-lcd { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-lcd p { margin: 0; color: var(--secondary); font-size: 15px; }
+
+  nav.toc { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 6px 0; margin: 8px 0 0; }
+  nav.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+  nav.toc a { display: inline-block; padding: 10px 0; min-height: 44px; font-size: 16px; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 27px; line-height: 1.25; margin: 0 0 14px; font-weight: 700; }
+  h3 { font-size: 19px; margin: 28px 0 8px; font-weight: 650; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+  code, .hex { font-family: var(--mono); font-size: 0.94em; background: color-mix(in srgb, var(--content) 7%, transparent); padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .muted { color: var(--secondary); }
+  .small { font-size: 15px; }
+
+  .note {
+    background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    border-radius: var(--radius); padding: 16px 18px; margin: 18px 0;
+  }
+  .note strong:first-child { color: var(--warn); }
+  .note ul { margin: 8px 0 0; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
+  .tag.verified { color: var(--ok); }
+  .tag.inferred { color: var(--warn); }
+
+  /* 表格 */
+  .table-scroll { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 600; font-size: 14px; color: var(--secondary); white-space: nowrap; }
+  td.num, th.num { font-family: var(--mono); white-space: nowrap; }
+
+  /* 計算器 */
+  .calc { background: var(--card); border: 1px solid var(--hairline); border-radius: 20px; padding: 20px; margin: 18px 0 14px; }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: color-mix(in srgb, var(--content) 8%, transparent); border-radius: 12px; padding: 4px; margin: 0 0 6px; border: 0; }
+  .segmented legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .segmented label { position: relative; text-align: center; }
+  .segmented input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .segmented span { display: block; padding: 10px 8px; min-height: 44px; border-radius: 9px; font-weight: 600; font-size: 16px; color: var(--secondary); }
+  .segmented input:checked + span { background: var(--card); color: var(--content); box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
+  .segmented input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .calc-hint { font-size: 15px; color: var(--secondary); margin: 10px 2px 4px; }
+  .row .calc-hint { margin: 0 0 10px; }
+
+  .row { border-top: 1px solid var(--hairline); padding: 18px 0 16px; }
+  .row-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .row-step { font: 600 13px/1 var(--sans); color: var(--secondary); border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 9px; }
+  .row-dist { font-size: 20px; font-weight: 700; }
+  .row-meta { color: var(--secondary); font-size: 15px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field label { display: block; font-size: 14px; color: var(--secondary); margin-bottom: 4px; }
+  .field input {
+    width: 100%; min-height: 48px; padding: 8px 12px;
+    font: 600 20px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--content); background: var(--field);
+    border: 1.5px solid var(--hairline); border-radius: 10px;
+  }
+  .field input::placeholder { color: color-mix(in srgb, var(--secondary) 60%, transparent); font-weight: 400; }
+  .field input[aria-invalid="true"] { border-color: var(--warn); }
+  .result { margin-top: 12px; min-height: 28px; }
+  .result-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .result .lcd { padding: 8px 12px; }
+  .result .lcd svg { height: 26px; }
+  .result-text { font-size: 17px; }
+  .result-text b { font-family: var(--mono); font-size: 20px; }
+  .result-sub { font-size: 15px; color: var(--secondary); margin: 6px 0 0; }
+  .msg { font-size: 15px; margin: 0; }
+  .msg.warn { color: var(--warn); }
+  .msg.ok { color: var(--ok); }
+  .calc-actions { display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--hairline); padding-top: 16px; }
+  button {
+    font: 600 16px/1 var(--sans); min-height: 44px; padding: 0 18px; border-radius: 11px; cursor: pointer;
+    background: transparent; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  button:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 4px 44px; margin-bottom: 14px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--content); color: var(--surface);
+    font: 700 15px/30px var(--sans); text-align: center;
+  }
+  details { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 4px 16px; margin: 0 0 12px; }
+  summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  details[open] summary { border-bottom: 1px solid var(--hairline); margin-bottom: 12px; }
+
+  footer { margin-top: 48px; padding: 28px 0 56px; border-top: 1px solid var(--hairline); color: var(--secondary); font-size: 15px; }
+
+  @media (max-width: 420px) {
+    .calc { padding: 16px; border-radius: 16px; }
+    th, td { padding: 10px 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">底片機維修筆記 · 非官方整理</p>
+  <h1>Contax G2 AF 校正筆記</h1>
+  <p class="lede">把維修手冊裡的十六進位算法，整理成照著做就能完成的步驟，外加一個幫你算存值的計算器。</p>
+  <div class="hero-lcd">
+    <div class="lcd" role="img" aria-label="主 LCD 顯示範例：項目 1A，讀數 54AF">
+      <span class="lcd-tag">1A</span>
+      <span data-seg="54AF"></span>
+    </div>
+    <p>調整模式下，主 LCD 會像這樣顯示四位十六進位讀數。</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="本頁內容">
+  <ul>
+    <li><a href="#calc">計算器</a></li>
+    <li><a href="#flow">步驟</a></li>
+    <li><a href="#targets">目標值</a></li>
+    <li><a href="#field">實測心得</a></li>
+    <li><a href="#case">實例</a></li>
+    <li><a href="#errata">手冊勘誤</a></li>
+  </ul>
+</nav>
+
+<div class="note" role="note">
+  <strong>動手之前請先讀這段。</strong>
+  <ul>
+    <li>這是個人實作筆記，不是原廠文件。寫錯 EEPROM 會讓對焦變差，請自行評估風險。</li>
+    <li>本頁<strong>沒有</strong>說明如何進入「手動調整模式」，那在維修手冊的其他章節。</li>
+    <li>「實測心得」只在一台 G2 上驗證過，你的機身可能不同。每個項目的原始值請先抄下來。</li>
+    <li>如果相機實際拍照對焦是準的，就不要調。</li>
+  </ul>
+</div>
+
+<section id="calc" aria-labelledby="calc-h">
+  <h2 id="calc-h">存值計算器</h2>
+  <p>輸入主 LCD 上的讀數，以及該項目目前的存值，就會算出應該寫入的新值。全新未調整的機身，存值留空即可（視為 <code>00</code>）。</p>
+
+  <form class="calc" id="calc-form" autocomplete="off" novalidate>
+    <fieldset class="segmented">
+      <legend>AF 系統</legend>
+      <label><input type="radio" name="mode" value="passive" checked><span>被動 AF（項目 1A）</span></label>
+      <label><input type="radio" name="mode" value="active"><span>主動 AF（項目 1F）</span></label>
+    </fieldset>
+    <p class="calc-hint" id="mode-hint"></p>
+    <div id="rows"></div>
+    <div class="calc-actions">
+      <button type="button" id="btn-example">填入範例</button>
+      <button type="button" id="btn-clear">清除</button>
+    </div>
+  </form>
+
+  <p class="small muted">讀數最後一位會被捨去，看不清楚可以輸入 <code>X</code>，例如 <code>72AX</code>。差距不到 1 階（16）時視為已到位。輸入的數字只留在你的瀏覽器裡。</p>
+  <p class="small muted">主動 AF 的「含現有存值」算法是由讀數推論的，沒有像被動 AF 那樣實際改值驗證過。讀數已經在目標上時，請不要動它。</p>
+</section>
+
+<section id="flow" aria-labelledby="flow-h">
+  <h2 id="flow-h">步驟</h2>
+  <p>被動 AF 和主動 AF 各做一輪，操作相同，只差項目編號。以下從「已經進入調整模式」開始。</p>
+
+  <h3>準備</h3>
+  <ul>
+    <li>高對比的黑白直條紋圖表貼在牆上，不要反光。</li>
+    <li>相機鎖在三腳架上，光軸垂直於圖表，讀數時手不要碰相機。</li>
+    <li>距離從圖表量到機身上的距離基準標記，共四點：0.50、1.00、2.00、2.95 m。</li>
+    <li>光線要亮而均勻，避開會閃爍的日光燈。</li>
+  </ul>
+
+  <h3>讀取、計算、寫入</h3>
+  <ol class="steps">
+    <li><strong>備份。</strong>A.B.C. 撥桿撥到「±1.0」（調整模式 III），主開關留在「ON」，轉對焦轉盤逐一查看並抄下 No. 11–14 與 No. 19–22 的值。只看不改：不要撥到「AEL」，也不要按快門。</li>
+    <li><strong>讀數。</strong>A.B.C. 撥桿撥到「OFF」（調整模式 I），轉對焦轉盤到項目 <code>1A</code>（被動）或 <code>1F</code>（主動），在四個距離各抄下主 LCD 的四位讀數。</li>
+    <li><strong>計算。</strong>把讀數和現有存值填進上面的計算器，得到新的存值。</li>
+    <li><strong>寫入。</strong>回到調整模式 III，轉到要改的項目，主開關從「ON」撥到「AEL」，轉對焦轉盤改成新值，再撥回「ON」。其他項目重複同樣動作。</li>
+    <li><strong>存檔。</strong>全部改完後轉到項目 <code>00</code>，按一下快門鈕，數值才會寫進 EEPROM。</li>
+    <li><strong>驗證。</strong>回調整模式 I 重讀，讀數應該落在目標值附近。第三位差 1～2 格以內就算到位，還差比較多就再算一輪。</li>
+    <li><strong>離開。</strong>關掉主開關或關上後蓋，最後用大光圈實拍確認。</li>
+  </ol>
+
+  <div class="note" role="note">
+    <strong>順序很重要：由遠到近。</strong>
+    實測發現改 1.00 m 和 2.00 m 的項目，會連帶推動 0.50 m 的讀數。所以先把遠的調好、存檔、重讀，最後才調 0.50 m。計算器的列就是照這個順序排的。
+  </div>
+</section>
+
+<section id="targets" aria-labelledby="targets-h">
+  <h2 id="targets-h">目標值</h2>
+  <p>調整完成後，各距離的讀數應該接近下表。換算方式是：第 1 位 × 4096 + 第 2 位 × 256 + 第 3 位 × 16 + 第 4 位。</p>
+
+  <h3>被動 AF（項目 1A）</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>距離</th><th class="num">目標讀數</th><th class="num">十進位</th><th>寫入項目</th></tr></thead>
+      <tbody>
+        <tr><td>0.50 m</td><td class="num">5477</td><td class="num">21623</td><td>模式 III · No. 11</td></tr>
+        <tr><td>1.00 m</td><td class="num">72EE</td><td class="num">29422</td><td>模式 III · No. 12</td></tr>
+        <tr><td>2.00 m</td><td class="num">81A2</td><td class="num">33186</td><td>模式 III · No. 13</td></tr>
+        <tr><td>2.95 m</td><td class="num">864C</td><td class="num">34380</td><td>模式 III · No. 14</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>主動 AF（項目 1F）</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>距離</th><th class="num">目標讀數</th><th class="num">十進位</th><th>寫入項目</th></tr></thead>
+      <tbody>
+        <tr><td>0.50 m</td><td class="num">02E0</td><td class="num">736</td><td>模式 III · No. 19</td></tr>
+        <tr><td>1.00 m</td><td class="num">01CA</td><td class="num">458</td><td>模式 III · No. 20</td></tr>
+        <tr><td>2.00 m</td><td class="num">0170</td><td class="num">368</td><td>模式 III · No. 21</td></tr>
+        <tr><td>2.95 m</td><td class="num">0119</td><td class="num">281</td><td>模式 III · No. 22</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>存值是怎麼算出來的</summary>
+    <ol>
+      <li>被動 AF：差距 = 讀數 − 目標。主動 AF 方向相反：差距 = 目標 − 讀數。</li>
+      <li>差距除以 16，無條件捨去到較小的整數，得到要變動的階數。</li>
+      <li>新存值 = 現有存值 + 階數。存值是 8 位元有號數：<code>01</code> 是 +1，<code>FF</code> 是 −1，<code>F0</code> 是 −16。</li>
+      <li>總修正量必須在 ±2033 以內，也就是存值在 −127 到 +127 之間。超出代表 AF 模組需要更換。</li>
+    </ol>
+    <p>現有存值是 <code>00</code> 時，這個算法和手冊的 Z／W／V 步驟結果相同。手冊的兩個範例可以拿來驗算：被動讀數 <code>54AF</code> 得到 <code>03</code>，主動讀數 <code>031B</code> 得到 <code>FC</code>。</p>
+  </details>
+</section>
+
+<section id="field" aria-labelledby="field-h">
+  <h2 id="field-h">實測心得</h2>
+  <p>以下是手冊沒寫、實際調整時才遇到的事。<span class="tag verified">已實測</span>表示在機身上改值確認過，<span class="tag inferred">推論</span>表示是從數字推出來的。</p>
+
+  <h3>讀數已經包含現有存值</h3>
+  <p><span class="tag verified">已實測</span>把 No. 12 從 <code>FA</code> 改成 <code>F0</code> 後，1.00 m 的讀數從 <code>71F1</code> 變成 <code>72AX</code>。所以項目 1A 顯示的是修正後的結果，目標就是把讀數調到等於目標值。</p>
+  <p>手冊的公式是寫給「尚未調整」的機身。已經有存值的機身直接套用，會把舊的修正整個蓋掉，結果會錯。</p>
+
+  <h3>存值差 1，讀數第三位差 1</h3>
+  <p><span class="tag verified">已實測</span>被動 AF 的存值每減 1，讀數大約增加 16，也就是第三位加 1；存值加 1 則第三位減 1。實測每階落在 15～18 之間。微調時直接用這個規則就好。</p>
+
+  <h3>0.50 m 會被其他項目牽動</h3>
+  <p><span class="tag verified">已實測</span>1.00 m 和 2.00 m 只受自己的項目影響，但 0.50 m 的讀數會跟著 No. 12、No. 13 的改動一起跑。三個項目一次改完後，0.50 m 的讀數比預期多跑了將近一倍，最後 No. 11 幾乎回到原始值才對上。</p>
+  <p>做法是由遠到近，每改一輪就存檔重讀，No. 11 放最後。2.95 m 的 No. 14 是否也會牽動近距離沒有測過，保險起見排在最前面。</p>
+
+  <h3>讀數會跳</h3>
+  <ul>
+    <li>最後一位可以忽略，計算時本來就會被捨去。</li>
+    <li>第三位在相鄰 3～4 格內跳是正常的，觀察十幾秒取中間值。</li>
+    <li>前兩位也在跳就代表測距不穩，先改善光線、圖表和固定方式。</li>
+  </ul>
+
+  <h3>FFFF 是測距失敗</h3>
+  <p><span class="tag inferred">推論</span><code>FFFF</code> 換算後遠超過所有目標值，不可能是真實距離，應該是那一瞬間沒抓到圖表。偶爾出現就丟掉那一筆；頻繁出現要檢查圖表對比和光線。</p>
+
+  <h3>用主動 AF 當尺</h3>
+  <p><span class="tag verified">已實測</span>懷疑相機位置跑掉時，不用重量距離：原地把項目切到 <code>1F</code>，和上一次的主動 AF 讀數比較。讀數一樣，距離就沒變。前提是主動 AF 的存值沒有動過。</p>
+
+  <h3>近距離對擺放位置非常敏感</h3>
+  <p><span class="tag inferred">推論</span>以下是由四個目標值估算的，被動 AF 存值 1 階對應的實際距離：</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>距離</th><th>1 階約等於</th></tr></thead>
+      <tbody>
+        <tr><td>0.50 m</td><td>0.5 mm</td></tr>
+        <tr><td>1.00 m</td><td>2 mm</td></tr>
+        <tr><td>2.00 m</td><td>8 mm</td></tr>
+        <tr><td>2.95 m</td><td>2 cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>0.50 m 處相機前後差 1 mm，讀數就會動將近 2 階，所以近距離要量得準、架得穩。反過來說，差 1～2 階對成像的影響遠小於景深，不必追求讀數完全靜止。</p>
+</section>
+
+<section id="case" aria-labelledby="case-h">
+  <h2 id="case-h">實例</h2>
+  <p>一台對焦偏前的 G2，只調了被動 AF 的三個距離。調整前，三個距離的讀數都低於目標，表示相機把圖表看得比實際近。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>項目</th><th class="num">原始存值</th><th class="num">調整前讀數</th><th class="num">最終存值</th><th class="num">調整後讀數</th><th class="num">目標</th></tr></thead>
+      <tbody>
+        <tr><td>No. 11 · 0.50 m</td><td class="num">EF</td><td class="num">521F</td><td class="num">EC</td><td class="num">547X</td><td class="num">5477</td></tr>
+        <tr><td>No. 12 · 1.00 m</td><td class="num">FA</td><td class="num">71F1</td><td class="num">EB</td><td class="num">72EX</td><td class="num">72EE</td></tr>
+        <tr><td>No. 13 · 2.00 m</td><td class="num">F5</td><td class="num">80B1</td><td class="num">E8</td><td class="num">81BX</td><td class="num">81A2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>主動 AF 的讀數（<code>02DF</code>、<code>01C7</code>、<code>0141</code>）在原始存值下已經貼近目標，所以完全沒動。</li>
+    <li>中途曾把 No. 11 照單獨計算的結果寫成 <code>C9</code>，0.50 m 讀數衝到 <code>56A8</code>，遠超過目標。這就是上面「0.50 m 會被牽動」的由來。</li>
+    <li>2.95 m 沒有調，No. 14 維持原值。調整後實拍對焦正常。</li>
+  </ul>
+</section>
+
+<section id="errata" aria-labelledby="errata-h">
+  <h2 id="errata-h">手冊勘誤</h2>
+  <p>維修手冊 C-5-6 一節有三處筆誤，照著算之前先知道比較不會卡住。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>位置</th><th>手冊寫的</th><th>應該是</th></tr></thead>
+      <tbody>
+        <tr><td>被動 AF，組合最終值的步驟</td><td>高位用 W、低位用 V</td><td>高位用 Z、低位用 V，圖示本身是對的</td></tr>
+        <tr><td>主動 AF，計算範例</td><td class="num">736 − 1947 = −59</td><td class="num">736 − 795 = −59</td></tr>
+        <tr><td>主動 AF，重複寫入的步驟</td><td>參照步驟 13、14</td><td>參照步驟 12、13，編號是從被動一節照抄的</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>本頁是依個人調整經驗寫成的筆記，與 Contax、京瓷及任何原廠服務單位無關，內容不保證正確，使用後果請自行承擔。目標值與項目編號出自維修手冊的校正程序，其餘文字與計算器為原創整理。</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 目標值與項目編號。列的順序是建議的調整順序：由遠到近。
+  var MODES = {
+    passive: {
+      item: '1A', sign: 1,
+      hint: '被動 AF：讀數低於目標時，存值要往負的方向調。',
+      rows: [
+        { d: '2.95', ref: 34380, no: 14 },
+        { d: '2.00', ref: 33186, no: 13 },
+        { d: '1.00', ref: 29422, no: 12 },
+        { d: '0.50', ref: 21623, no: 11, late: true }
+      ],
+      example: [['', ''], ['80B1', 'F5'], ['71F1', 'FA'], ['521F', 'EF']]
+    },
+    active: {
+      item: '1F', sign: -1,
+      hint: '主動 AF：方向與被動相反，讀數高於目標時，存值要往負的方向調。',
+      rows: [
+        { d: '2.95', ref: 281, no: 22 },
+        { d: '2.00', ref: 368, no: 21 },
+        { d: '1.00', ref: 458, no: 20 },
+        { d: '0.50', ref: 736, no: 19 }
+      ],
+      example: [['', ''], ['0141', 'F7'], ['01C7', 'F7'], ['02DF', '03']]
+    }
+  };
+  var STEP = 16;
+  var STORE_KEY = 'g2af-calc-v1';
+
+  // 七段顯示器：a 上、b 右上、c 右下、d 下、e 左下、f 左上、g 中
+  var SEG = {
+    '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg', '5': 'acdfg',
+    '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
+    'A': 'abcefg', 'B': 'cdefg', 'C': 'adef', 'D': 'bcdeg', 'E': 'adefg', 'F': 'aefg', '-': 'g'
+  };
+  var SHAPE = {
+    a: [2.4, 0, 7.2, 2], b: [10, 2.4, 2, 6.4], c: [10, 11.2, 2, 6.4], d: [2.4, 18, 7.2, 2],
+    e: [0, 11.2, 2, 6.4], f: [0, 2.4, 2, 6.4], g: [2.4, 9, 7.2, 2]
+  };
+  function segSvg(text) {
+    var chars = String(text).toUpperCase().split('');
+    var w = chars.length * 16 - 4;
+    var out = '<svg viewBox="0 0 ' + w + ' 20" aria-hidden="true" focusable="false">';
+    chars.forEach(function (ch, i) {
+      var on = SEG[ch] || '';
+      Object.keys(SHAPE).forEach(function (k) {
+        var s = SHAPE[k];
+        out += '<rect class="' + (on.indexOf(k) >= 0 ? 'seg-on' : 'seg-off') + '" x="' + (s[0] + i * 16) +
+          '" y="' + s[1] + '" width="' + s[2] + '" height="' + s[3] + '" rx="0.9"/>';
+      });
+    });
+    return out + '</svg>';
+  }
+  document.querySelectorAll('[data-seg]').forEach(function (el) {
+    el.innerHTML = segSvg(el.getAttribute('data-seg'));
+  });
+
+  function toHex(n, len) {
+    var s = n.toString(16).toUpperCase();
+    while (s.length < len) s = '0' + s;
+    return s;
+  }
+  function signed8(n) { return n > 127 ? n - 256 : n; }
+  function fmtSigned(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
+
+  // 讀數：四位十六進位，最後一位可用 X 代替（當作 8）。
+  function parseReading(raw) {
+    var s = raw.replace(/\s+/g, '').toUpperCase();
+    if (s === '') return { empty: true };
+    if (s === 'FFFF') return { error: 'FFFF 是測距失敗的讀數，請重讀一次。' };
+    if (/^[0-9A-F]{2}XX$/.test(s)) return { error: '第三位需要明確的數字，觀察一下取中間值。' };
+    if (!/^[0-9A-F]{3}[0-9A-FX]$/.test(s)) return { error: '請輸入四位十六進位讀數，例如 72A1 或 72AX。' };
+    return { value: parseInt(s.replace('X', '8'), 16) };
+  }
+  function parseStored(raw) {
+    var s = raw.replace(/\s+/g, '').toUpperCase();
+    if (s === '') return { value: 0, assumed: true };
+    if (!/^[0-9A-F]{1,2}$/.test(s)) return { error: '存值是兩位十六進位，例如 FA。' };
+    return { value: signed8(parseInt(s, 16)) };
+  }
+
+  // 核心計算，另外掛在 window 上方便驗算。
+  function compute(mode, row, reading, storedSigned) {
+    var m = MODES[mode];
+    var diff = m.sign * (reading - row.ref);
+    var steps = Math.abs(diff) < STEP ? 0 : Math.floor(diff / STEP);
+    var next = storedSigned + steps;
+    return {
+      diff: diff,
+      steps: steps,
+      next: next,
+      inRange: next >= -127 && next <= 127,
+      nextHex: toHex(next & 0xFF, 2),
+      expected: reading - m.sign * STEP * steps
+    };
+  }
+  window.g2af = { compute: compute, MODES: MODES };
+
+  var rowsEl = document.getElementById('rows');
+  var hintEl = document.getElementById('mode-hint');
+  var form = document.getElementById('calc-form');
+  var state = { mode: 'passive', values: { passive: [], active: [] } };
+
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (saved && saved.values && MODES[saved.mode]) state = saved;
+    } catch (e) { /* 沒有儲存空間也能照常使用 */ }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 同上 */ }
+  }
+
+  function render() {
+    var m = MODES[state.mode];
+    hintEl.textContent = m.hint;
+    rowsEl.innerHTML = '';
+    m.rows.forEach(function (row, i) {
+      var vals = (state.values[state.mode] || [])[i] || ['', ''];
+      var idR = 'r-' + state.mode + '-' + i, idS = 's-' + state.mode + '-' + i, idO = 'o-' + state.mode + '-' + i;
+      var div = document.createElement('div');
+      div.className = 'row';
+      div.innerHTML =
+        '<div class="row-head">' +
+          '<span class="row-step">第 ' + (i + 1) + ' 步</span>' +
+          '<span class="row-dist">' + row.d + ' m</span>' +
+          '<span class="row-meta">模式 III · No. ' + row.no + ' · 目標 ' + toHex(row.ref, 4) + '</span>' +
+        '</div>' +
+        (row.late ? '<p class="calc-hint">上面幾步有改動的話，先寫入存檔，再重讀 0.50 m 才填這一步。</p>' : '') +
+        '<div class="fields">' +
+          '<div class="field"><label for="' + idR + '">項目 ' + m.item + ' 讀數</label>' +
+            '<input id="' + idR + '" inputmode="text" maxlength="4" spellcheck="false" autocapitalize="characters" placeholder="' + toHex(row.ref, 4) + '" aria-describedby="' + idO + '"></div>' +
+          '<div class="field"><label for="' + idS + '">No. ' + row.no + ' 現有存值</label>' +
+            '<input id="' + idS + '" inputmode="text" maxlength="2" spellcheck="false" autocapitalize="characters" placeholder="00" aria-describedby="' + idO + '"></div>' +
+        '</div>' +
+        '<div class="result" id="' + idO + '" aria-live="polite"></div>';
+      rowsEl.appendChild(div);
+      var inR = div.querySelector('#' + idR), inS = div.querySelector('#' + idS), out = div.querySelector('#' + idO);
+      inR.value = vals[0]; inS.value = vals[1];
+      function update() {
+        if (!state.values[state.mode]) state.values[state.mode] = [];
+        state.values[state.mode][i] = [inR.value, inS.value];
+        save();
+        show(row, inR, inS, out);
+      }
+      inR.addEventListener('input', update);
+      inS.addEventListener('input', update);
+      show(row, inR, inS, out);
+    });
+  }
+
+  function show(row, inR, inS, out) {
+    var r = parseReading(inR.value), s = parseStored(inS.value);
+    inR.removeAttribute('aria-invalid'); inS.removeAttribute('aria-invalid');
+    if (r.empty) { out.innerHTML = ''; return; }
+    if (r.error) { inR.setAttribute('aria-invalid', 'true'); out.innerHTML = '<p class="msg warn">⚠ ' + r.error + '</p>'; return; }
+    if (s.error) { inS.setAttribute('aria-invalid', 'true'); out.innerHTML = '<p class="msg warn">⚠ ' + s.error + '</p>'; return; }
+    var c = compute(state.mode, row, r.value, s.value);
+    var stored = toHex(s.value & 0xFF, 2);
+    var diffText = '與目標差距 ' + fmtSigned(c.diff) + '（約 ' + fmtSigned(Math.round(c.diff / STEP * 10) / 10) + ' 階）';
+    if (c.steps === 0) {
+      out.innerHTML = '<p class="msg ok">✓ 已到位，No. ' + row.no + ' 維持 <b class="hex">' + stored + '</b> 不用改。</p>' +
+        '<p class="result-sub">' + diffText + '</p>';
+      return;
+    }
+    if (!c.inRange) {
+      out.innerHTML = '<p class="msg warn">⚠ 超出可調範圍（總修正量須在 ±2033 以內）。請先確認讀數、存值和距離；確實超出代表 AF 模組需要更換。</p>' +
+        '<p class="result-sub">' + diffText + '</p>';
+      return;
+    }
+    out.innerHTML =
+      '<div class="result-main">' +
+        '<div class="lcd" aria-hidden="true">' + segSvg(c.nextHex) + '</div>' +
+        '<div class="result-text">No. ' + row.no + ' 改成 <b>' + c.nextHex + '</b></div>' +
+      '</div>' +
+      '<p class="result-sub">' + diffText + '；由 ' + stored + (s.assumed ? '（未填，視為 00）' : '') + ' 變動 ' + fmtSigned(c.steps) +
+        ' 階。寫入後讀數預期約 ' + toHex(c.expected, 4) + '。</p>';
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'mode') { state.mode = e.target.value; save(); render(); }
+  });
+  document.getElementById('btn-example').addEventListener('click', function () {
+    state.values[state.mode] = MODES[state.mode].example.map(function (p) { return p.slice(); });
+    save(); render();
+  });
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    state.values[state.mode] = [];
+    save(); render();
+  });
+
+  load();
+  var checked = form.querySelector('input[name="mode"][value="' + state.mode + '"]');
+  if (checked) checked.checked = true;
+  render();
+})();
+</script>
+</body>
+</html>
