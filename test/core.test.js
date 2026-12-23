@@ -16,6 +16,19 @@
   eq(at(ev('passive', { 11: '54AF' }, { 11: '00' }), 11).change, 3, '54AF 就近取整也是 03');
   eq(at(ev('active', { 19: '031B' }, { 19: '00' }), 19).next, -4, '031B 就近取整也是 FC');
 
+  // 叫你改的時候至少差 3 階；不叫你改的範圍，在任何鏡頭上全開都看不出來
+  var least = 99, sharp = true;
+  P.rows.forEach(function (r) {
+    for (var d = -80; d <= 80; d++) {
+      var r0 = {}, s0 = {}; r0[r.no] = AF.toHex(r.ref + d, 4); s0[r.no] = 'EB';
+      var o = at(ev('passive', r0, s0), r.no);
+      if (o.state === 'write') least = Math.min(least, Math.abs(o.change));
+      else AF.LENSES.forEach(function (l) { var v = AF.lensVerdict(o, l); if (v && !v.sharp) sharp = false; });
+    }
+  });
+  eq([least, sharp], [3, true], '2 階以內不叫你改，而且真的看不出來');
+  eq(at(ev('passive', { 11: '549X' }, { 11: 'EC' }), 11).state, 'ok', '549X 差 2.06 階：不用改');
+
   // 整個可調範圍：手冊算法 = 向下取整；就近取整殘差不超過半階，和手冊最多差 1 階
   var bad = 0, worst = 0, diff = 0;
   for (var x = -2032; x <= 2032; x++) {
