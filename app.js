@@ -210,14 +210,14 @@
     return [
       { name: '開機', t: '確認裡面沒有底片。主開關撥到「ON」。', spot: 'switch', main: 'AF  ', count: '00' },
       { name: '驅動模式', t: '驅動模式轉盤轉到 S、CL、CH 或自拍。', sub: '停在多重曝光會進不去。', spot: 'drive', main: 'AF  ', count: '00' },
-      { name: '開背蓋', t: '打開背蓋。', spot: 'back', main: 'AF  ', count: '00' },
+      { name: '打開背蓋', t: '打開背蓋。', spot: 'back', main: 'AF  ', count: '00' },
       { name: '進入調整', t: '按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。', sub: '主 LCD 全亮後放開，計數器會閃 01。', spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
       { name: '調整模式 I', t: 'A.B.C. 撥桿撥到「OFF」。', sub: '這是調整模式 I。', spot: 'abc', main: '----', count: '01', blink: 'count' },
       { name: '轉到 ' + sys.item, t: '轉對焦轉盤，讓計數器顯示 ' + sys.item + '。', sub: '從正面看，逆時針變大。', spot: 'dial', dir: 'ccw', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { name: '架好相機', t: '相機上腳架，正對牆上的圖表。距離從圖表量到機頂的 <svg class="idx" viewBox="0 0 30 16" role="img" aria-label="距離基準"><circle cx="15" cy="8" r="6"/><path d="M1 8h28"/></svg> 記號。', sub: '圖表用高對比的黑白直條紋，不要反光。', spot: 'index', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '架設相機', t: '相機上腳架，正對牆上的圖表。距離從圖表量到機頂的 <svg class="idx" viewBox="0 0 30 16" role="img" aria-label="距離基準"><circle cx="15" cy="8" r="6"/><path d="M1 8h28"/></svg> 記號。', sub: '圖表用高對比的黑白直條紋，不要反光。', spot: 'index', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
       { name: '對準測距窗', t: p ? '圖表對準這兩扇窗。' : '圖表對準發射窗和接收窗。', sub: '測距看的是窗，不是鏡頭。別讓手或背帶擋到。', spot: 'windows', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { name: '抄讀數', t: '抄下四位讀數。四個距離都量：' + ds.join('、') + '&nbsp;m。', sub: '最後一位會跳，記成 54AX 就好。FFFF 是沒量到，略過。', spot: 'lcd', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { name: '抄現有值', t: 'A.B.C. 撥桿撥到「±1.0」，轉到 No. ' + sys.rows[0].no + '–' + sys.rows[3].no + '，抄下現有值。', sub: '只看不改：主開關留在 ON，不要按快門。這四個值也是你的備份。', spot: 'abc', main: '  FA', count: String(sys.rows[0].no), blink: 'count' }
+      { name: '記錄讀數', t: '抄下四位讀數。四個距離都量：' + ds.join('、') + '&nbsp;m。', sub: '最後一位會跳，記成 54AX 就好。FFFF 是沒量到，略過。', spot: 'lcd', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '記錄現有值', t: 'A.B.C. 撥桿撥到「±1.0」，轉到 No. ' + sys.rows[0].no + '–' + sys.rows[3].no + '，抄下現有值。', sub: '只看不改：主開關留在 ON，不要按快門。這四個值也是你的備份。', spot: 'abc', main: '  FA', count: String(sys.rows[0].no), blink: 'count' }
     ];
   }
   function writeSteps(ev) {
@@ -225,10 +225,10 @@
     var out = [{ name: '調整模式 III', t: 'A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。', sub: '這是調整模式 III。', spot: 'abc', main: '----', count: '01', blink: 'count' }];
     (items || [{ no: ev.sys.rows[0].no, id: ev.sys.rows[0].id, demo: true }]).forEach(function (w) {
       var no = String(w.no);
-      out.push({ group: w.demo ? '每個要改的項目' : 'No. ' + no + '<span><i>' + w.id + ' m，</i>' + w.from + ' → ' + w.to + '</span>', name: w.demo ? '轉到那一項' : '轉到 No. ' + no,
+      out.push({ group: w.demo ? '要修改的項目' : 'No. ' + no + '<span><i>' + w.id + ' m，</i>' + w.from + ' → ' + w.to + '</span>', name: w.demo ? '轉到該項目' : '轉到 No. ' + no,
         t: '轉對焦轉盤到 No. ' + (w.demo ? '要改的項目' : no) + '。', sub: w.demo ? '' : '主 LCD 應該顯示 ' + w.from + '。', spot: 'dial', dir: 'ccw', main: '  ' + (w.from || '--'), count: no, blink: 'count' });
-      out.push({ name: '開始改', t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: '  ' + (w.from || '--'), count: no, blink: 'main' });
-      out.push({ name: w.demo ? '改數值' : '改成 ' + w.to, t: w.demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.demo ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
+      out.push({ name: '開始修改', t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: '  ' + (w.from || '--'), count: no, blink: 'main' });
+      out.push({ name: w.demo ? '修改數值' : '改為 ' + w.to, t: w.demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.demo ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
         spot: 'dial', dir: w.demo || !w.up ? 'cw' : 'ccw', main: '  ' + (w.to || '--'), count: no, blink: 'main' });
       out.push({ name: '確認', t: '主開關撥回「ON」。', sub: '沒撥回就轉轉盤，剛改的值會跑掉。', spot: 'switch', main: '  ' + (w.to || '--'), count: no, blink: 'count' });
     });
@@ -315,15 +315,15 @@
   function verdict(ev) {
     var lens = lensOf(), h = '', p = [], btn = '', n = ev.writes.length;
     if (!ev.measured.length && !ev.blocked.length) return '<p class="hint">填一個距離就會開始算，不用等四個都填完。</p>';
-    if (ev.blocked.length) h = '先處理標紅的 ' + ev.blocked.length + ' 個距離';
-    else if (ev.needStored.length) h = '還差現有值';
-    else if (n) h = '要改 ' + n + ' 項';
-    else h = ev.live.length === 4 ? '四個距離都到位' : '量過的距離都到位';
+    if (ev.blocked.length) h = ev.blocked.length + ' 個距離需要確認';
+    else if (ev.needStored.length) h = '缺少現有值';
+    else if (n) h = '需修改 ' + n + ' 項';
+    else h = ev.live.length === 4 ? '四個距離都在容許範圍內' : '已量的距離都在容許範圍內';
     if (ev.needStored.length && !ev.blocked.length) p.push('現有值在調整模式 III 的 No. ' + ev.needStored.map(function (o) { return o.no; }).join('、') + '。只有確定從沒調過的相機才是 00。');
     if (ev.together) p.push('這幾個距離一起往' + (ev.shift > 0 ? '遠' : '近') + '偏了約 ' + Math.abs(ev.shift).toFixed(0) + ' 階。這是整個零點在漂，不是某個距離壞掉。');
     if (n && !ev.blocked.length && state.sys === 'passive') {
       var vs = ev.writes.map(function (o) { return AF.lensVerdict(o, lens); }).filter(Boolean);
-      if (vs.length && vs.every(function (v) { return v.sharp; })) { h = '差距都在景深內'; p.push('以 ' + lens.name + ' 來說，全開也看不出來，不改也可以。想歸零的話，要改 ' + n + ' 項。'); }
+      if (vs.length && vs.every(function (v) { return v.sharp; })) { h = '偏差在景深範圍內'; p.push('以 ' + lens.name + ' 來說，全開也看不出來，不改也可以。想歸零的話，要改 ' + n + ' 項。'); }
     }
     if (!n && !ev.needStored.length && !ev.blocked.length) p.push('剩下的差距是讀數本身的浮動，再調也不會更準。');
     var blank = ev.rows.filter(function (o) { return (o.state === 'empty' || o.followed) && o.known; });
@@ -418,7 +418,7 @@
       return '<div class="day"><span>' + d[0] + '</span><div class="plot"><u style="left:' + x(lo) + '%;width:calc(' + (x(hi) - x(lo)) + '% + 26px)"></u>' +
         d[1].map(function (v, i) { return '<i style="left:' + x(v) + '%" title="' + ids[i] + ' m：' + one(v) + ' 階"></i>'; }).join('') + '<b' + (left ? ' class="l"' : '') + ' style="left:' + x(left ? lo : hi) + '%">' + one(m) + '</b></div></div>';
     }).join('') + '<div class="axis">' + [-30, -25, -20, -15].map(function (v) { return '<span style="left:' + x(v) + '%">' + one(v).replace('.0', '') + '</span>'; }).join('') + '</div>' +
-      '<details><summary>看數字</summary><div class="scroll"><table><thead><tr><th scope="col">日期</th>' + ids.map(function (i) { return '<th scope="col">' + i + ' m</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<details><summary>數值</summary><div class="scroll"><table><thead><tr><th scope="col">日期</th>' + ids.map(function (i) { return '<th scope="col">' + i + ' m</th>'; }).join('') + '</tr></thead><tbody>' +
       days.map(function (d) { return '<tr><td>' + d[0] + '</td>' + ids.map(function (_, i) { return '<td>' + (d[1][i] === undefined ? '沒量' : one(d[1][i])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="small">12/11 沒有抄現有值，是從前一次寫入推算的。</p></details>');
   }
 
