@@ -148,7 +148,7 @@
         if (on && !head) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current');
       });
       var pos = '第 ' + (at + 1) + ' 步，共 ' + list.length + ' 步', body = '<p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '');
-      q('.cap').innerHTML = '<p>' + pos + '</p>' + body;
+      q('.cap').innerHTML = '<p aria-label="' + pos + '">' + (at + 1) + ' / ' + list.length + '</p>' + body;
       if (say) q('[role="status"]').textContent = pos + '。' + s.t.replace(/<[^>]+>/g, '');
       var strip = q('.steps'), cur = q('.steps li.on:not(.group)');
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: say ? 'smooth' : 'auto' });
@@ -219,8 +219,8 @@
   function drawControls() {
     $('seg-sys').innerHTML = '<legend>系統</legend><div>' + ['passive', 'active'].map(function (k) {
       return '<label><input type="radio" name="sys" value="' + k + '"' + (state.sys === k ? ' checked' : '') + '><span>' + AF.SYS[k].name + ' ' + AF.SYS[k].item + '</span></label>'; }).join('') + '</div>';
-    $('seg-lens').innerHTML = '<legend>你最長的鏡頭</legend><div>' + AF.LENSES.map(function (l) {
-      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + '<i class="mm">mm</i></span></label>'; }).join('') + '</div>';
+    $('seg-lens').innerHTML = '<legend>你最長的鏡頭，mm</legend><div>' + AF.LENSES.map(function (l) {
+      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + '</span></label>'; }).join('') + '</div>';
     $('seg-lens').hidden = state.sys === 'active';
   }
   function drawPoints() {

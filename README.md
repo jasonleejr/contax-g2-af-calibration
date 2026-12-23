@@ -23,6 +23,7 @@
 
 - `core.js`：解析與計算，不碰畫面
 - `app.js`、`index.html`、`style.css`：畫面
+- `fonts.py`：改過頁面文字後執行 `python3 fonts.py`，字型連結會更新成只載入用到的字（昭源宋體、昭源黑體、National Park，來自 Google Fonts）
 - `test/core.test.js`：計算的測試。macOS 可以直接跑：
 
 ```
