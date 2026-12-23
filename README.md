@@ -23,7 +23,7 @@
 
 - `core.js`：解析與計算，不碰畫面
 - `app.js`、`index.html`、`style.css`：畫面
-- `fonts.py`：改過頁面文字後執行 `python3 fonts.py`，字型連結會更新成只載入用到的字（昭源環方、昭源黑體、National Park，來自 Google Fonts）
+- `fonts.py`：改過頁面文字後執行 `python3 fonts.py`，字型連結會更新成只載入用到的字。中文優先用裝置上的標楷體和新細明體，沒有時改用 Google Fonts 的芫荽和思源宋體；英數字是 STIX Two Text
 - `test/core.test.js`：計算的測試。macOS 可以直接跑：
 
 ```

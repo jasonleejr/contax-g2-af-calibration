@@ -13,6 +13,28 @@
   function dayName(t) { if (!t) return '舊紀錄'; var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); }
   function len(m) { var mm = Math.abs(m) * 1000; return mm < 10 ? Math.max(1, Math.round(mm)) + ' mm' : mm < 100 ? (mm / 10).toFixed(1) + ' cm' : Math.round(mm / 10) + ' cm'; }
 
+  // 中文斷行時不把詞拆開，數字和後面的單位也留在同一行
+  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  var TERMS = /(背蓋|回捲|捲鈕|撥桿|歸零|想歸|在漂|清空|標紅|貼上|舊版|取整|調壞|機頂|填完|填錯|擺錯|量好|存好|實拍|這步|扇窗|追著|這裡|改回)$/;   // 斷詞器不認得的詞
+  function keep(root) {
+    if (!seg || !root) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) if (n.data.trim().length > 1 && !n.parentNode.closest('.w,.btn,table,svg,textarea')) nodes.push(n);
+    nodes.forEach(function (node) {
+      var out = document.createDocumentFragment(), parts = [];
+      Array.from(seg.segment(node.data)).forEach(function (p) {
+        var last = parts[parts.length - 1], t = p.segment;
+        if (last && (TERMS.test(last.slice(-2) + t) || (/^[了的著掉到]$/.test(t) && /[\u4e00-\u9fff]$/.test(last)) || /(^|[^A-Za-z])No\.? ?$/.test(last) || /\d $/.test(last) || (t === ' ' && /(\d|No\.)$/.test(last)) || (t === '.' && last === 'No'))) parts[parts.length - 1] += t; else parts.push(t);
+      });
+      parts.forEach(function (t) {
+        if (t.trim().length < 2) { out.appendChild(document.createTextNode(t)); return; }
+        var w = document.createElement('span'); w.className = 'w'; w.textContent = t.replace(/ $/, ''); out.appendChild(w);
+        if (/ $/.test(t)) out.appendChild(document.createTextNode(' '));
+      });
+      node.parentNode.replaceChild(out, node);
+    });
+  }
+
   /* ---------- 七段顯示：斜角接縫照著相機的 LCD 畫 ---------- */
   var ON = { '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg', '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
     'A': 'abcefg', 'B': 'cdefg', 'C': 'adef', 'D': 'bcdeg', 'E': 'adefg', 'F': 'aefg', '-': 'g', ' ': '' };
@@ -127,7 +149,7 @@
           holes += 'M' + x + ' ' + y + 'h' + rw + 'v' + rh + 'h' + -rw + 'z';
           rings += '<rect class="ring" style="stroke-width:' + 2.5 * px + '" x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="' + 9 * px + '"/>';
         });
-        tags = WINDOWS[state.sys].t.map(function (t) { return '<text class="tag" style="font-size:' + 16 * px + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
+        tags = WINDOWS[state.sys].t.map(function (t) { return '<text class="tag" style="font-size:' + 18 * px + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
       } else keys.forEach(function (n) {
         var p = SPOT[n]; if (!p.r) return;
         holes += 'M' + (p.x - p.r) + ' ' + p.y + 'a' + p.r + ' ' + p.r + ' 0 1 0 ' + 2 * p.r + ' 0a' + p.r + ' ' + p.r + ' 0 1 0 ' + -2 * p.r + ' 0z';
@@ -148,7 +170,7 @@
         if (on && !head) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current');
       });
       var pos = '第 ' + (at + 1) + ' 步，共 ' + list.length + ' 步', body = '<p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '');
-      q('.cap').innerHTML = '<p aria-label="' + pos + '">' + (at + 1) + ' / ' + list.length + '</p>' + body;
+      q('.cap').innerHTML = '<p aria-label="' + pos + '">' + (at + 1) + ' / ' + list.length + '</p>' + body; keep(q('.cap'));
       if (say) q('[role="status"]').textContent = pos + '。' + s.t.replace(/<[^>]+>/g, '');
       var strip = q('.steps'), cur = q('.steps li.on:not(.group)');
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: say ? 'smooth' : 'auto' });
@@ -178,6 +200,7 @@
         return (s.group ? '<li class="group" data-g="' + s.g + '"><button type="button" data-i="' + i + '">' + s.group + '</button></li>' : '') +
           '<li data-n="' + i + '" data-g="' + s.g + '"><button type="button" data-i="' + i + '">' + s.name + '</button><div class="body"><p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '') + '</div></li>';
       }).join('');
+      root.querySelectorAll('.body').forEach(keep);
       show(0, false);
     } };
   }
@@ -202,7 +225,7 @@
     var out = [{ name: '調整模式 III', t: 'A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。', sub: '這是調整模式 III。', spot: 'abc', main: '----', count: '01', blink: 'count' }];
     (items || [{ no: ev.sys.rows[0].no, id: ev.sys.rows[0].id, demo: true }]).forEach(function (w) {
       var no = String(w.no);
-      out.push({ group: w.demo ? '每個要改的項目' : 'No. ' + no + ' <span>' + w.id + ' m，' + w.from + ' → ' + w.to + '</span>', name: w.demo ? '轉到那一項' : '轉到 No. ' + no,
+      out.push({ group: w.demo ? '每個要改的項目' : 'No. ' + no + '<span><i>' + w.id + ' m，</i>' + w.from + ' → ' + w.to + '</span>', name: w.demo ? '轉到那一項' : '轉到 No. ' + no,
         t: '轉對焦轉盤到 No. ' + (w.demo ? '要改的項目' : no) + '。', sub: w.demo ? '' : '主 LCD 應該顯示 ' + w.from + '。', spot: 'dial', dir: 'ccw', main: '  ' + (w.from || '--'), count: no, blink: 'count' });
       out.push({ name: '開始改', t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: '  ' + (w.from || '--'), count: no, blink: 'main' });
       out.push({ name: w.demo ? '改數值' : '改成 ' + w.to, t: w.demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.demo ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
@@ -219,8 +242,8 @@
   function drawControls() {
     $('seg-sys').innerHTML = '<legend>系統</legend><div>' + ['passive', 'active'].map(function (k) {
       return '<label><input type="radio" name="sys" value="' + k + '"' + (state.sys === k ? ' checked' : '') + '><span>' + AF.SYS[k].name + ' ' + AF.SYS[k].item + '</span></label>'; }).join('') + '</div>';
-    $('seg-lens').innerHTML = '<legend>你最長的鏡頭，mm</legend><div>' + AF.LENSES.map(function (l) {
-      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + '</span></label>'; }).join('') + '</div>';
+    $('seg-lens').innerHTML = '<legend>你最長的鏡頭</legend><div>' + AF.LENSES.map(function (l) {
+      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + 'mm</span></label>'; }).join('') + '</div>';
     $('seg-lens').hidden = state.sys === 'active';
   }
   function drawPoints() {
@@ -307,7 +330,7 @@
     if (state.sys === 'passive' && blank.length && ev.live.length && (state.follow || Math.abs(ev.shift) > 2)) btn += '<label class="check"><input type="checkbox" id="follow"' + (state.follow ? ' checked' : '') + '><span>沒量的 ' + blank.map(function (o) { return o.row.id; }).join('、') + ' m 跟著一起移動。四個距離通常一起漂，趕時間時可以只量一個。</span></label>';
     btn += '<div class="btns">' + (n && !ev.blocked.length ? '<a class="btn solid" href="#write">看寫入步驟</a>' : '') +
       (!n && !ev.blocked.length && !ev.needStored.length ? '<button type="button" class="btn solid" data-act="record">記下這次讀數</button>' : '') +
-      '<button type="button" class="btn text" data-act="clear">清空讀數</button></div>';
+      '<button type="button" class="btn" data-act="clear">清空讀數</button></div>';
     return '<h3>' + h + '</h3>' + p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + btn;
   }
 
@@ -317,17 +340,17 @@
     ev.rows.forEach(function (o) {
       var el = document.querySelector('.pt[data-no="' + o.no + '"]'); if (!el) return;
       var shown = (o.state === 'ok' || o.state === 'write') && !o.followed;
-      el.querySelector('.pt-g').innerHTML = (shown ? gauge(o) : '') + describe(o);
+      el.querySelector('.pt-g').innerHTML = (shown ? gauge(o) : '') + describe(o); el.querySelectorAll('.pt-g > p').forEach(keep);
       el.querySelector('.pt-out').innerHTML = result(o);
       [['reading', 'rd-'], ['stored', 'st-']].forEach(function (f) {
         var i = $(f[1] + o.no); if (o.state === 'error' && o.field === f[0]) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
     });
-    $('verdict').innerHTML = verdict(ev);
+    $('verdict').innerHTML = verdict(ev); keep($('verdict'));
     var n = ev.writes.length, go = n && !ev.blocked.length;
     $('write-lead').innerHTML = go ? ev.writes.map(function (o, i) { return '<span class="nb">No. ' + o.no + ' 寫 ' + AF.hex8(o.next) + (i < n - 1 ? '，' : '') + '</span>'; }).join('') : '<span class="nb">算出要改的值之後，</span><span class="nb">這裡會換成你的數字。</span>';
     var shape = JSON.stringify([state.sys, go ? ev.writes.map(function (o) { return [o.no, o.storedHex, o.next]; }) : 0]);
     if (players.shape !== shape) { players.shape = shape; players.write.set(writeSteps(go ? ev : { sys: ev.sys, writes: [] })); }
-    $('write-after').innerHTML = go ? '<div class="btns"><button type="button" class="btn solid" data-act="record">存好了，記下這次</button></div><p class="small">現有值會換成剛寫的值，讀數清空。想確認就再量一輪，會和這次一起平均。</p>' : '';
+    $('write-after').innerHTML = go ? '<div class="btns"><button type="button" class="btn solid" data-act="record">存好了，記下這次</button></div><p class="small">現有值會換成剛寫的值，讀數清空。想確認就再量一輪，會和這次一起平均。</p>' : ''; keep($('write-after'));
     save();
   }
 
@@ -335,7 +358,7 @@
     var el = $('sys-note'), t = '';
     if (state.sys === 'active') t = '第三點在 <strong>1.50 m</strong> 量，不是手冊印的 2.00 m（<a href="#fix150">原因</a>）。主動 AF 只負責先抓個大概，差 10 以內就不要動。' +
       (state.fix21 ? ' <strong>你用舊版寫過 No. 21，那個值是錯的，請改回原本的值。</strong>' : '');
-    el.innerHTML = t; el.hidden = !t;
+    el.innerHTML = t; el.hidden = !t; keep(el);
   }
 
   /* ---------- 紀錄 ---------- */
@@ -381,8 +404,8 @@
         html += '<p>寫入「歷次平均」那一列，到目前為止最差的一天也只偏 ' + w.toFixed(0) + ' 階。零點會漂的相機，這比追著當天的讀數改更耐用。</p>';
       } else if (k === 'passive') html += '<p class="small">數字是把現有值還原後的偏差。隔天再量一次，這裡會多一列「歷次平均」。</p>';
     });
-    html += '<div class="btns"><button type="button" class="btn" data-act="copy">複製紀錄</button><button type="button" class="btn text" data-act="undo">撤回上一筆</button><button type="button" class="btn text" data-act="wipe">全部清除</button></div><div id="log-extra"></div>';
-    $('log-body').innerHTML = html;
+    html += '<div class="btns"><button type="button" class="btn" data-act="copy">複製紀錄</button><button type="button" class="btn" data-act="undo">撤回上一筆</button><button type="button" class="btn" data-act="wipe">全部清除</button></div><div id="log-extra"></div>';
+    $('log-body').innerHTML = html; keep($('log-body'));
   }
 
   /* ---------- 三天的實例 ---------- */
@@ -451,6 +474,7 @@
 
   players.read = mountPlayer($('player-read')); players.write = mountPlayer($('player-write'));
   drawControls(); drawNote(); drawPoints(); players.read.set(readSteps()); update(); drawLog(); drawDrift();
+  document.querySelectorAll('.alert p, .split p, .diffs dd, .fix p, .folds p, .folds li, footer p').forEach(keep);
 
   /* ---------- 導覽列 ---------- */
   var links = [].slice.call(document.querySelectorAll('#nav nav a')), parts = [].slice.call(document.querySelectorAll('main > section'));
