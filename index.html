@@ -3,915 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contax G2 AF 校正指南</title>
-<meta name="description" content="照原廠維修手冊 C-5-6 的步驟完成 Contax G2 AF 校正：輸入讀數，算出該寫入的值。非官方整理。">
+<title>Contax G2 AF 校正</title>
+<meta name="description" content="輸入 Contax G2 主 LCD 上的四位讀數，看出對焦差幾公分，以及該寫回相機的值。依原廠維修手冊 C-5-6，非官方整理。">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
-<style>
-  :root {
-    --obsidian: #000000;
-    --carbon: #1d1d1f;
-    --steel: #333336;
-    --slate: #6e6e73;
-    --ash: #86868b;
-    --secondary: #a1a1a6;
-    --porcelain: #f5f5f7;
-    --blue: #0071e3;
-    --link: #2997ff;
-    --ok: #30d158;
-    --warn: #ffd500;
-    --hair: rgba(255, 255, 255, 0.1);
-    --lcd-bg: #b4bea6;
-    --lcd-ink: #161d14;
-    --lcd-ghost: rgba(22, 29, 20, 0.1);
-    --card: 28px;
-    --pill: 980px;
-    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
-    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--obsidian); color: var(--porcelain); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-
-  /* 頁內導覽 */
-  nav.toc {
-    position: sticky; top: 10px; z-index: 10; margin-top: 10px;
-    display: flex; align-items: center; min-height: 52px; padding: 0 8px 0 20px;
-    border-radius: 20px; background: rgba(14, 14, 14, 0.8); box-shadow: 0 0 0 1px #282828;
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  }
-  nav.toc::before { content: ""; position: absolute; left: -20px; right: -20px; bottom: 100%; height: 12px; background: var(--obsidian); }
-  .toc-name { font: 600 17px/1 var(--display); letter-spacing: 0.01em; white-space: nowrap; }
-  nav.toc ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  nav.toc ul::-webkit-scrollbar { display: none; }
-  nav.toc li { margin: 0; flex: none; }
-  nav.toc a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 14px;
-    color: rgba(255, 255, 255, 0.8); font-size: 14px; font-weight: 500; white-space: nowrap; transition: color 0.2s, background-color 0.2s;
-  }
-  nav.toc a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); text-decoration: none; }
-
-  /* 主視覺 */
-  header.hero { padding: clamp(56px, 10vw, 104px) 0 0; text-align: center; }
-  .hero > * { animation: rise 0.9s var(--ease) both; }
-  .hero > :nth-child(2) { animation-delay: 0.05s; }
-  .hero > :nth-child(3) { animation-delay: 0.1s; }
-  .hero > :nth-child(4) { animation-delay: 0.15s; }
-  .hero > :nth-child(5) { animation-delay: 0.25s; }
-  .hero > :nth-child(6) { animation-delay: 0.35s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .eyebrow { color: var(--ash); font-size: 14px; margin: 0 0 14px; }
-  h1 { margin: 0; font: 600 clamp(46px, 11.5vw, 96px)/1.06 var(--display); letter-spacing: -0.015em; }
-  h1 .product { display: block; margin-bottom: 6px; font-size: clamp(22px, 4.2vw, 32px); line-height: 1.15; letter-spacing: 0.004em; }
-  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--ash); margin: 18px 0 0; }
-  .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-  .stage { margin: clamp(40px, 7vw, 72px) 0 0; padding: clamp(44px, 8vw, 80px) 16px 8px; border-radius: var(--card); background: linear-gradient(var(--carbon), var(--obsidian)); }
-  .stage figcaption { font-size: 12px; color: var(--ash); margin-top: 24px; }
-  .lcd {
-    display: inline-flex; align-items: center; gap: 14px;
-    background: var(--lcd-bg); color: var(--lcd-ink);
-    border-radius: 9px; padding: 9px 13px;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
-  }
-  .lcd svg { display: block; height: 28px; width: auto; }
-  .lcd .seg-on { fill: var(--lcd-ink); }
-  .lcd .seg-off { fill: var(--lcd-ghost); }
-  .lcd-tag { font: 600 12px/1 var(--sans); letter-spacing: 0.06em; opacity: 0.75; }
-  .stage .lcd {
-    gap: clamp(14px, 3vw, 24px); padding: clamp(16px, 3vw, 26px) clamp(20px, 4vw, 36px); border-radius: 16px;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 0 6px #0a0a0a, 0 0 0 7px var(--steel);
-  }
-  .stage .lcd svg { height: clamp(48px, 11vw, 84px); }
-  .stage .lcd-tag { font-size: clamp(13px, 2vw, 17px); }
-  .tiles { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .tiles li { margin: 0; display: flex; flex-direction: column; align-items: center; padding: clamp(22px, 4vw, 36px) 8px clamp(20px, 3.6vw, 32px); border-radius: var(--card); background: var(--carbon); }
-  .tiles svg { display: block; height: clamp(22px, 3.6vw, 30px); width: auto; margin-bottom: clamp(14px, 2.4vw, 20px); }
-  .tiles .seg-on { fill: var(--porcelain); }
-  .tiles .seg-off { fill: rgba(255, 255, 255, 0.07); }
-  .tiles strong { font: 600 clamp(19px, 3.4vw, 28px)/1.1 var(--display); letter-spacing: 0.007em; }
-  .tiles li > span:last-child { margin-top: 6px; font-size: clamp(12px, 1.8vw, 14px); line-height: 1.35; color: var(--secondary); }
-
-  /* 內容 */
-  section { padding: clamp(72px, 12vw, 120px) 0 0; scroll-margin-top: 62px; }
-  h2 { font: 600 clamp(32px, 6.4vw, 56px)/1.08 var(--display); letter-spacing: -0.012em; margin: 0 0 12px; }
-  .sub { color: var(--ash); font-size: clamp(16px, 2.2vw, 19px); line-height: 1.5; margin: 0 0 28px; max-width: 34em; }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0 0 12px; padding-left: 1.4em; }
-  li { margin-bottom: 6px; }
-  code, .hex { font-family: var(--mono); font-size: 0.92em; background: rgba(255, 255, 255, 0.1); padding: 2px 7px; border-radius: 7px; white-space: nowrap; }
-  .muted { color: var(--secondary); }
-  .small { font-size: 14px; }
-  .ref { font: 400 12px/1.4 var(--sans); color: var(--secondary); white-space: nowrap; }
-  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; margin-right: 6px; white-space: nowrap; }
-  .tag.verified { color: var(--ok); }
-  .tag.inferred, .tag.extra { color: var(--warn); }
-
-  .table-scroll { overflow-x: auto; margin: 0 0 12px; padding: 8px 8px 10px; border-radius: var(--card); background: var(--carbon); }
-  table { border-collapse: collapse; width: 100%; font-size: 16px; }
-  caption { text-align: left; font: 600 clamp(19px, 2.6vw, 21px)/1.2 var(--display); letter-spacing: 0.011em; padding: 18px 16px 12px; }
-  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--hair); vertical-align: top; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
-  th { font-weight: 400; font-size: 12px; color: var(--secondary); padding-top: 12px; padding-bottom: 10px; }
-  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  table.loose td { white-space: normal; }
-  .pair { display: grid; gap: 0 12px; }
-  @media (min-width: 680px) { .pair { grid-template-columns: 1fr 1fr; } }
-  .formula { background: var(--carbon); border-radius: var(--card); padding: 12px 24px; margin: 0 0 12px; font: 15px/1.5 var(--mono); }
-  .formula div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
-  .formula div:last-child { border-bottom: 0; }
-  .formula span { flex: none; font: 400 12px/1.4 var(--sans); color: var(--secondary); }
-
-  /* 精靈 */
-  .wizard { background: var(--carbon); border-radius: var(--card); padding: clamp(20px, 4.4vw, 40px); scroll-margin-top: 72px; }
-  .stepper { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
-  .stepper li { margin: 0; position: relative; }
-  .stepper li + li::before { content: ""; position: absolute; top: 20px; left: calc(-50% + 20px); right: calc(50% + 20px); height: 1px; background: #424245; }
-  .stepper li.done + li::before { background: var(--link); }
-  .stepper button {
-    position: relative; width: 100%; min-height: 64px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent;
-    color: var(--secondary); font: 400 12px/1.2 var(--sans); display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;
-  }
-  .stepper .n { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--slate); font: 600 13px/28px var(--sans); text-align: center; transition: background-color 0.25s, color 0.25s; }
-  .stepper li.done .n { box-shadow: inset 0 0 0 1px var(--link); color: var(--link); }
-  .stepper button[aria-current="step"] { color: var(--porcelain); font-weight: 600; }
-  .stepper button[aria-current="step"] .n { background: var(--porcelain); color: #000; box-shadow: none; }
-  .panel:focus { outline: none; }
-  .panel h3 { margin: 0 0 14px; font: 600 clamp(24px, 4.4vw, 32px)/1.13 var(--display); letter-spacing: 0.004em; }
-  .panel h4 { margin: 28px 0 10px; font: 600 19px/1.21 var(--display); letter-spacing: 0.012em; }
-
-  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 0; background: var(--obsidian); border-radius: var(--pill); padding: 4px; margin: 0 0 10px; border: 0; }
-  .segmented legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .segmented label { position: relative; text-align: center; }
-  .segmented input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .segmented span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border-radius: var(--pill); font-size: 16px; color: var(--secondary); transition: background-color 0.25s, color 0.25s; }
-  .segmented input:checked + span { background: var(--porcelain); color: #000; font-weight: 600; }
-  .segmented input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
-
-  .note { background: var(--obsidian); border-radius: 20px; padding: 18px 20px; margin: 0 0 4px; }
-  .note ul { margin: 0; padding-left: 1.2em; }
-  .note li::marker { color: var(--warn); }
-  .note li:last-child { margin-bottom: 0; }
-  .steps-list { padding-left: 1.7em; }
-  .steps-list li { margin-bottom: 8px; padding-left: 2px; }
-  .steps-list li::marker { color: var(--secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-  .row { background: var(--obsidian); border-radius: var(--card); padding: 22px 20px; margin: 12px 0 0; }
-  .row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-  .row-dist { font: 600 28px/1 var(--display); letter-spacing: 0.007em; }
-  .row-meta { color: var(--secondary); font-size: 13px; }
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .fields.four { grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 520px) { .fields.four { grid-template-columns: 1fr 1fr; } }
-  .field label { display: block; font-size: 12px; color: var(--secondary); margin: 0 0 6px 4px; }
-  .field input {
-    width: 100%; min-height: 52px; padding: 0 22px;
-    font: 500 20px/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--porcelain); background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--slate); border-radius: var(--pill); transition: border-color 0.2s;
-  }
-  .field input:hover { border-color: var(--ash); }
-  .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
-  .field input::placeholder { color: var(--slate); font-weight: 400; }
-  .field input[aria-invalid="true"] { border-color: var(--warn); }
-  .result { margin-top: 16px; }
-  .result:empty { margin: 0; }
-  .result > *, #round-out > * { animation: rise 0.45s var(--ease) both; }
-  #round-out { scroll-margin: 76px 0 16px; }
-  .result-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .result-text { font-size: 17px; }
-  .result-text b { font: 600 21px/1 var(--mono); }
-  .result-sub { font-size: 14px; color: var(--secondary); margin: 8px 0 0; }
-  .msg { font-size: 16px; margin: 0; }
-  .msg.warn { color: var(--warn); }
-  .msg.ok { color: var(--ok); }
-  .diag { font-size: 14px; margin: 12px 0 0; padding: 12px 16px; border-radius: 16px; background: rgba(255, 213, 0, 0.1); }
-  .todo { background: var(--obsidian); border-radius: var(--card); padding: 22px 24px; margin: 18px 0 0; }
-  .todo strong { font: 600 21px/1.2 var(--display); letter-spacing: 0.011em; }
-  .todo ul { margin: 12px 0 0; }
-  .todo li:last-child { margin-bottom: 0; }
-  .todo + .small { margin: 12px 0 0; }
-  .calc { list-style: none; padding: 0; font-size: 14px; }
-  .calc li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; margin: 0; border-bottom: 1px solid var(--hair); }
-  .calc li:last-child { border-bottom: 0; }
-  .calc .eq { font-family: var(--mono); overflow-wrap: anywhere; }
-  .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
-    border: 0; border-radius: var(--pill); cursor: pointer; font: 400 17px/1.2 var(--sans); text-decoration: none;
-    color: var(--porcelain); background: transparent; box-shadow: inset 0 0 0 1px var(--slate);
-    transition: background-color 0.2s, transform 0.2s;
-  }
-  .btn:hover { background: rgba(255, 255, 255, 0.08); text-decoration: none; }
-  .btn:active { transform: scale(0.97); }
-  .btn.primary { background: var(--blue); color: #fff; box-shadow: none; }
-  .btn.primary:hover { background: #0077ed; }
-  .btn.capsule { background: rgba(66, 66, 69, 0.72); color: rgba(255, 255, 255, 0.86); box-shadow: none; }
-  .btn.capsule:hover { background: rgba(84, 84, 88, 0.72); }
-  .btn.quiet { box-shadow: none; color: var(--link); padding: 0 6px; }
-  .btn.quiet:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 480px) { .actions .btn.primary { flex: 1 1 100%; } }
-  textarea.copybox { display: block; width: 100%; min-height: 160px; padding: 18px 20px; font: 14px/1.6 var(--mono); color: var(--porcelain); background: var(--obsidian); border: 0; border-radius: 20px; resize: vertical; }
-
-  details { border-top: 1px solid var(--steel); }
-  details:last-of-type { border-bottom: 1px solid var(--steel); }
-  summary { cursor: pointer; font: 600 clamp(17px, 2.6vw, 21px)/1.3 var(--display); padding: 20px 0; min-height: 48px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; flex: none; margin: 0 6px 0 auto; width: 9px; height: 9px; border-right: 1.5px solid var(--ash); border-bottom: 1.5px solid var(--ash); transform: translateY(-3px) rotate(45deg); transition: transform 0.25s; }
-  details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
-  summary .tag { margin-right: 0; }
-  details > p { max-width: 40em; }
-  details > :last-child:not(summary) { margin-bottom: 22px; }
-  .wizard details, .wizard details:last-of-type { border: 0; margin: 14px 0 0; }
-  .wizard summary { display: inline-flex; padding: 0; min-height: 44px; gap: 4px 8px; font: 400 14px/1.3 var(--sans); color: var(--link); }
-  .wizard summary::after { margin: 0 0 0 2px; width: 7px; height: 7px; border-color: var(--link); }
-  .wizard details > :last-child:not(summary) { margin-bottom: 0; }
-  .wizard .table-scroll { background: var(--obsidian); }
-
-  footer { margin-top: clamp(72px, 12vw, 120px); padding: 20px 0 56px; border-top: 1px solid var(--steel); color: var(--ash); font-size: 12px; line-height: 1.5; }
-  footer p { margin: 0; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-  @media (max-width: 520px) {
-    nav.toc { padding: 0 8px; }
-    nav.toc ul { margin: 0 auto; }
-    .toc-name { display: none; }
-    .table-scroll { padding: 4px 4px 6px; }
-    table { font-size: 15px; }
-    th, td { padding: 12px 8px; }
-    th:first-child, td:first-child { padding-left: 14px; }
-    caption { padding: 16px 14px 10px; }
-    .formula { padding: 8px 18px; font-size: 14px; }
-    .row { padding: 20px 16px; }
-    .field input { padding: 0 18px; }
-  }
-</style>
+<meta name="theme-color" content="#161719">
+<meta property="og:title" content="Contax G2 AF 校正">
+<meta property="og:description" content="輸入四位讀數，看出對焦差幾公分，以及該寫回相機的值。">
+<meta property="og:image" content="https://jasonleejr.github.io/contax-g2-af-calibration/img/og.jpg">
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" imagesizes="(min-width: 900px) 108vw, 135vw" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="core.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
-<div class="wrap">
-
-<nav class="toc" aria-label="本頁內容">
-  <span class="toc-name">G2 AF 校正</span>
-  <ul>
-    <li><a href="#guide">精靈</a></li>
-    <li><a href="#targets">基準值</a></li>
-    <li><a href="#field">補充</a></li>
-    <li><a href="#case">實例</a></li>
-    <li><a href="#errata">勘誤</a></li>
-  </ul>
-</nav>
 
 <header class="hero">
-  <p class="eyebrow">非官方互動指南</p>
-  <h1><span class="product">Contax G2</span> AF 校正指南</h1>
-  <p class="lede">依原廠維修手冊 C-5-6，三步完成。</p>
-  <div class="cta">
-    <a class="btn primary" href="#guide" id="cta">開始校正</a>
-    <a class="btn capsule" href="#targets">基準值與公式</a>
+  <div class="wrap hero-text">
+    <h1>Contax G2 <span>AF 校正</span></h1>
+    <p>把主 LCD 上的四位讀數打進來，直接看到對焦差幾公分，和該寫回相機的值。</p>
+    <p class="hero-links">
+      <a class="btn solid" href="#calc">輸入讀數</a>
+      <a class="btn" href="#read">第一次做，先看怎麼讀</a>
+    </p>
   </div>
-  <figure class="stage">
-    <div class="lcd" role="img" aria-label="主 LCD 顯示範例：項目 1A，讀數 54AF">
-      <span class="lcd-tag">1A</span>
-      <span data-seg="54AF"></span>
-    </div>
-    <figcaption>手冊範例：0.50 m 的讀數</figcaption>
-  </figure>
-  <ol class="tiles" aria-label="流程">
-    <li><span data-seg="01"></span><strong>量測</strong><span>抄下讀數</span></li>
-    <li><span data-seg="02"></span><strong>計算</strong><span>手冊公式</span></li>
-    <li><span data-seg="03"></span><strong>寫入</strong><span>存進相機</span></li>
-  </ol>
+  <img class="hero-img" src="img/hero-1400.webp" srcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" sizes="(min-width: 900px) 108vw, 135vw" width="2000" height="1333" alt="暗處的 Contax G2，裝著 Planar 45mm f/2" fetchpriority="high">
 </header>
 
-<section id="guide" aria-labelledby="guide-h">
-  <h2 id="guide-h">調整精靈</h2>
-  <p class="sub">步驟與公式照手冊；<span class="tag extra">非手冊</span>是本頁另加的。資料只存在你的瀏覽器。</p>
-  <div class="wizard" id="wizard">
-    <ol class="stepper" id="stepper" aria-label="進度"></ol>
-    <div class="panel" id="panel" tabindex="-1"></div>
-  </div>
-  <noscript><p class="note">精靈需要開啟 JavaScript。下面的基準值和公式仍可閱讀。</p></noscript>
+<main>
+
+<section id="read" class="wrap" aria-labelledby="read-h">
+  <h2 id="read-h"><b>1</b>讀數</h2>
+  <p class="lead">點任一步，照片會移到那個零件，LCD 顯示你該看到的畫面。</p>
+  <p class="warn-line"><strong>兩件事先記住。</strong>實拍對焦準就不要調。項目 <code>6F</code> 是「全部清除」，在那裡按住快門 2 秒會清空相機的記憶體，轉過頭時別碰快門。</p>
+  <div class="player" id="player-read"></div>
 </section>
 
-<section id="targets" aria-labelledby="targets-h">
-  <h2 id="targets-h">基準值與公式</h2>
-  <p class="sub">出自維修手冊 C-5-6。寫入項目都在調整模式 III。</p>
-  <div class="pair">
-    <div class="table-scroll">
-      <table>
-        <caption>被動 AF · 讀數看 1A</caption>
-        <thead><tr><th>距離</th><th class="num">基準值</th><th class="num">十六進位</th><th>項目</th></tr></thead>
-        <tbody>
-          <tr><td>0.50 m</td><td class="num">21623</td><td class="num">5477</td><td>No. 11</td></tr>
-          <tr><td>1.00 m</td><td class="num">29422</td><td class="num">72EE</td><td>No. 12</td></tr>
-          <tr><td>2.00 m</td><td class="num">33186</td><td class="num">81A2</td><td>No. 13</td></tr>
-          <tr><td>2.95 m</td><td class="num">34380</td><td class="num">864C</td><td>No. 14</td></tr>
-        </tbody>
-      </table>
+<section id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <h2 id="calc-h"><b>2</b>計算</h2>
+    <div class="controls">
+      <fieldset class="seg" id="seg-sys"><legend>系統</legend></fieldset>
+      <fieldset class="seg" id="seg-lens"><legend>你最長的鏡頭</legend></fieldset>
     </div>
-    <div class="table-scroll">
-      <table>
-        <caption>主動 AF · 讀數看 1F</caption>
-        <thead><tr><th>距離</th><th class="num">基準值</th><th class="num">十六進位</th><th>項目</th></tr></thead>
-        <tbody>
-          <tr><td>0.50 m</td><td class="num">736</td><td class="num">02E0</td><td>No. 19</td></tr>
-          <tr><td>1.00 m</td><td class="num">458</td><td class="num">01CA</td><td>No. 20</td></tr>
-          <tr><td>2.00 m</td><td class="num">368</td><td class="num">0170</td><td>No. 21</td></tr>
-          <tr><td>2.95 m</td><td class="num">281</td><td class="num">0119</td><td>No. 22</td></tr>
-        </tbody>
-      </table>
+    <p class="note" id="sys-note" hidden></p>
+    <form class="paste" id="paste" autocomplete="off">
+      <label for="paste-in">整段貼上</label>
+      <div>
+        <input id="paste-in" spellcheck="false" autocapitalize="off" placeholder="0.5m 54cx 54bx 1m 732x 2m 816x No.11 ec">
+        <button class="btn" type="submit">填入</button>
+      </div>
+      <p id="paste-msg" class="small" role="status"></p>
+    </form>
+    <div class="points" id="points"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <noscript><p class="note">計算需要 JavaScript。下面的基準值和公式仍可閱讀。</p></noscript>
+  </div>
+</section>
+
+<section id="write" class="wrap" aria-labelledby="write-h">
+  <h2 id="write-h"><b>3</b>寫入</h2>
+  <p class="lead" id="write-lead"></p>
+  <div class="player" id="player-write"></div>
+  <div class="after" id="write-after"></div>
+</section>
+
+<section id="log" class="wrap" aria-labelledby="log-h" hidden>
+  <h2 id="log-h">你的紀錄</h2>
+  <div id="log-body"></div>
+</section>
+
+<section id="why" class="wrap" aria-labelledby="why-h">
+  <h2 id="why-h"><span><span class="nb">為什麼昨天準，</span><span class="nb">今天又偏</span></span></h2>
+  <div class="cols">
+    <div>
+      <p>同一台 G2 量了三天。每個點是一個距離還原之後的偏差，直線是那天的平均。</p>
+      <p>四個距離幾乎黏在一起，整組卻在幾天內移動了 10 階。被動測距的誤差主要是<strong>一個會漂的零點</strong>，不是四個各自壞掉的距離。</p>
+      <p>所以四個距離同時往一邊偏時，照當天的讀數改，隔幾天可能又跑掉。寫入歷次的平均比較耐用；記下兩次以上，上面的紀錄會替你算。</p>
+    </div>
+    <figure class="drift" id="drift">
+      <figcaption>還原後的偏差（階）。愈左，相機看得愈近。</figcaption>
+    </figure>
+  </div>
+
+  <h3>和手冊算法的差別</h3>
+  <dl class="diffs">
+    <div><dt>現有值不是 00 也能算</dt><dd>手冊假設相機從沒調過。在一台機身上實測，<code>1A</code> 顯示的是套用現有值之後的讀數，所以要把算出的值加上去，不是蓋掉。</dd></div>
+    <div><dt>同一天的讀數一起平均</dt><dd>同樣的值，兩次讀數常差 2 階。只看最後一次會來回改；把每一輪都還原再平均，三輪後的誤差在模擬裡從 2.1 階降到 1.5 階。差超過 8 階的不拿來平均。</dd></div>
+    <div><dt>取最接近的階</dt><dd>手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。差 1 階時，手冊的值會一併列出。</dd></div>
+    <div><dt>2 階以內不叫你改</dt><dd>那是讀數本身的浮動。再改只是在追雜訊。</dd></div>
+    <div><dt>換算成照片看得到的事</dt><dd>誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。</dd></div>
+  </dl>
+</section>
+
+<section id="ref" class="wrap" aria-labelledby="ref-h">
+  <h2 id="ref-h">基準值</h2>
+  <p class="lead">出自維修手冊 C-5-6，寫入項目都在調整模式 III。</p>
+  <div class="cols tables">
+    <div class="scroll"><table>
+      <caption>被動 AF，看項目 1A</caption>
+      <thead><tr><th scope="col">距離</th><th scope="col">十六進位</th><th scope="col">十進位</th><th scope="col">寫入</th></tr></thead>
+      <tbody>
+        <tr><td>0.50 m</td><td>5477</td><td>21623</td><td>No.&nbsp;11</td></tr>
+        <tr><td>1.00 m</td><td>72EE</td><td>29422</td><td>No.&nbsp;12</td></tr>
+        <tr><td>2.00 m</td><td>81A2</td><td>33186</td><td>No.&nbsp;13</td></tr>
+        <tr><td>2.95 m</td><td>864C</td><td>34380</td><td>No.&nbsp;14</td></tr>
+      </tbody>
+    </table></div>
+    <div class="scroll"><table>
+      <caption>主動 AF，看項目 1F</caption>
+      <thead><tr><th scope="col">距離</th><th scope="col">十六進位</th><th scope="col">十進位</th><th scope="col">寫入</th></tr></thead>
+      <tbody>
+        <tr><td>0.50 m</td><td>02E0</td><td>736</td><td>No.&nbsp;19</td></tr>
+        <tr><td>1.00 m</td><td>01CA</td><td>458</td><td>No.&nbsp;20</td></tr>
+        <tr class="fixed"><td>1.50 m<sup>*</sup></td><td>0170</td><td>368</td><td>No.&nbsp;21</td></tr>
+        <tr><td>2.95 m</td><td>0119</td><td>281</td><td>No.&nbsp;22</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3 id="fix150">* 手冊把 1.50 m 印成 2.00 m</h3>
+  <div class="cols">
+    <div>
+      <p>用另外三個基準值反推，368 落在 <strong>1.501 m</strong>。三台 G2 在 2.00 m 實測的是 319 到 331，沒有一台接近 368。</p>
+      <p>這是推算加實測，不是原廠更正。照 2.00 m 去調，會把原本正常的主動 AF 調壞。</p>
+    </div>
+    <div>
+      <p><strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。</p>
+      <p>舊版還說 No.&nbsp;12、13 會牽動 0.50 m 的讀數。重新核對全部數據後，那是第一筆讀數量錯；每個項目只影響自己的距離。</p>
     </div>
   </div>
 
-  <div class="formula" role="group" aria-label="手冊的換算公式">
-    <div>讀數 = ① × 4096 + ② × 256 + ③ × 16 + ④<span>換成十進位</span></div>
-    <div>X = 讀數 − 基準值<span>被動</span></div>
-    <div>X = 基準值 − 讀數<span>主動</span></div>
-    <div>−2033 &lt; X &lt; 2033<span>否則要換 AF 模組</span></div>
-    <div>Y = X<span>X 為正</span></div>
-    <div>Y = 4096 + X<span>X 為負</span></div>
-    <div>Z = Y ÷ 256<span>取整數</span></div>
-    <div>W = Y − Z × 256</div>
-    <div>V = W ÷ 16<span>取整數</span></div>
-    <div>寫入值 = ZV<span>各換成一位十六進位</span></div>
-  </div>
-
-  <div class="formula" role="group" aria-label="手冊的兩個範例">
-    <div>54AF → 21679 → X 56 → Y 56 → Z 0 · W 56 · V 3 → 03<span>被動範例</span></div>
-    <div>031B → 795 → X −59 → Y 4037 → Z F · W 197 · V C → FC<span>主動範例</span></div>
-  </div>
-</section>
-
-<section id="field" aria-labelledby="field-h">
-  <h2 id="field-h">手冊以外的補充</h2>
-  <p class="sub">在一台 G2 上實際調整時發現的事。<span class="tag verified">已實測</span>改值確認過，<span class="tag inferred">推論</span>由數字推得。</p>
-
   <details>
-    <summary>已有值時要相加，不能覆寫 <span class="tag verified">已實測</span></summary>
-    <p>手冊的公式是寫給尚未調整的機身。但項目 1A 的讀數已經包含現有值：No. 12 從 <code>FA</code> 改成 <code>F0</code>，1.00 m 的讀數就從 <code>71F1</code> 變成 <code>72AX</code>，每階約 16。</p>
-    <p>所以現有值不是 <code>00</code> 時，要把手冊調整值加上去。這是有號數相加：<code>FF</code> 是 −1，<code>F0</code> 是 −16。主動 AF 比照辦理，但沒有實測過。</p>
+    <summary>手冊的原始公式</summary>
+    <ol class="formula">
+      <li>讀數換成十進位。</li>
+      <li>被動：X = 讀數 − 基準值。主動：X = 基準值 − 讀數。</li>
+      <li>X 要在 −2033 和 2033 之間，否則得換 AF 模組。</li>
+      <li>X 為正，Y = X；X 為負，Y = 4096 + X。</li>
+      <li>Z = Y ÷ 256 的整數。W = Y − Z × 256。V = W ÷ 16 的整數。</li>
+      <li>Z、V 各換成一位十六進位，合起來就是寫入值。</li>
+    </ol>
+    <p>範例：被動 <code>54AF</code> → X 56 → <code>03</code>。主動 <code>031B</code> → X −59 → <code>FC</code>。</p>
   </details>
   <details>
-    <summary>寫入後再量一次 <span class="tag verified">已實測</span></summary>
-    <p>0.50 m 的讀數會跟著 No. 12、No. 13 的改動一起變，只做一輪 No. 11 可能差很多。遠距離也會：只改 No. 12 和 No. 14，沒動的 No. 13 在 2.00 m 的讀數掉了約 4 階。</p>
-    <p>所以每次寫入後四個距離都要重量，調整值是 <code>00</code>（或 <code>01</code>、<code>FF</code>）就算到位。</p>
-  </details>
-  <details>
-    <summary>同樣的值，讀數會浮動 <span class="tag verified">已實測</span></summary>
-    <p>No. 12 同樣是 <code>EB</code>，兩次量測在 1.00 m 讀到 <code>72EX</code> 和 <code>732X</code>，差約 4 階；0.50 m 單次讀數就在 <code>5477</code>–<code>549F</code> 之間跳。反覆幾輪仍差 1–2 階，多半是量測浮動，可以停手。</p>
-  </details>
-  <details>
-    <summary>來回過頭時取中間值 <span class="tag verified">已實測</span></summary>
-    <p>No. 14 寫 <code>EF</code> 時 2.95 m 低約 4 階，改成 <code>EB</code> 變成高約 4 階：只降 4 階，讀數卻升了 8 階。照公式再算只會在兩個值之間來回，改取中間的 <code>ED</code>。</p>
-  </details>
-  <details>
-    <summary>讀數在跳，或出現 FFFF <span class="tag inferred">推論</span></summary>
-    <p>最後一位跳動可以忽略，第三位取中間值。前兩位也在跳，或常出現 <code>FFFF</code>，代表相機抓不到圖表：加強光線和圖表對比。</p>
-  </details>
-  <details>
-    <summary>圖表與環境</summary>
-    <p>高對比的黑白直條紋、不反光的紙、明亮均勻的光線。另備捲尺。</p>
-  </details>
-  <details>
-    <summary>檢查相機有沒有移位 <span class="tag verified">已實測</span></summary>
-    <p>原地切到項目 <code>1F</code>：主動 AF 讀數和上次一樣，距離就沒變。前提是主動 AF 的值沒有動過。</p>
-  </details>
-  <details>
-    <summary>近距離很敏感 <span class="tag inferred">推論</span></summary>
-    <p>被動 AF 的 1 階約等於：0.50 m 處 0.5 mm、1.00 m 處 2 mm、2.00 m 處 8 mm、2.95 m 處 2 cm。</p>
+    <summary>手冊的其他筆誤</summary>
+    <ul>
+      <li>組合最終值那一步寫「高位用 W」，應該是 Z；旁邊的圖是對的。</li>
+      <li>主動 AF 的計算範例印成 736 − 1947，應該是 736 − 795。</li>
+      <li>主動 AF 的重複寫入要你參照步驟 13、14，應該是 12、13。</li>
+    </ul>
   </details>
 </section>
 
-<section id="case" aria-labelledby="case-h">
-  <h2 id="case-h">實例</h2>
-  <p class="sub">一台對焦偏前的 G2，被動 AF 分兩次調整。表中是「項目的值 · 讀數」，最後一欄只有值。</p>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>項目</th><th class="num">調整前</th><th class="num">第一次</th><th class="num">最後</th></tr></thead>
-      <tbody>
-        <tr><td>No. 11<br><span class="ref">0.50 m</span></td><td class="num">EF · 521F</td><td class="num">EC · 547X</td><td class="num">F0</td></tr>
-        <tr><td>No. 12<br><span class="ref">1.00 m</span></td><td class="num">FA · 71F1</td><td class="num">EB · 72EX</td><td class="num">ED</td></tr>
-        <tr><td>No. 13<br><span class="ref">2.00 m</span></td><td class="num">F5 · 80B1</td><td class="num">E8 · 81BX</td><td class="num">EE</td></tr>
-        <tr><td>No. 14<br><span class="ref">2.95 m</span></td><td class="num">F5 · 85FX</td><td class="num">沒調</td><td class="num">ED</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul>
-    <li>第一次：No. 11 先寫成 <code>C9</code>（<code>EF</code> + <code>DA</code>），0.50 m 的讀數衝到 <code>56A8</code>，重量後修正為 <code>EC</code>。</li>
-    <li>之後重量：No. 12、No. 13 的值沒變，1.00 m 卻讀到 <code>732X</code>、2.00 m 讀到 <code>822X</code>，沒調過的 2.95 m 是 <code>85FX</code>。</li>
-    <li>第二次：四個距離一起調，來回了四輪。No. 12 寫 <code>EE</code> 偏低、<code>EC</code> 偏高，No. 14 寫 <code>EF</code> 偏低、<code>EB</code> 偏高，最後取中間值後停手。</li>
-    <li>主動 AF 沒有調。</li>
-  </ul>
-</section>
+</main>
 
-<section id="errata" aria-labelledby="errata-h">
-  <h2 id="errata-h">手冊勘誤</h2>
-  <p class="sub">維修手冊 C-5-6 的三處筆誤，精靈用的是修正後的內容。</p>
-  <div class="table-scroll">
-    <table class="loose">
-      <thead><tr><th>位置</th><th>手冊寫的</th><th>應該是</th></tr></thead>
-      <tbody>
-        <tr><td>被動 AF，組合最終值</td><td>高位用 W</td><td>高位用 Z</td></tr>
-        <tr><td>主動 AF，計算範例</td><td class="num">736 − 1947</td><td class="num">736 − 795</td></tr>
-        <tr><td>主動 AF，重複寫入</td><td>參照步驟 13、14</td><td>參照步驟 12、13</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<footer>
-  <p>非官方整理，與 Contax、京瓷及原廠服務單位無關；內容不保證正確，風險自負。基準值、公式與步驟依維修手冊 C-5-6。</p>
+<footer class="wrap">
+  <p>非官方整理，與 Contax、京瓷及原廠服務單位無關。寫錯值會讓對焦變差，風險自負。你輸入的數字只存在這台裝置的瀏覽器裡。</p>
 </footer>
 
-</div>
-
-<script>
-(function () {
-  'use strict';
-
-  // 基準值、項目編號與算法依維修手冊 C-5-6；列的順序就是手冊的順序。
-  // calcFrom 是手冊裡「十六進位換十進位」那一步的編號，後面的步驟依序往下排。
-  var SYS = {
-    passive: {
-      name: '被動 AF', item: '1A', sign: 1, calcFrom: 8,
-      rows: [
-        { d: '0.50', ref: 21623, no: 11 },
-        { d: '1.00', ref: 29422, no: 12 },
-        { d: '2.00', ref: 33186, no: 13 },
-        { d: '2.95', ref: 34380, no: 14 }
-      ],
-      demo: { 11: '54AF' }
-    },
-    active: {
-      name: '主動 AF', item: '1F', sign: -1, calcFrom: 7,
-      rows: [
-        { d: '0.50', ref: 736, no: 19 },
-        { d: '1.00', ref: 458, no: 20 },
-        { d: '2.00', ref: 368, no: 21 },
-        { d: '2.95', ref: 281, no: 22 }
-      ],
-      demo: { 19: '031B' }
-    }
-  };
-  var KEY = 'g2af-guide-v3';
-  var STEPS = ['開始', '現有值', '量測', '計算', '完成'];
-  var EXTRA = '<span class="tag extra">非手冊</span>';
-
-  // 七段顯示器：a 上、b 右上、c 右下、d 下、e 左下、f 左上、g 中
-  var SEG = {
-    '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg', '5': 'acdfg',
-    '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
-    'A': 'abcefg', 'B': 'cdefg', 'C': 'adef', 'D': 'bcdeg', 'E': 'adefg', 'F': 'aefg', '-': 'g'
-  };
-  var SHAPE = {
-    a: [2.4, 0, 7.2, 2], b: [10, 2.4, 2, 6.4], c: [10, 11.2, 2, 6.4], d: [2.4, 18, 7.2, 2],
-    e: [0, 11.2, 2, 6.4], f: [0, 2.4, 2, 6.4], g: [2.4, 9, 7.2, 2]
-  };
-  function segSvg(text) {
-    var chars = String(text).toUpperCase().split('');
-    var out = '<svg viewBox="0 0 ' + (chars.length * 16 - 4) + ' 20" aria-hidden="true" focusable="false">';
-    chars.forEach(function (ch, i) {
-      var on = SEG[ch] || '';
-      Object.keys(SHAPE).forEach(function (k) {
-        var s = SHAPE[k];
-        out += '<rect class="' + (on.indexOf(k) >= 0 ? 'seg-on' : 'seg-off') + '" x="' + (s[0] + i * 16) +
-          '" y="' + s[1] + '" width="' + s[2] + '" height="' + s[3] + '" rx="0.9"/>';
-      });
-    });
-    return out + '</svg>';
-  }
-  document.querySelectorAll('[data-seg]').forEach(function (el) {
-    el.innerHTML = segSvg(el.getAttribute('data-seg'));
-  });
-
-  function toHex(n, len) {
-    var s = n.toString(16).toUpperCase();
-    while (s.length < len) s = '0' + s;
-    return s;
-  }
-  function hex8(signed) { return toHex(signed & 0xFF, 2); }
-  function signed8(n) { return n > 127 ? n - 256 : n; }
-  function num(n) { return (n < 0 ? '−' : '') + Math.abs(n); }
-  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
-  }
-
-  function parseReading(raw) {
-    var s = clean(raw);
-    if (s === '') return { empty: true };
-    if (!/^[0-9A-F]{4}$/.test(s)) return { error: '請輸入主 LCD 上的四位十六進位讀數，例如 54AF。' };
-    return { value: parseInt(s, 16), text: s };
-  }
-  function parseStored(raw) {
-    var s = clean(raw);
-    if (s === '') return { unknown: true };
-    if (!/^[0-9A-F]{1,2}$/.test(s)) return { error: '請輸入兩位十六進位，例如 00 或 FA。' };
-    var n = parseInt(s, 16);
-    return { value: signed8(n), text: toHex(n, 2) };
-  }
-
-  // 手冊的算法，一步不改：X → Y → Z、W、V → 兩位數 ZV。m 是十進位讀數。
-  function manualCalc(sys, row, m) {
-    var x = sys.sign === 1 ? m - row.ref : row.ref - m;
-    var c = { m: m, x: x, ok: x > -2033 && x < 2033 };
-    if (!c.ok) return c;
-    c.y = x >= 0 ? x : 4096 + x;
-    c.z = Math.floor(c.y / 256);
-    c.w = c.y - c.z * 256;
-    c.v = Math.floor(c.w / 16);
-    c.hex = toHex(c.z, 1) + toHex(c.v, 1);
-    c.val = signed8(c.z * 16 + c.v);
-    return c;
-  }
-
-  function fresh() {
-    return { sys: 'passive', step: 0, backup: {}, cur: { passive: {}, active: {} }, draft: { passive: {}, active: {} },
-      rounds: { passive: [], active: [] }, calc: { passive: false, active: false }, confirmReset: false };
-  }
-  var state = fresh();
-  function load() {
-    try {
-      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (s && SYS[s.sys] && s.rounds && s.cur && s.draft && s.backup) { state = s; state.confirmReset = false; }
-    } catch (e) { /* 沒有儲存空間也能照常使用 */ }
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 同上 */ }
-  }
-  function storedStr(sysKey, no) {
-    var c = state.cur[sysKey][no];
-    if (c != null && c !== '') return c;
-    return state.backup[no] || '';
-  }
-  // 這個項目在歷次計算裡的紀錄，由舊到新。
-  function seen(sysKey, no) {
-    var out = [];
-    state.rounds[sysKey].forEach(function (rd) {
-      rd.rows.forEach(function (r) { if (r.no === no) out.push(r); });
-    });
-    return out;
-  }
-
-  // 一次計算。純函式：只看 state 裡的讀數和現有值。
-  // 手冊的前提是項目尚未調整（現有值 00）。現有值不是 00 時，把手冊調整值加在現有值上（非手冊）。
-  function evaluate(sysKey) {
-    var sys = SYS[sysKey];
-    var rows = sys.rows.map(function (row) {
-      var r = parseReading(state.draft[sysKey][row.no]);
-      var s = parseStored(storedStr(sysKey, row.no));
-      var o = { row: row };
-      if (r.empty) { o.skip = true; return o; }
-      if (r.error) { o.error = r.error; o.field = 'reading'; return o; }
-      if (s.error) { o.error = s.error; o.field = 'stored'; return o; }
-      o.readingHex = r.text;
-      o.calc = manualCalc(sys, row, r.value);
-      o.known = !s.unknown;
-      o.stored = s.unknown ? 0 : s.value;
-      o.storedHex = s.unknown ? '' : s.text;
-      if (!o.calc.ok) { o.verdict = 'range'; return o; }
-      o.next = o.stored + o.calc.val;
-      if (o.next < -127 || o.next > 127) { o.verdict = 'sum'; return o; }
-      o.writeHex = hex8(o.next);
-      o.verdict = o.known && o.calc.val === 0 ? 'keep' : 'write';
-      return o;
-    });
-    var live = rows.filter(function (o) { return !o.skip && !o.error; });
-    return {
-      rows: rows, live: live,
-      writes: live.filter(function (o) { return o.verdict === 'write'; }),
-      hasError: rows.some(function (o) { return o.error; }),
-      blocked: live.some(function (o) { return o.verdict === 'range' || o.verdict === 'sum'; })
-    };
-  }
-  window.g2af = { evaluate: evaluate, manualCalc: manualCalc, SYS: SYS, getState: function () { return state; } };
-
-  function recordRound(sysKey, ev) {
-    state.rounds[sysKey].push({ rows: ev.live.map(function (o) {
-      return { no: o.row.no, d: o.row.d, reading: o.readingHex, stored: o.storedHex,
-        manual: o.calc.ok ? o.calc.hex : '', verdict: o.verdict, write: o.writeHex || '' };
-    }) });
-    ev.writes.forEach(function (o) { state.cur[sysKey][o.row.no] = o.writeHex; });
-    state.draft[sysKey] = {};
-    state.calc[sysKey] = false;
-  }
-
-  var stepperEl = document.getElementById('stepper');
-  var panel = document.getElementById('panel');
-  var wizard = document.getElementById('wizard');
-
-  function nav(prev, next, nextLabel) {
-    return '<div class="actions">' +
-      (next != null ? '<button type="button" class="btn primary" data-go="' + next + '">' + (nextLabel || '下一步') + '</button>' : '') +
-      (prev != null ? '<button type="button" class="btn" data-go="' + prev + '">上一步</button>' : '') +
-      '</div>';
-  }
-
-  function viewStart() {
-    return '<h3>開始之前</h3>' +
-      '<div class="note" role="note"><ul>' +
-        '<li>實拍對焦是準的，就不要調。</li>' +
-        '<li>怎麼進入手動調整模式在手冊的其他章節，這裡不教。</li>' +
-        '<li>值會寫進相機的 EEPROM，下一步先抄下現有值以便還原。</li>' +
-      '</ul></div>' +
-      '<h4>要調哪一個？</h4>' +
-      '<fieldset class="segmented"><legend>AF 系統</legend>' +
-        '<label><input type="radio" name="sys" value="passive"' + (state.sys === 'passive' ? ' checked' : '') + '><span>被動 AF · 1A</span></label>' +
-        '<label><input type="radio" name="sys" value="active"' + (state.sys === 'active' ? ' checked' : '') + '><span>主動 AF · 1F</span></label>' +
-      '</fieldset>' +
-      '<p class="small muted">手冊的順序：先被動，再主動。</p>' +
-      '<h4>工具</h4>' +
-      '<p>AF 圖表、三腳架。' + EXTRA + '另備捲尺和 3 m 以上的空間。</p>' +
-      nav(null, 1, '開始');
-  }
-
-  function backupFields(nos) {
-    return '<div class="fields four">' + nos.map(function (no) {
-      return '<div class="field"><label for="bk-' + no + '">No. ' + no + '</label>' +
-        '<input id="bk-' + no + '" data-backup="' + no + '" maxlength="2" spellcheck="false" autocapitalize="characters" placeholder="--" value="' + esc(state.backup[no] || '') + '"></div>';
-    }).join('') + '</div>';
-  }
-  function viewBackup() {
-    return '<h3>抄下現有的值</h3>' +
-      '<p>' + EXTRA + '調壞時照這張表改回去就能還原。</p>' +
-      '<ol class="steps-list">' +
-        '<li>A.B.C. 撥桿撥到「±1.0」（調整模式 III），主開關在「ON」。</li>' +
-        '<li>轉對焦轉盤切換項目，主 LCD 顯示兩位數值。</li>' +
-        '<li>只看不改：不要撥到「AEL」，不要按快門。</li>' +
-      '</ol>' +
-      '<h4>被動 AF</h4>' + backupFields([11, 12, 13, 14]) +
-      '<h4>主動 AF</h4>' + backupFields([19, 20, 21, 22]) +
-      nav(0, 2);
-  }
-
-  function viewSetup() {
-    var sysKey = state.sys, sys = SYS[sysKey];
-    var steps = [];
-    if (sysKey === 'passive') steps.push('把 AF 圖表固定在牆上。');
-    steps.push('進入手動調整模式。');
-    steps.push('A.B.C. 撥桿撥到「OFF」（調整模式 I）。');
-    steps.push('轉對焦轉盤，選到項目 No. <code>' + sys.item + '</code>。');
-    steps.push('相機裝上三腳架。');
-    steps.push('光軸垂直於圖表，圖表到機身「距離基準標記」0.50 m，抄下主 LCD 的四位讀數。');
-    steps.push('同樣方式抄下 1.00、2.00、2.95 m 的讀數。');
-    return '<h3>' + sys.name + ' · 量測</h3>' +
-      '<p class="small muted">手冊步驟 1～' + steps.length + '</p>' +
-      '<ol class="steps-list">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
-      '<details><summary>讀數在跳，或出現 FFFF ' + EXTRA + '</summary><ul>' +
-        '<li>最後一位跳動可以忽略，第三位取中間值。</li>' +
-        '<li>前兩位也在跳，或常出現 <code>FFFF</code>：相機抓不到圖表，加強光線和圖表對比。</li>' +
-      '</ul></details>' +
-      nav(1, 3, '輸入讀數');
-  }
-
-  function calcDetails(o, sys) {
-    var c = o.calc, n = sys.calcFrom;
-    var lines = [
-      [o.readingHex + ' → ' + c.m, n],
-      ['X = ' + (sys.sign === 1 ? c.m + ' − ' + o.row.ref : o.row.ref + ' − ' + c.m) + ' = ' + num(c.x), n + 1]
-    ];
-    if (c.ok) {
-      lines.push([c.x >= 0 ? 'Y = X = ' + c.y : 'Y = 4096 + (' + num(c.x) + ') = ' + c.y, n + 1]);
-      lines.push(['Z = ' + c.y + ' ÷ 256 取整數 = ' + c.z + ' → ' + toHex(c.z, 1), n + 2]);
-      lines.push(['W = ' + c.y + ' − ' + c.z + ' × 256 = ' + c.w, n + 2]);
-      lines.push(['V = ' + c.w + ' ÷ 16 取整數 = ' + c.v + ' → ' + toHex(c.v, 1), n + 2]);
-      lines.push(['調整值 ZV = ' + c.hex, n + 2]);
-    }
-    return '<details><summary>算式</summary><ul class="calc">' + lines.map(function (l) {
-      return '<li><span class="eq">' + l[0] + '</span><span class="ref">手冊步驟 ' + l[1] + '</span></li>';
-    }).join('') + '</ul></details>';
-  }
-
-  function rowResult(o, sysKey) {
-    if (o.skip) return '';
-    if (o.error) return '<p class="msg warn">⚠ ' + o.error + '</p>';
-    var sys = SYS[sysKey], no = o.row.no, c = o.calc, html;
-    if (o.verdict === 'range') {
-      html = '<p class="msg warn">⚠ 無法調整：X = ' + num(c.x) + '，超出手冊的 ±2033，手冊的處置是更換 AF 模組。</p>' +
-        '<p class="result-sub">' + EXTRA + (o.readingHex === 'FFFF' ? '<code>FFFF</code> 多半是沒量到，請重讀。' : '先確認距離和讀數沒有抄錯。') + '</p>';
-    } else if (o.verdict === 'sum') {
-      html = '<p class="msg warn">⚠ 無法調整：現有值 ' + o.storedHex + ' + 手冊值 ' + c.hex + ' 超出可寫入的範圍。</p>' +
-        '<p class="result-sub">' + EXTRA + '先確認現有值和讀數沒有抄錯。</p>';
-    } else if (o.verdict === 'keep') {
-      html = '<p class="msg ok">✓ 手冊調整值 <b class="hex">00</b>，No. ' + no + ' 維持 <b class="hex">' + o.storedHex + '</b>。</p>';
-    } else {
-      var added = o.known && o.stored !== 0;
-      html = '<div class="result-main"><div class="lcd" aria-hidden="true">' + segSvg(o.writeHex) + '</div>' +
-        '<div class="result-text">No. ' + no + (added ? '：<b>' + o.storedHex + '</b> → <b>' + o.writeHex + '</b>' : ' 寫入 <b>' + o.writeHex + '</b>') + '</div></div>' +
-        '<p class="result-sub">手冊調整值 <code>' + c.hex + '</code>（X = ' + num(c.x) + '）</p>';
-      if (added) {
-        html += '<p class="result-sub">' + EXTRA + '現有值 ' + o.storedHex + ' + 手冊值 ' + c.hex + ' = ' + o.writeHex + (sysKey === 'active' ? '（主動 AF 未實測）' : '') + '</p>';
-      } else if (!o.known) {
-        html += '<p class="diag">⚠ 沒填現有值，以 <code>00</code> 計算。不是 00 請填上再算。</p>';
-      }
-    }
-    return html + calcDetails(o, sys);
-  }
-
-  function roundSummary(ev, sysKey) {
-    if (ev.live.length === 0 && !ev.hasError) return '<p class="msg warn">⚠ 還沒有輸入讀數。</p>';
-    if (ev.hasError) return '<p class="msg warn">⚠ 有欄位要修正，改好再按「計算」。</p>';
-    if (ev.blocked) return '<p class="msg warn">⚠ 有距離無法調整，先處理上面的警告。</p>';
-    var sys = SYS[sysKey], t = sys.calcFrom + 3, w = sys.calcFrom + 4;
-    var partial = ev.live.length < sys.rows.length
-      ? '<p class="small muted">手冊要求四個距離都做；留空的距離維持原值。</p>' : '';
-    if (ev.writes.length === 0) {
-      return '<div class="todo"><strong>✓ 依手冊公式，都不用更動。</strong></div>' + partial +
-        '<div class="actions"><button type="button" class="btn primary" data-act="finish">看總結</button></div>';
-    }
-    var first = sys.rows[0].no;
-    var rest = sys.rows.slice(1).map(function (r) { return 'No. ' + r.no; }).join('、');
-    var wrote = {};
-    ev.writes.forEach(function (o) { wrote[o.row.no] = true; });
-    var coupled = sysKey === 'passive' && wrote[11] && (wrote[12] || wrote[13]);
-    return '<div class="todo"><strong>要寫入的值</strong> <span class="ref">手冊步驟 ' + t + '</span><ul>' +
-        ev.writes.map(function (o) {
-          return '<li>No. ' + o.row.no + '（' + o.row.d + ' m）：' + (o.known && o.stored !== 0 ? '<b class="hex">' + o.storedHex + '</b> → ' : '') + '<b class="hex">' + o.writeHex + '</b></li>';
-        }).join('') +
-      '</ul></div>' + partial +
-      (coupled ? '<p class="diag">' + EXTRA + '0.50 m 的讀數會被 No. 12、13 牽動，寫入後請再量一次。</p>' : '') +
-      '<details open><summary>寫入步驟 <span class="ref">手冊步驟 ' + w + '～' + (w + 6) + '</span></summary><ol class="steps-list" start="' + w + '">' +
-        '<li>A.B.C. 撥桿撥到「±1.0」（調整模式 III）。</li>' +
-        '<li>轉對焦轉盤，選到項目 No. ' + first + '。</li>' +
-        '<li>主開關「ON」→「AEL」，轉對焦轉盤改成上面的值。</li>' +
-        '<li>' + rest + ' 同樣做法：先回「ON」選項目，再到「AEL」改值。</li>' +
-        '<li>主開關回「ON」，選到項目 No. <code>00</code>。</li>' +
-        '<li>按快門鈕，寫入 EEPROM。</li>' +
-        '<li>關閉主開關或關上後蓋，結束。</li>' +
-      '</ol></details>' +
-      '<div class="actions"><button type="button" class="btn primary" data-act="apply">已寫入，看總結</button></div>';
-  }
-
-  function historyHtml(sysKey) {
-    var rounds = state.rounds[sysKey];
-    if (!rounds.length) return '';
-    var body = rounds.map(function (rd, i) {
-      return rd.rows.map(function (r) {
-        return '<tr><td>第 ' + (i + 1) + ' 次</td><td>' + r.d + ' m</td><td class="num">' + r.reading + '</td><td class="num">' + (r.stored || '—') + '</td><td class="num">' + (r.manual || '—') + '</td><td>' +
-          (r.verdict === 'write' ? '寫入 <span class="hex">' + r.write + '</span>' : r.verdict === 'keep' ? '不用更動' : '無法調整') + '</td></tr>';
-      }).join('');
-    }).join('');
-    return '<details><summary>之前的紀錄（' + rounds.length + ' 次）</summary><div class="table-scroll"><table>' +
-      '<thead><tr><th>次數</th><th>距離</th><th class="num">讀數</th><th class="num">當時的值</th><th class="num">手冊調整值</th><th>結果</th></tr></thead><tbody>' + body + '</tbody></table></div></details>';
-  }
-
-  function viewAdjust() {
-    var sysKey = state.sys, sys = SYS[sysKey];
-    var ev = state.calc[sysKey] ? evaluate(sysKey) : null;
-    var n = state.rounds[sysKey].length + 1, c = sys.calcFrom;
-    var html = '<h3>' + sys.name + ' · 計算與寫入' + (n > 1 ? '（第 ' + n + ' 次）' : '') + '</h3>' +
-      '<p class="small muted">手冊步驟 ' + c + '～' + (c + 2) + (n > 1 ? '。現有值已更新為上次寫入的值。' : '') + '</p>';
-    sys.rows.forEach(function (row, i) {
-      var o = ev ? ev.rows[i] : null;
-      html += '<div class="row"><div class="row-head"><span class="row-dist">' + row.d + ' m</span>' +
-          '<span class="row-meta">No. ' + row.no + ' · 基準值 ' + row.ref + '</span></div>' +
-        '<div class="fields">' +
-          '<div class="field"><label for="rd-' + row.no + '">項目 ' + sys.item + ' 讀數</label>' +
-            '<input id="rd-' + row.no + '" data-reading="' + row.no + '" maxlength="4" spellcheck="false" autocapitalize="characters" placeholder="----" value="' + esc(state.draft[sysKey][row.no] || '') + '"' +
-            (o && o.error && o.field === 'reading' ? ' aria-invalid="true"' : '') + ' aria-describedby="out-' + row.no + '"></div>' +
-          '<div class="field"><label for="st-' + row.no + '">No. ' + row.no + ' 現有值</label>' +
-            '<input id="st-' + row.no + '" data-stored="' + row.no + '" maxlength="2" spellcheck="false" autocapitalize="characters" placeholder="--" value="' + esc(storedStr(sysKey, row.no)) + '"' +
-            (o && o.error && o.field === 'stored' ? ' aria-invalid="true"' : '') + ' aria-describedby="out-' + row.no + '"></div>' +
-        '</div><div class="result" id="out-' + row.no + '" data-out>' + (o ? rowResult(o, sysKey) : '') + '</div></div>';
-    });
-    html += '<div class="actions"><button type="button" class="btn' + (ev ? '' : ' primary') + '" data-act="calc">計算</button>' +
-      (n === 1 && !ev ? '<button type="button" class="btn quiet" data-act="demo">填入手冊範例</button>' : '') + '</div>';
-    html += '<div id="round-out" data-out aria-live="polite">' + (ev ? roundSummary(ev, sysKey) : '') + '</div>';
-    html += historyHtml(sysKey);
-    html += nav(2, null);
-    return html;
-  }
-
-  function summaryRows(sysKey) {
-    return SYS[sysKey].rows.map(function (row) {
-      var s = seen(sysKey, row.no);
-      return { row: row, orig: clean(state.backup[row.no]) || (s.length ? s[0].stored : ''), now: clean(storedStr(sysKey, row.no)), seen: s[s.length - 1] || null };
-    });
-  }
-  function summaryText(sysKey) {
-    var sys = SYS[sysKey];
-    var lines = ['Contax G2 ' + sys.name + ' 校正紀錄'];
-    summaryRows(sysKey).forEach(function (s) {
-      lines.push('No. ' + s.row.no + '（' + s.row.d + ' m）：原本 ' + (s.orig || '未記錄') + ' → 現在 ' + (s.now || '未記錄') +
-        (s.seen ? '，最後讀數 ' + s.seen.reading + '，基準值 ' + toHex(s.row.ref, 4) : '，沒有量'));
-    });
-    lines.push('共計算 ' + state.rounds[sysKey].length + ' 次');
-    return lines.join('\n');
-  }
-  function viewDone() {
-    var sysKey = state.sys, sys = SYS[sysKey];
-    var rows = summaryRows(sysKey);
-    var other = sysKey === 'passive' ? 'active' : 'passive';
-    return '<h3>' + sys.name + ' · 完成</h3>' +
-      '<div class="table-scroll"><table><thead><tr><th>項目</th><th class="num">原本</th><th class="num">現在</th><th class="num">讀數</th><th class="num">基準值</th></tr></thead><tbody>' +
-      rows.map(function (s) {
-        return '<tr><td>No. ' + s.row.no + '<br><span class="ref">' + s.row.d + ' m</span></td><td class="num">' + (esc(s.orig) || '—') + '</td><td class="num">' + (esc(s.now) || '—') +
-          '</td><td class="num">' + (s.seen ? s.seen.reading : '—') + '</td><td class="num">' + toHex(s.row.ref, 4) + '</td></tr>';
-      }).join('') + '</tbody></table></div>' +
-      '<h4>接下來</h4><ul>' +
-        '<li>' + EXTRA + '建議再量一次；調整值是 <code>00</code>（或 <code>01</code>、<code>FF</code>）就算到位。</li>' +
-        '<li>' + EXTRA + '用大光圈實拍確認。</li>' +
-        '<li>要還原，把項目改回「原本」欄的值。</li>' +
-      '</ul>' +
-      '<h4>紀錄</h4>' +
-      '<textarea class="copybox" id="copybox" readonly aria-label="校正紀錄文字">' + esc(summaryText(sysKey)) + '</textarea>' +
-      '<div class="actions"><button type="button" class="btn" data-act="copy">複製紀錄</button>' +
-        '<button type="button" class="btn" data-go="2">再量一次</button>' +
-        '<button type="button" class="btn" data-act="switch" data-sys="' + other + '">接著做' + SYS[other].name + '</button></div>' +
-      '<div class="actions">' + (state.confirmReset
-        ? '<span class="msg warn" style="align-self:center">確定清除這台裝置上的所有紀錄？</span><button type="button" class="btn" data-act="reset-yes">確定清除</button><button type="button" class="btn" data-act="reset-no">取消</button>'
-        : '<button type="button" class="btn quiet" data-act="reset">清除所有紀錄，重新開始</button>') + '</div>';
-  }
-
-  var VIEWS = [viewStart, viewBackup, viewSetup, viewAdjust, viewDone];
-  function render(focus) {
-    stepperEl.innerHTML = STEPS.map(function (name, i) {
-      var done = i < state.step;
-      return '<li' + (done ? ' class="done"' : '') + '><button type="button" data-go="' + i + '"' + (i === state.step ? ' aria-current="step"' : '') +
-        '><span class="n">' + (done ? '✓' : i + 1) + '</span>' + name + '</button></li>';
-    }).join('');
-    panel.innerHTML = VIEWS[state.step]();
-    if (focus) {
-      panel.focus({ preventScroll: true });
-      var top = wizard.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.5) wizard.scrollIntoView({ block: 'start' });
-    }
-  }
-
-  wizard.addEventListener('input', function (e) {
-    var t = e.target;
-    if (t.hasAttribute('data-backup')) { state.backup[t.getAttribute('data-backup')] = t.value; save(); return; }
-    var isReading = t.hasAttribute('data-reading'), isStored = t.hasAttribute('data-stored');
-    if (!isReading && !isStored) return;
-    var no = t.getAttribute(isReading ? 'data-reading' : 'data-stored');
-    (isReading ? state.draft : state.cur)[state.sys][no] = t.value;
-    if (state.calc[state.sys]) {
-      // 輸入一改，舊的結果就作廢；清掉結果但保留游標位置。
-      state.calc[state.sys] = false;
-      panel.querySelectorAll('[data-out]').forEach(function (el) { el.innerHTML = ''; });
-      panel.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-      var calcBtn = panel.querySelector('[data-act="calc"]');
-      if (calcBtn) calcBtn.classList.add('primary');
-    }
-    save();
-  });
-  wizard.addEventListener('change', function (e) {
-    if (e.target.name === 'sys') { state.sys = e.target.value; save(); }
-  });
-  wizard.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b || !wizard.contains(b)) return;
-    if (b.hasAttribute('data-go')) {
-      state.step = parseInt(b.getAttribute('data-go'), 10); state.confirmReset = false;
-      save(); render(true); return;
-    }
-    var act = b.getAttribute('data-act'), sysKey = state.sys, ev;
-    if (act === 'calc') {
-      state.calc[sysKey] = true; save(); render(false);
-      var out = document.getElementById('round-out');
-      if (out) out.scrollIntoView({ block: 'nearest' });
-    } else if (act === 'apply' || act === 'finish') {
-      ev = evaluate(sysKey);
-      if (ev.hasError || ev.blocked || ev.live.length === 0) return;
-      recordRound(sysKey, ev);
-      state.step = 4;
-      save(); render(true);
-    } else if (act === 'demo') {
-      var demo = SYS[sysKey].demo;
-      Object.keys(demo).forEach(function (no) {
-        state.draft[sysKey][no] = demo[no];
-        if (storedStr(sysKey, no) === '') state.cur[sysKey][no] = '00';
-      });
-      state.calc[sysKey] = false; save(); render(false);
-    } else if (act === 'switch') {
-      state.sys = b.getAttribute('data-sys'); state.step = 2; save(); render(true);
-    } else if (act === 'copy') {
-      var box = document.getElementById('copybox');
-      box.focus(); box.select();
-      try { navigator.clipboard.writeText(box.value).then(function () { b.textContent = '已複製'; }, function () { b.textContent = '請手動複製上面的文字'; }); }
-      catch (err) { b.textContent = '請手動複製上面的文字'; }
-    } else if (act === 'reset') {
-      state.confirmReset = true; render(false);
-    } else if (act === 'reset-no') {
-      state.confirmReset = false; render(false);
-    } else if (act === 'reset-yes') {
-      state = fresh(); save(); render(true);
-    }
-  });
-
-  load();
-  render(false);
-  if (state.step > 0 || state.rounds.passive.length || state.rounds.active.length) {
-    document.getElementById('cta').textContent = '繼續校正';
-  }
-})();
-</script>
 </body>
 </html>
