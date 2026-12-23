@@ -125,7 +125,7 @@
         WINDOWS[state.sys].r.forEach(function (r) {
           var p = 5, x = r[0] - p, y = r[1] - p, rw = r[2] + 2 * p, rh = r[3] + 2 * p;
           holes += 'M' + x + ' ' + y + 'h' + rw + 'v' + rh + 'h' + -rw + 'z';
-          rings += '<rect class="ring" style="stroke-width:' + 2.5 * px + '" x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="' + 5 * px + '"/>';
+          rings += '<rect class="ring" style="stroke-width:' + 2.5 * px + '" x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="' + 9 * px + '"/>';
         });
         tags = WINDOWS[state.sys].t.map(function (t) { return '<text class="tag" style="font-size:' + 16 * px + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
       } else keys.forEach(function (n) {
