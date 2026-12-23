@@ -150,6 +150,55 @@
   function sessionMean(z) { return AF.sessions([{ t: 0, sys: 'passive', rows: [] }].concat(z.map(function (v, i) { return { t: i * 60000, sys: 'passive', rows: [{ no: 12, zero: v }] }; })), 'passive')[0].mean[12]; }
   eq([sessionMean([-38, -20]), sessionMean([-20, -22]), sessionMean([-20, -38, -22]), sessionMean([-5])], [-20, -21, -21, -5], '同一天的代表值排除量錯的');
 
+  /* ---------- 對焦以外的項目 ---------- */
+  eq(['26', ' ２６ ', '−5', '-12', '+3', ''].map(AF.parseDec), [26, 26, -5, -12, 3, null], '十進位'); ok(isNaN(AF.parseDec('1A')) && isNaN(AF.parseDec('2.5')), '不是整數');
+  eq(['+0.3', '−0.5EV', '.7', '-1/2', '0', ''].map(AF.parseEV), [0.3, -0.5, 0.7, -0.5, 0, null], '曝光差'); ok(isNaN(AF.parseEV('abc')) && isNaN(AF.parseEV('1/0')), '曝光差看不懂');
+  eq(['252', '252us', '252 µs', '0.252', '0.252ms', '0.000252s'].map(function (t) { return Math.round(AF.parseTime(t)); }), [252, 252, 252, 252, 252, 252], '快門時間的寫法');
+  near(AF.parseTime('1/4000'), 250, 1e-9, '1/4000'); ok(AF.parseTime('') === null && isNaN(AF.parseTime('快')), '時間空白和看不懂');
+
+  // 轉盤：設計值和總表的十六進位一致，寫入值 = 讀數 − 設計值
+  eq(AF.DIALS.speed.rows.concat(AF.DIALS.comp.rows).map(function (r) { return [r.no, AF.toHex(r.ref, 2)]; }), [[29, '1A'], [30, '82'], [31, 'DD'], [33, '20'], [34, '80'], [35, 'E0']], '設計值對照手冊總表');
+  var d1 = AF.dial('speed', { 29: '31', 30: '127', 31: '221' }, { 29: '00', 30: '00', 31: '00' });
+  eq(d1.map(function (o) { return [o.state, o.hex, o.alt]; }), [['write', '05', undefined], ['write', 'FD', undefined], ['ok', '00', undefined]], '轉盤計算');
+  eq(AF.dial('speed', { 29: '130', 31: 'x' }, { 30: 'G' }).map(function (o) { return o.state; }), ['swapped', 'error', 'error'], '轉盤填錯');
+  eq([AF.dial('comp', {}, {})[0].state, AF.dial('comp', { 33: '30' }, {})[0].hex, AF.dial('comp', { 33: '30' }, {})[0].known], ['empty', 'FE', false], '沒填現有值也算得出來');
+  // 不管讀數有沒有包含現有值，照「寫手冊的值 → 再讀 → 讀數變了就改寫 alt」都會落在設計值上
+  var miss = 0;
+  ['speed', 'comp'].forEach(function (k) { AF.DIALS[k].rows.forEach(function (row) {
+    for (var S = -12; S <= 12; S++) for (var raw = row.ref - 12; raw <= row.ref + 12; raw++) [false, true].forEach(function (incl) {
+      function read(st) { return incl ? raw - st : raw; }
+      if (read(S) < 0 || read(S) > 255) return;
+      var rd = {}, st = {}; rd[row.no] = String(read(S)); st[row.no] = AF.hex8(S);
+      var o = AF.dial(k, rd, st).filter(function (q) { return q.no === row.no; })[0], now = S;
+      if (o.state === 'write') { now = o.next; if (read(now) !== read(S) && o.alt) now = AF.signed8(parseInt(o.alt, 16)); }
+      else if (raw - now !== row.ref && o.alt) now = AF.signed8(parseInt(o.alt, 16));
+      if (raw - now !== row.ref) miss++;
+    });
+  }); });
+  eq(miss, 0, '兩種解讀都能收斂');
+
+  var b1 = AF.battery('150', { 23: '00', 24: '00' }); eq(b1.map(function (o) { return [o.no, o.hex]; }), [[23, '13'], [24, '07']], '電池：150 → 24 寫 07、23 寫 13');
+  eq([AF.battery('209', {})[1].far, AF.battery('', {})[0].state, AF.battery('300', {})[0].state], [true, 'empty', 'error'], '電池：6 V 的讀數會提醒');
+
+  // 快門時間：值 +1 = +4 µs，照著改就回到 244
+  eq([AF.shutter('264', '3').next, AF.shutter('224', '3').next, AF.shutter('244', '0').state, AF.shutter('0.246', '0').state], [-2, 8, 'ok', 'write'], '快門時間');
+  for (var us = 170, off = 0; us <= 360; us++) { var q = AF.shutter(String(us), '0'); off = Math.max(off, Math.abs(us + 4 * (q.next || 0) - 244)); } ok(off <= 2, '改完離 244 µs 不超過 2 µs', off);
+  eq([AF.shutter('1/1000', '0').state, AF.shutter('370', '').inRange, AF.shutter('371', '').inRange, AF.shutter('264', '').next], ['far', true, false, undefined], '快門時間的界線');
+  AF.SPEEDS.forEach(function (r) { ok(Math.abs(Math.log(r[1] / r[2]) / Math.LN2 - r[4]) < 0.03 && Math.abs(Math.log(r[2] / r[3]) / Math.LN2 - r[4]) < 0.03, '容許範圍和 EV 一致 ' + r[0], r); });
+
+  // 測光：第一次只給方向，第二次推出下一個值
+  eq([AF.meter([{ ev: '+0.8', v: '0' }]).up, AF.meter([{ ev: '-0.8', v: '0' }]).up], [false, true], '過曝改小，不足改大');
+  [0.05, 0.1, 0.125, 0.33].forEach(function (per) { [-1.2, 0.9].forEach(function (e0) {
+    var v2 = e0 > 0 ? -3 : 3, m = AF.meter([{ ev: String(e0), v: '0' }, { ev: String(e0 + per * v2), v: String(v2) }]);
+    ok(Math.abs(e0 + per * (m.next === undefined ? v2 : m.next)) <= per / 2 + 1e-9, '兩次推算 ' + per + ' / ' + e0, m);
+  }); });
+  eq([AF.meter([{ ev: '0.8', v: '0' }, { ev: '0.9', v: '-3' }]).state, AF.meter([{ ev: '0.8', v: '0' }, { ev: '0.8', v: '0' }]).state, AF.meter([{ ev: '0', v: '' }]).state, AF.meter([{ ev: '', v: '' }]).state], ['stuck', 'stuck', 'ok', 'empty'], '測光例外');
+
+  // 閃光燈：曝光差 ÷ −0.33 + 現有值
+  eq([AF.flash('+1.0', '0').next, AF.flash('-0.66', '1').next, AF.flash('0.5', '0').state, AF.flash('1.0', '-1').state, AF.flash('1.0', '').change], [-3, 3, 'ok', 'range', -3], '閃光燈');
+
+  eq([AF.shots('02', '4401').n, AF.shots('0', '401').n, AF.shots('2', '').state, AF.shots('', '12345').state], [24401, 401, 'empty', 'error'], '快門次數：手冊範例 02、4401 → 24401');
+
   out(fail ? fail + ' 項失敗，' + pass + ' 項通過' : '全部通過（' + pass + ' 項）');
   if (fail && typeof quit === 'function') quit(1);
 })();
