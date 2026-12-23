@@ -71,122 +71,172 @@
   }
 
   /* ---------- 照片操作台 ---------- */
-  // 座標是照片上的像素（機頂照 2000 × 1457；另外兩張 1000 × 728）
+  // 座標是照片上的像素：機頂照 2000 × 1457，正面照 2000 × 1333。z 是相對於「剛好填滿畫面」的倍率
   var SPOT = {
-    lcd: { x: 738, y: 668, z: 2.7 }, counter: { x: 1735, y: 484, r: 46, z: 2.4 }, 'switch': { x: 1524, y: 508, r: 62, z: 2.2 },
-    shutter: { x: 1632, y: 490, r: 84, z: 2.1 }, drive: { x: 582, y: 852, r: 98, z: 2 }, abc: { x: 1652, y: 762, r: 52, z: 2.3 },
-    index: { x: 1184, y: 812, r: 44, z: 2.2 }, back: { x: 305, y: 955, r: 78, z: 1.7 }, rewind: { x: 215, y: 1150, r: 44, z: 1.7 }, all: { x: 1000, y: 728, z: 1 }
+    lcd: { x: 738, y: 668, r: 128, z: 1.9 }, counter: { x: 1735, y: 484, r: 56, z: 1.9 }, 'switch': { x: 1524, y: 508, r: 70, z: 1.8 },
+    shutter: { x: 1632, y: 490, r: 88, z: 1.8 }, drive: { x: 582, y: 852, r: 108, z: 1.7 }, abc: { x: 1652, y: 762, r: 60, z: 1.9 },
+    index: { x: 1184, y: 812, r: 48, z: 1.8 }, back: { x: 305, y: 955, r: 84, z: 1.5 }, rewind: { x: 215, y: 1150, r: 50, z: 1.5 }, all: { x: 1000, y: 728, z: 1 },
+    dial: { x: 703, y: 463, r: 138, z: 1.7, img: 'front' }, windows: { x: 1235, y: 330, z: 1.45, img: 'front' }
   };
-  function arrow(dir) {   // 對焦轉盤外圍的弧形箭頭，照片就是從正面看
-    var cw = dir === 'cw', cx = 500, cy = 422, r = 132, a0 = cw ? -150 : -30, a1 = cw ? -30 : -150;
-    function pt(a, q) { a = a * Math.PI / 180; return (cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1); }
-    var back = cw ? -13 : 13;
-    return '<path class="ring" d="M' + pt(a0, r) + ' A' + r + ',' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + pt(a1, r) + '"/><path class="ring" d="M' + pt(a1 + back, r + 17) + ' L' + pt(a1, r) + ' L' + pt(a1 + back, r - 17) + '"/>';
+  var SIZE = { top: [2000, 1457], front: [2000, 1333] };
+  var WINDOWS = {
+    passive: { r: [[995, 192, 128, 188], [1307, 207, 106, 180]], t: [['兩扇被動測距窗', 1205, 168]] },
+    active: { r: [[842, 192, 145, 188], [1599, 270, 98, 127]], t: [['接收', 914, 168], ['發射', 1648, 246]] }
+  };
+  function arrow(dir, k) {   // 對焦轉盤外圍的弧形箭頭，照片就是從正面看；k 是 1 個畫面像素等於幾個照片像素
+    var cw = dir === 'cw', p = SPOT.dial, r = p.r + 34, a0 = cw ? -150 : -30, a1 = cw ? -30 : -150, back = cw ? -11 : 11;
+    function pt(a, q) { a = a * Math.PI / 180; return (p.x + q * Math.cos(a)).toFixed(1) + ',' + (p.y + q * Math.sin(a)).toFixed(1); }
+    return '<path class="ring" style="stroke-width:' + 5 * k + '" d="M' + pt(a0, r) + ' A' + r + ',' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + pt(a1, r) + ' M' + pt(a1 + back, r + 13 * k) + ' L' + pt(a1, r) + ' L' + pt(a1 + back, r - 13 * k) + '"/>';
+  }
+  function chevron(d) { return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + (d < 0 ? 'M12.5 4 6.5 10l6 6' : 'M7.5 4l6 6-6 6') + '"/></svg>'; }
+  function cam(name, alt, sizes) {
+    var w = SIZE[name][0], h = SIZE[name][1];
+    return '<div class="layer" data-l="' + name + '"><div class="cam" style="width:' + w + 'px;height:' + h + 'px"><img ' + sizes + ' width="' + w + '" height="' + h + '" loading="lazy" decoding="async" alt="' + alt + '">' +
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + (name === 'top' ? '<g data-lcd></g>' : '') + '<g data-mark></g></svg></div></div>';
   }
   function mountPlayer(root) {
     root.innerHTML = '<div class="stage"><div class="view">' +
-      '<div class="layer" data-l="top"><div class="cam"><img src="img/top-2000.webp" width="2000" height="1457" loading="lazy" decoding="async" alt="Contax G2 機頂">' +
-        '<svg viewBox="0 0 2000 1457" aria-hidden="true"><g data-lcd></g><g data-ring></g></svg></div></div>' +
-      '<div class="layer" data-l="dial"><img src="img/dial-1000.webp" width="1000" height="728" loading="lazy" decoding="async" alt="機身正面的對焦轉盤"><svg viewBox="0 0 1000 728" aria-hidden="true"><g data-arrow></g></svg></div>' +
-      '<div class="layer" data-l="windows"><img src="img/windows-1000.webp" width="1000" height="728" loading="lazy" decoding="async" alt="機身正面的測距窗"><svg viewBox="0 0 1000 728" aria-hidden="true"><g data-win></g></svg></div>' +
-      '</div><div class="readout"><div data-main></div><div data-count></div><div class="move"><button type="button" class="btn" data-d="-1" aria-label="上一步">←</button><button type="button" class="btn" data-d="1" aria-label="下一步">→</button></div></div></div><ol class="steps"></ol>';
-    var q = function (s) { return root.querySelector(s); }, list = [], at = 0;
-    function show(i, focus) {
-      at = Math.max(0, Math.min(list.length - 1, i));
-      var s = list[at], spots = (Array.isArray(s.spot) ? s.spot : [s.spot]), layer = s.layer || 'top';
-      root.querySelectorAll('.layer').forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-l') === layer); });
-      if (layer === 'top') {
-        var f = spots.length > 1 ? SPOT.all : SPOT[spots[0]], z = f.z;
-        var tx = Math.min(0, Math.max(100 - z * 100, 50 - z * f.x / 20)), ty = Math.min(0, Math.max(100 - z * 100, 50 - z * f.y / 14.57));
-        q('.cam').style.transform = 'translate(' + tx.toFixed(2) + '%,' + ty.toFixed(2) + '%) scale(' + z + ')';
-        q('[data-ring]').innerHTML = spots.map(function (k) { var p = SPOT[k]; return p.r ? '<circle class="ring" style="stroke-width:' + (2.6 / z).toFixed(2) + '" cx="' + p.x + '" cy="' + p.y + '" r="' + p.r + '"/>' : ''; }).join('');
+      cam('top', 'Contax G2 機頂', 'src="img/top-2000.webp" srcset="img/top-1000.webp 1000w, img/top-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
+      cam('front', 'Contax G2 正面', 'src="img/front-2000.webp" srcset="img/front-900.webp 900w, img/front-1400.webp 1400w, img/front-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
+      '</div><div class="hud"><div data-main></div><div data-count></div><div class="move"><button type="button" class="btn" data-d="-1" aria-label="上一步">' + chevron(-1) + '</button><button type="button" class="btn" data-d="1" aria-label="下一步">' + chevron(1) + '</button></div></div></div>' +
+      '<ol class="steps"></ol><div class="cap"></div><p class="sr" role="status"></p>';
+    var q = function (s) { return root.querySelector(s); }, list = [], at = 0, view = q('.view');
+    function draw() {   // 把鏡頭移到這一步的零件，其他地方壓暗
+      var s = list[at]; if (!s || !view.clientWidth) return;
+      var keys = Array.isArray(s.spot) ? s.spot : [s.spot], f = keys.length > 1 ? SPOT.all : SPOT[keys[0]], name = f.img || 'top', W = SIZE[name][0], H = SIZE[name][1];
+      var w = view.clientWidth, h = view.clientHeight, k = Math.max(w / W, h / H) * f.z, x = f.x;
+      if (keys[0] === 'windows') {   // 兩扇窗都要在畫面裡
+        var rs = WINDOWS[state.sys].r, l0 = rs[0][0], r0 = rs[1][0] + rs[1][2];
+        k = Math.max(w / W, h / H, Math.min(k, (w - 48) / (r0 - l0))); x = (l0 + r0) / 2;
       }
-      if (layer === 'dial') q('[data-arrow]').innerHTML = s.dir ? arrow(s.dir) : arrow('cw') + '';
-      if (layer === 'windows') q('[data-win]').innerHTML = (state.sys === 'passive'
-        ? [[250, 120, 126, 184], [556, 134, 104, 176]] : [[100, 120, 142, 184], [842, 196, 96, 124]]).map(function (r) {
-          return '<rect class="ring" x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="10"/>'; }).join('') +
-          (state.sys === 'passive' ? '<text class="ring-tag" x="466" y="92" text-anchor="middle">兩扇被動測距窗</text>' : '<text class="ring-tag" x="171" y="92" text-anchor="middle">接收</text><text class="ring-tag" x="890" y="168" text-anchor="middle">發射</text>');
-      var main = s.main || '    ';
+      var tx = Math.min(0, Math.max(w - W * k, w / 2 - x * k)), ty = Math.min(0, Math.max(h - H * k, h * 0.44 - f.y * k));
+      if (keys.length > 1) {   // 兩個零件要同時看到：縮到都放得下，並讓開底下的 LCD
+        var ps = keys.map(function (n) { return SPOT[n]; }), room = h - q('.hud').clientHeight + 34;
+        var x0 = Math.min.apply(null, ps.map(function (p) { return p.x - p.r; })), x1 = Math.max.apply(null, ps.map(function (p) { return p.x + p.r; }));
+        var y0 = Math.min.apply(null, ps.map(function (p) { return p.y - p.r; })), y1 = Math.max.apply(null, ps.map(function (p) { return p.y + p.r; }));
+        k = Math.min(k, (w - 28) / (x1 - x0), (room - 20) / (y1 - y0));
+        tx = w / 2 - (x0 + x1) / 2 * k; ty = room / 2 - (y0 + y1) / 2 * k;
+      }
+      var px = 1 / k;
+      root.querySelectorAll('.layer').forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-l') === name); l.classList.toggle('fit', keys.length > 1); });
+      var c = q('[data-l="' + name + '"] .cam'); c.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+      var holes = '', rings = '', tags = '';
+      if (keys[0] === 'windows') {
+        WINDOWS[state.sys].r.forEach(function (r) {
+          var p = 5, x = r[0] - p, y = r[1] - p, rw = r[2] + 2 * p, rh = r[3] + 2 * p;
+          holes += 'M' + x + ' ' + y + 'h' + rw + 'v' + rh + 'h' + -rw + 'z';
+          rings += '<rect class="ring" style="stroke-width:' + 2.5 * px + '" x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="' + 5 * px + '"/>';
+        });
+        tags = WINDOWS[state.sys].t.map(function (t) { return '<text class="tag" style="font-size:' + 16 * px + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
+      } else keys.forEach(function (n) {
+        var p = SPOT[n]; if (!p.r) return;
+        holes += 'M' + (p.x - p.r) + ' ' + p.y + 'a' + p.r + ' ' + p.r + ' 0 1 0 ' + 2 * p.r + ' 0a' + p.r + ' ' + p.r + ' 0 1 0 ' + -2 * p.r + ' 0z';
+        if (n !== 'dial') rings += '<circle class="ring" style="stroke-width:' + 2.5 * px + '" cx="' + p.x + '" cy="' + p.y + '" r="' + p.r + '"/>';
+      });
+      q('[data-l="' + name + '"] [data-mark]').innerHTML = holes ? '<g data-ring><path class="dim" fill-rule="evenodd" d="M0 0H' + W + 'V' + H + 'H0z' + holes + '"/>' + rings + tags + (s.dir ? arrow(s.dir, px) : '') + '</g>' : '';
+    }
+    function show(i, say) {
+      at = Math.max(0, Math.min(list.length - 1, i));
+      var s = list[at], main = s.main || '    ';
       q('[data-lcd]').innerHTML = '<g transform="matrix(1.606 -.2125 .35 1.675 683.5 665)">' + glyphs(main, false, 'glyph-shadow') + '</g><g transform="matrix(1.606 -.2125 .35 1.675 687.7 656.7)">' + glyphs(main, false, 'glyph') + '</g>';
       q('[data-main]').innerHTML = lcd(main, '主 LCD', s.blink === 'main');
       q('[data-count]').innerHTML = lcd(s.count || '00', '計數器', s.blink === 'count');
-      var btns = root.querySelectorAll('.steps button');
-      btns.forEach(function (b, k) { if (k === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      draw();
+      root.querySelectorAll('.steps li').forEach(function (li) {
+        var g = +li.getAttribute('data-g'), head = li.classList.contains('group'), on = head ? g === s.g : +li.getAttribute('data-n') === at;
+        li.classList.toggle('on', on); li.classList.toggle('off', !head && g !== s.g && g >= 0);
+        if (on && !head) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current');
+      });
+      var pos = '第 ' + (at + 1) + ' 步，共 ' + list.length + ' 步', body = '<p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '');
+      q('.cap').innerHTML = '<p>' + pos + '</p>' + body;
+      if (say) q('[role="status"]').textContent = pos + '。' + s.t.replace(/<[^>]+>/g, '');
+      var strip = q('.steps'), cur = q('.steps li.on:not(.group)');
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: say ? 'smooth' : 'auto' });
       q('[data-d="-1"]').disabled = at === 0; q('[data-d="1"]').disabled = at === list.length - 1;
-      if (focus && btns[at]) {   // 手機上照片固定在頂端，讓目前這一步留在照片下方
-        var r = btns[at].getBoundingClientRect(), top = window.innerWidth < 700 && window.innerHeight > 500 ? q('.stage').getBoundingClientRect().height : 0;
-        if (r.top < top || r.bottom > window.innerHeight) window.scrollBy({ top: r.top - top - 12 });
-      }
     }
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-d')) show(at + +b.getAttribute('data-d'), true);
-      else if (b.hasAttribute('data-i')) show(+b.getAttribute('data-i'), false);
+      view.classList.add('ready');
+      show(b.hasAttribute('data-d') ? at + +b.getAttribute('data-d') : +b.getAttribute('data-i'), true);
     });
-    return { set: function (steps, keep) {
-      list = steps;
+    root.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); view.classList.add('ready'); show(at + d, true);
+    });
+    var from = null;   // 手機可以左右滑
+    q('.stage').addEventListener('touchstart', function (e) { from = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    q('.stage').addEventListener('touchend', function (e) {
+      if (from === null) return;
+      var d = e.changedTouches[0].clientX - from; from = null;
+      if (Math.abs(d) > 48) { view.classList.add('ready'); show(at + (d < 0 ? 1 : -1), true); }
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { view.classList.remove('ready'); draw(); }).observe(view); else window.addEventListener('resize', draw);
+    return { set: function (steps) {
+      var g = -1; list = steps;
+      steps.forEach(function (s) { if (s.group) g++; s.g = g; });
       q('.steps').innerHTML = steps.map(function (s, i) {
-        return (s.group ? '<li class="group">' + s.group + '</li>' : '') + '<li><button type="button" data-i="' + i + '"><span>' + s.t + (s.sub ? '<em>' + s.sub + '</em>' : '') + '</span></button></li>';
+        return (s.group ? '<li class="group" data-g="' + s.g + '"><button type="button" data-i="' + i + '">' + s.group + '</button></li>' : '') +
+          '<li data-n="' + i + '" data-g="' + s.g + '"><button type="button" data-i="' + i + '">' + s.name + '</button><div class="body"><p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '') + '</div></li>';
       }).join('');
-      show(keep ? at : 0, false);
+      show(0, false);
     } };
   }
 
   function readSteps() {
     var sys = AF.SYS[state.sys], p = state.sys === 'passive', ds = sys.rows.map(function (r) { return r.id; });
     return [
-      { t: '確認裡面沒有底片。主開關撥到「ON」。', spot: 'switch', main: 'AF  ', count: '00' },
-      { t: '驅動模式轉盤轉到 S、CL、CH 或自拍。', sub: '停在多重曝光會進不去。', spot: 'drive', main: 'AF  ', count: '00' },
-      { t: '打開背蓋。', spot: 'back', main: 'AF  ', count: '00' },
-      { t: '按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。', sub: '主 LCD 全亮後放開，計數器會閃 01。', spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
-      { t: 'A.B.C. 撥桿撥到「OFF」。', sub: '這是調整模式 I。', spot: 'abc', main: '----', count: '01', blink: 'count' },
-      { t: '轉對焦轉盤，讓計數器顯示 ' + sys.item + '。', sub: '從正面看，逆時針變大。', layer: 'dial', dir: 'ccw', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { t: '相機上腳架，正對牆上的圖表。距離從圖表量到機頂的 <svg class="idx" viewBox="0 0 30 16" role="img" aria-label="距離基準"><circle cx="15" cy="8" r="6"/><path d="M1 8h28"/></svg> 記號。', sub: '圖表用高對比的黑白直條紋，不要反光。', spot: 'index', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { t: p ? '圖表對準這兩扇窗。' : '圖表對準發射窗和接收窗。', sub: '測距看的是窗，不是鏡頭。別讓手或背帶擋到。', layer: 'windows', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { t: '抄下四位讀數。四個距離都量：' + ds.join('、') + '&nbsp;m。', sub: '最後一位會跳，記成 54AX 就好。FFFF 是沒量到，略過。', spot: 'lcd', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
-      { t: 'A.B.C. 撥桿撥到「±1.0」，轉到 No. ' + sys.rows[0].no + '–' + sys.rows[3].no + '，抄下現有值。', sub: '只看不改：主開關留在 ON，不要按快門。這四個值也是你的備份。', spot: 'abc', main: '  FA', count: String(sys.rows[0].no), blink: 'count' }
+      { name: '開機', t: '確認裡面沒有底片。主開關撥到「ON」。', spot: 'switch', main: 'AF  ', count: '00' },
+      { name: '驅動模式', t: '驅動模式轉盤轉到 S、CL、CH 或自拍。', sub: '停在多重曝光會進不去。', spot: 'drive', main: 'AF  ', count: '00' },
+      { name: '開背蓋', t: '打開背蓋。', spot: 'back', main: 'AF  ', count: '00' },
+      { name: '進入調整', t: '按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。', sub: '主 LCD 全亮後放開，計數器會閃 01。', spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
+      { name: '調整模式 I', t: 'A.B.C. 撥桿撥到「OFF」。', sub: '這是調整模式 I。', spot: 'abc', main: '----', count: '01', blink: 'count' },
+      { name: '轉到 ' + sys.item, t: '轉對焦轉盤，讓計數器顯示 ' + sys.item + '。', sub: '從正面看，逆時針變大。', spot: 'dial', dir: 'ccw', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '架好相機', t: '相機上腳架，正對牆上的圖表。距離從圖表量到機頂的 <svg class="idx" viewBox="0 0 30 16" role="img" aria-label="距離基準"><circle cx="15" cy="8" r="6"/><path d="M1 8h28"/></svg> 記號。', sub: '圖表用高對比的黑白直條紋，不要反光。', spot: 'index', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '對準測距窗', t: p ? '圖表對準這兩扇窗。' : '圖表對準發射窗和接收窗。', sub: '測距看的是窗，不是鏡頭。別讓手或背帶擋到。', spot: 'windows', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '抄讀數', t: '抄下四位讀數。四個距離都量：' + ds.join('、') + '&nbsp;m。', sub: '最後一位會跳，記成 54AX 就好。FFFF 是沒量到，略過。', spot: 'lcd', main: p ? '54AF' : '02E0', count: sys.item, blink: 'count' },
+      { name: '抄現有值', t: 'A.B.C. 撥桿撥到「±1.0」，轉到 No. ' + sys.rows[0].no + '–' + sys.rows[3].no + '，抄下現有值。', sub: '只看不改：主開關留在 ON，不要按快門。這四個值也是你的備份。', spot: 'abc', main: '  FA', count: String(sys.rows[0].no), blink: 'count' }
     ];
   }
   function writeSteps(ev) {
     var items = ev.writes.length ? ev.writes.map(function (o) { return { no: o.no, id: o.row.id, from: o.storedHex, to: AF.hex8(o.next), up: o.change > 0 }; }) : null;
-    var out = [{ t: 'A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。', sub: '這是調整模式 III。', spot: 'abc', main: '----', count: '01', blink: 'count' }];
+    var out = [{ name: '調整模式 III', t: 'A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。', sub: '這是調整模式 III。', spot: 'abc', main: '----', count: '01', blink: 'count' }];
     (items || [{ no: ev.sys.rows[0].no, id: ev.sys.rows[0].id, demo: true }]).forEach(function (w) {
       var no = String(w.no);
-      out.push({ group: w.demo ? '每個要改的項目，重複這四步' : 'No. ' + no + '（' + w.id + ' m）　<code>' + w.from + '</code> → <code>' + w.to + '</code>',
-        t: '轉對焦轉盤到 No. ' + (w.demo ? '要改的項目' : no) + '。', sub: w.demo ? '' : '主 LCD 應該顯示 ' + w.from + '。', layer: 'dial', dir: 'ccw', main: '  ' + (w.from || '--'), count: no, blink: 'count' });
-      out.push({ t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: '  ' + (w.from || '--'), count: no, blink: 'main' });
-      out.push({ t: w.demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.demo ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
-        layer: 'dial', dir: w.demo || !w.up ? 'cw' : 'ccw', main: '  ' + (w.to || '--'), count: no, blink: 'main' });
-      out.push({ t: '主開關撥回「ON」。', sub: '沒撥回就轉轉盤，剛改的值會跑掉。', spot: 'switch', main: '  ' + (w.to || '--'), count: no, blink: 'count' });
+      out.push({ group: w.demo ? '每個要改的項目' : 'No. ' + no + ' <span>' + w.id + ' m，' + w.from + ' → ' + w.to + '</span>', name: w.demo ? '轉到那一項' : '轉到 No. ' + no,
+        t: '轉對焦轉盤到 No. ' + (w.demo ? '要改的項目' : no) + '。', sub: w.demo ? '' : '主 LCD 應該顯示 ' + w.from + '。', spot: 'dial', dir: 'ccw', main: '  ' + (w.from || '--'), count: no, blink: 'count' });
+      out.push({ name: '開始改', t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: '  ' + (w.from || '--'), count: no, blink: 'main' });
+      out.push({ name: w.demo ? '改數值' : '改成 ' + w.to, t: w.demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.demo ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
+        spot: 'dial', dir: w.demo || !w.up ? 'cw' : 'ccw', main: '  ' + (w.to || '--'), count: no, blink: 'main' });
+      out.push({ name: '確認', t: '主開關撥回「ON」。', sub: '沒撥回就轉轉盤，剛改的值會跑掉。', spot: 'switch', main: '  ' + (w.to || '--'), count: no, blink: 'count' });
     });
-    out.push({ group: '存入', t: '轉到 No. 00。', sub: '主 LCD 顯示 0000。', layer: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
-    out.push({ t: '按快門鈕存入。', sub: '主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。', spot: 'shutter', main: '----', count: '00', blink: 'count' });
-    out.push({ t: '關掉主開關，或關上背蓋。', spot: 'all', main: 'AF  ', count: '00' });
+    out.push({ group: '存入', name: '轉到 No. 00', t: '轉到 No. 00。', sub: '主 LCD 顯示 0000。', spot: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
+    out.push({ name: '按快門', t: '按快門鈕存入。', sub: '主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。', spot: 'shutter', main: '----', count: '00', blink: 'count' });
+    out.push({ name: '關機', t: '關掉主開關，或關上背蓋。', spot: 'all', main: 'AF  ', count: '00' });
     return out;
   }
 
   /* ---------- 計算區 ---------- */
   function drawControls() {
-    $('seg-sys').innerHTML = '<legend>系統</legend>' + ['passive', 'active'].map(function (k) {
-      return '<label><input type="radio" name="sys" value="' + k + '"' + (state.sys === k ? ' checked' : '') + '><span>' + AF.SYS[k].name + '　' + AF.SYS[k].item + '</span></label>'; }).join('');
-    $('seg-lens').innerHTML = '<legend>你最長的鏡頭</legend>' + AF.LENSES.map(function (l) {
-      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + 'mm</span></label>'; }).join('');
+    $('seg-sys').innerHTML = '<legend>系統</legend><div>' + ['passive', 'active'].map(function (k) {
+      return '<label><input type="radio" name="sys" value="' + k + '"' + (state.sys === k ? ' checked' : '') + '><span>' + AF.SYS[k].name + ' ' + AF.SYS[k].item + '</span></label>'; }).join('') + '</div>';
+    $('seg-lens').innerHTML = '<legend>你最長的鏡頭</legend><div>' + AF.LENSES.map(function (l) {
+      return '<label><input type="radio" name="lens" value="' + l.id + '"' + (state.lens === l.id ? ' checked' : '') + ' aria-label="' + l.name + '"><span>' + l.id + '<i class="mm">mm</i></span></label>'; }).join('') + '</div>';
     $('seg-lens').hidden = state.sys === 'active';
   }
   function drawPoints() {
     var sys = AF.SYS[state.sys];
-    $('points').innerHTML = sys.rows.map(function (r) {
-      return '<div class="pt" data-no="' + r.no + '"><div class="pt-d">' + r.id + '<i>m</i><small>No. ' + r.no + '</small></div><div class="pt-out"></div>' +
-        '<div class="pt-in"><label>' + sys.item + ' 讀數<input id="rd-' + r.no + '" data-reading="' + r.no + '" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="next" placeholder="基準 ' + AF.toHex(r.ref, 4) + '" value="' + esc(state.readings[r.no] || '') + '" aria-describedby="g-' + r.no + '"></label>' +
-        '<label>現有值<input id="st-' + r.no + '" data-stored="' + r.no + '" maxlength="2" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="next" placeholder="--" value="' + esc(state.stored[r.no] || '') + '" aria-describedby="g-' + r.no + '"></label></div>' +
-        '<div class="pt-g" id="g-' + r.no + '"></div></div>';
+    $('points').innerHTML = '<div class="row-head" aria-hidden="true"><span>距離</span><span>' + sys.item + ' 讀數</span><span>現有值</span><span>寫入</span></div>' + sys.rows.map(function (r) {
+      return '<div class="pt" data-no="' + r.no + '"><div class="pt-d">' + r.id + '<i>m</i><small>No. ' + r.no + '</small></div>' +
+        '<input id="rd-' + r.no + '" data-reading="' + r.no + '" aria-label="' + r.id + ' m 的 ' + sys.item + ' 讀數" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="next" placeholder="基準 ' + AF.toHex(r.ref, 4) + '" value="' + esc(state.readings[r.no] || '') + '" aria-describedby="g-' + r.no + '">' +
+        '<input id="st-' + r.no + '" data-stored="' + r.no + '" aria-label="No. ' + r.no + ' 現有值" maxlength="2" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="next" placeholder="--" value="' + esc(state.stored[r.no] || '') + '" aria-describedby="g-' + r.no + '">' +
+        '<div class="pt-out"></div><div class="pt-g" id="g-' + r.no + '"></div></div>';
     }).join('');
   }
 
   function scale(pos, ticks, band, cls) {   // pos、band：−1 到 1
     var p = Math.max(-1, Math.min(1, pos)), off = Math.abs(pos) > 1 ? ' off ' + (pos > 0 ? 'r' : 'l') : '';
     return '<div class="scale" aria-hidden="true"><div class="band" style="left:' + (50 - band * 48) + '%;width:' + band * 96 + '%"></div><div class="tick zero" style="left:50%"></div>' +
-      ticks.map(function (t) { return '<div class="tick" style="left:' + (50 + t[0] * 48) + '%"><span>' + t[1] + '</span></div>'; }).join('') +
+      ticks.map(function (t) { return '<div class="tick' + (t[2] ? ' tight' : '') + '" style="left:' + (50 + t[0] * 48) + '%"><span>' + t[1] + '</span></div>'; }).join('') +
       '<div class="needle ' + cls + off + '" style="left:' + (50 + p * 48) + '%"></div></div>';
   }
   function gauge(o) {
@@ -198,7 +248,8 @@
     var v = AF.lensVerdict(o, lens);
     if (!v) return '';
     var max = lens.wide * 3.2, ticks = [];
-    AF.STOPS.forEach(function (s) { if (s >= lens.wide && s <= max) { var t = (s === lens.wide ? 'f/' : '') + s; ticks.push([s / max, t], [-s / max, t]); } });
+    AF.STOPS.forEach(function (s) { if (s >= lens.wide && s <= max) { var t = s === 2.8 && lens.wide === 2; ticks.push([s / max, s, t], [-s / max, s, t]); } });
+    ticks.slice(-2).forEach(function (t) { t[1] = 'f/' + t[1]; });
     return scale((o.gap > 0 ? 1 : -1) * v.n / max, ticks, lens.wide / max, v.sharp ? 'good' : 'bad');
   }
   function where(o) {
@@ -213,10 +264,11 @@
     if (o.state === 'failed') return '<p class="bad">FFFF 代表相機沒量到。加強光線和圖表對比，再讀一次。</p>';
     if (o.state === 'swapped') return '<p class="bad">這比較像 ' + o.other.id + ' m 的讀數。</p><p>' + (state.sys === 'active' && o.no === 21 ? '主動這一點要在 1.50 m 量。在 2.00 m 讀到 0140 上下是正常的。' : '檢查是不是填錯格，或距離擺錯。') + '</p>';
     if (o.state === 'range') return '<p class="bad">超出可調範圍（±2033）。</p><p>先確認讀數和現有值沒抄錯。都對的話，手冊的處置是更換 AF 模組。</p>';
-    if (o.state === 'recheck') return '<p class="bad">和' + (o.against === 'today' ? '今天稍早的讀數' : '其他距離') + '差了 ' + Math.abs(Math.round(o.off)) + ' 階，多半是這次沒量好。</p><p>先不要寫。重擺距離再讀一次；數字還是一樣，就按右邊的「重讀過了」。</p>';
-    if (o.followed) return '<p>沒有量，跟著其他距離一起移動 ' + step(o.change) + '。</p>';
+    if (o.state === 'recheck') return '<p class="bad">和' + (o.against === 'today' ? '今天稍早的讀數' : '其他距離') + '差了 ' + Math.abs(Math.round(o.off)) + ' 階，多半是這次沒量好。</p><p>先不要寫。重擺距離再讀一次；數字還是一樣，就按「重讀過了」。</p><button type="button" class="btn" data-confirm="' + o.no + '">重讀過了</button>';
+    if (o.followed) return '<p>沒有量，跟著其他距離一起移動 ' + step(o.change) + '。</p><p>' + change(o) + '</p>';
     if (o.state !== 'ok' && o.state !== 'write') return '';
-    w.push('<p>' + where(o) + '</p>');
+    w.push('<p>' + where(o) + (o.state === 'ok' ? '。<span class="good">到位，不用動</span>' : '') + '</p>');
+    if (o.state === 'write') w.push('<p>' + (o.known ? change(o) : '<span class="bad">現有值要 ' + signed(o.change) + '。填入現有值才能算出要寫什麼。</span>') + '</p>');
     var extra = [];
     if (state.sys === 'passive') {
       var v = AF.lensVerdict(o, lens);
@@ -230,17 +282,16 @@
     w.push('<p>' + extra.join('；') + '。</p>');
     return w.join('');
   }
+  function change(o) { return o.storedHex + ' → ' + AF.hex8(o.next) + '，' + (o.change > 0 ? '加 ' : '減 ') + step(o.change); }
   function result(o) {
-    if (o.state === 'write' && o.known) return lcd(AF.hex8(o.next)) + '<div>' + o.storedHex + ' → ' + AF.hex8(o.next) + ' (' + signed(o.change) + ')</div>';
-    if (o.state === 'write') return '<div class="bad">現有值 ' + signed(o.change) + '</div><div>填入現有值才能算出要寫什麼</div>';
-    if (o.state === 'ok') return '<div class="good">到位，不用動</div>';
-    if (o.state === 'recheck') return '<button type="button" class="btn" data-confirm="' + o.no + '">重讀過了</button>';
+    if (o.state === 'write' && o.known) return '<output>' + AF.hex8(o.next) + '</output>';
+    if (o.state === 'ok') return '<svg viewBox="0 0 28 28" role="img" aria-label="到位"><path d="M7 14.8l4.6 4.6L21.4 9"/></svg>';
     return '';
   }
 
   function verdict(ev) {
     var lens = lensOf(), h = '', p = [], btn = '', n = ev.writes.length;
-    if (!ev.measured.length && !ev.blocked.length) return '<p>填一個距離就會開始算，不用等四個都填完。</p>';
+    if (!ev.measured.length && !ev.blocked.length) return '<p class="hint">填一個距離就會開始算，不用等四個都填完。</p>';
     if (ev.blocked.length) h = '先處理標紅的 ' + ev.blocked.length + ' 個距離';
     else if (ev.needStored.length) h = '還差現有值';
     else if (n) h = '要改 ' + n + ' 項';
@@ -273,10 +324,10 @@
     });
     $('verdict').innerHTML = verdict(ev);
     var n = ev.writes.length, go = n && !ev.blocked.length;
-    $('write-lead').textContent = go ? '要改 ' + n + ' 項：' + ev.writes.map(function (o) { return 'No. ' + o.no + ' 寫 ' + AF.hex8(o.next); }).join('，') + '。' : '算出要改的值之後，這裡會換成你的數字。';
+    $('write-lead').innerHTML = go ? ev.writes.map(function (o, i) { return '<span class="nb">No. ' + o.no + ' 寫 ' + AF.hex8(o.next) + (i < n - 1 ? '，' : '') + '</span>'; }).join('') : '<span class="nb">算出要改的值之後，</span><span class="nb">這裡會換成你的數字。</span>';
     var shape = JSON.stringify([state.sys, go ? ev.writes.map(function (o) { return [o.no, o.storedHex, o.next]; }) : 0]);
     if (players.shape !== shape) { players.shape = shape; players.write.set(writeSteps(go ? ev : { sys: ev.sys, writes: [] })); }
-    $('write-after').innerHTML = go ? '<div class="btns"><button type="button" class="btn solid" data-act="record">存好了，記下這次</button></div><p class="small" style="margin-top:12px">現有值會換成剛寫的值，讀數清空。想確認就再量一輪，會和這次一起平均。</p>' : '';
+    $('write-after').innerHTML = go ? '<div class="btns"><button type="button" class="btn solid" data-act="record">存好了，記下這次</button></div><p class="small">現有值會換成剛寫的值，讀數清空。想確認就再量一輪，會和這次一起平均。</p>' : '';
     save();
   }
 
@@ -320,15 +371,15 @@
     ['passive', 'active'].forEach(function (k) {
       var ss = AF.sessions(state.rounds, k), sys = AF.SYS[k]; if (!ss.length) return;
       var lt = AF.longTerm(state.rounds, k), many = lt.filter(function (x) { return x.value !== undefined; });
-      html += '<div class="scroll" style="margin-top:26px"><table><caption>' + sys.name + '</caption><thead><tr><th scope="col">階</th>' + sys.rows.map(function (r) { return '<th scope="col">' + r.id + ' m</th>'; }).join('') + '</tr></thead><tbody>' +
+      html += '<div class="scroll"><table><caption>' + sys.name + '</caption><thead><tr><th scope="col">階</th>' + sys.rows.map(function (r) { return '<th scope="col">' + r.id + ' m</th>'; }).join('') + '</tr></thead><tbody>' +
         ss.map(function (s) { return '<tr><td>' + dayName(s.t) + '</td>' + sys.rows.map(function (r) { return '<td>' + (s.mean[r.no] === undefined ? '' : one(s.mean[r.no])) + '</td>'; }).join('') + '</tr>'; }).join('') +
         '<tr><td>原本的值</td>' + sys.rows.map(function (r) { return '<td>' + esc((state.orig[r.no] || '--').toUpperCase()) + '</td>'; }).join('') + '</tr>' +
         '<tr class="sum"><td>現在的值</td>' + sys.rows.map(function (r) { return '<td>' + esc((state.stored[r.no] || '--').toUpperCase()) + '</td>'; }).join('') + '</tr>' +
         (many.length ? '<tr class="sum"><td>歷次平均</td>' + lt.map(function (x) { return '<td>' + (x.hex || '--') + '</td>'; }).join('') + '</tr>' : '') + '</tbody></table></div>';
       if (many.length) {
         var w = Math.max.apply(null, many.map(function (x) { return x.worst; }));
-        html += '<p style="margin-top:16px">寫入「歷次平均」那一列，到目前為止最差的一天也只偏 ' + w.toFixed(0) + ' 階。零點會漂的相機，這比追著當天的讀數改更耐用。</p>';
-      } else if (k === 'passive') html += '<p class="small" style="margin-top:14px">數字是把現有值還原後的偏差。隔天再量一次，這裡會多一列「歷次平均」。</p>';
+        html += '<p>寫入「歷次平均」那一列，到目前為止最差的一天也只偏 ' + w.toFixed(0) + ' 階。零點會漂的相機，這比追著當天的讀數改更耐用。</p>';
+      } else if (k === 'passive') html += '<p class="small">數字是把現有值還原後的偏差。隔天再量一次，這裡會多一列「歷次平均」。</p>';
     });
     html += '<div class="btns"><button type="button" class="btn" data-act="copy">複製紀錄</button><button type="button" class="btn text" data-act="undo">撤回上一筆</button><button type="button" class="btn text" data-act="wipe">全部清除</button></div><div id="log-extra"></div>';
     $('log-body').innerHTML = html;
@@ -340,11 +391,12 @@
     function x(v) { return (v + 32) / 20 * 100; }
     $('drift').insertAdjacentHTML('beforeend', days.map(function (d) {
       var m = d[1].reduce(function (a, b) { return a + b; }, 0) / d[1].length;
-      return '<div class="day"><span>' + d[0] + '</span><div class="plot"><u style="left:' + x(m) + '%"></u><b style="left:' + x(Math.max.apply(null, d[1])) + '%">' + one(m) + '</b>' +
-        d[1].map(function (v, i) { return '<i style="left:' + x(v) + '%" title="' + ids[i] + ' m：' + one(v) + ' 階"></i>'; }).join('') + '</div></div>';
+      var lo = Math.min.apply(null, d[1]), hi = Math.max.apply(null, d[1]), left = x(hi) > 70;   // 太靠右就把數字放左邊
+      return '<div class="day"><span>' + d[0] + '</span><div class="plot"><u style="left:' + x(lo) + '%;width:calc(' + (x(hi) - x(lo)) + '% + 26px)"></u>' +
+        d[1].map(function (v, i) { return '<i style="left:' + x(v) + '%" title="' + ids[i] + ' m：' + one(v) + ' 階"></i>'; }).join('') + '<b' + (left ? ' class="l"' : '') + ' style="left:' + x(left ? lo : hi) + '%">' + one(m) + '</b></div></div>';
     }).join('') + '<div class="axis">' + [-30, -25, -20, -15].map(function (v) { return '<span style="left:' + x(v) + '%">' + one(v).replace('.0', '') + '</span>'; }).join('') + '</div>' +
       '<details><summary>看數字</summary><div class="scroll"><table><thead><tr><th scope="col">日期</th>' + ids.map(function (i) { return '<th scope="col">' + i + ' m</th>'; }).join('') + '</tr></thead><tbody>' +
-      days.map(function (d) { return '<tr><td>' + d[0] + '</td>' + ids.map(function (_, i) { return '<td>' + (d[1][i] === undefined ? '沒量' : one(d[1][i])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="small" style="margin-top:10px">12/11 沒有抄現有值，是從前一次寫入推算的。</p></details>');
+      days.map(function (d) { return '<tr><td>' + d[0] + '</td>' + ids.map(function (_, i) { return '<td>' + (d[1][i] === undefined ? '沒量' : one(d[1][i])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="small">12/11 沒有抄現有值，是從前一次寫入推算的。</p></details>');
   }
 
   /* ---------- 事件 ---------- */
@@ -399,4 +451,14 @@
 
   players.read = mountPlayer($('player-read')); players.write = mountPlayer($('player-write'));
   drawControls(); drawNote(); drawPoints(); players.read.set(readSteps()); update(); drawLog(); drawDrift();
+
+  /* ---------- 導覽列 ---------- */
+  var links = [].slice.call(document.querySelectorAll('#nav nav a')), parts = [].slice.call(document.querySelectorAll('main > section'));
+  function spy() {
+    $('nav').classList.toggle('scrolled', window.scrollY > 8);
+    var now = '';
+    parts.forEach(function (p) { if (!p.hidden && p.getBoundingClientRect().top < window.innerHeight * 0.4) now = '#' + p.id; });
+    links.forEach(function (a) { if (a.hash === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
 })();

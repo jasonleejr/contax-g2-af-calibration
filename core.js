@@ -13,7 +13,7 @@
   // 代回第三個基準值 368 得到 1.501 m，所以主動的第三點是 1.50 m，不是手冊印的 2.00 m。
   var SYS = {
     passive: {
-      key: 'passive', name: '被動 AF', item: '1A', sign: 1, okCounts: 32, calcFrom: 8, writeFrom: 12,
+      key: 'passive', name: '被動 AF', item: '1A', sign: 1, okSteps: 2, calcFrom: 8, writeFrom: 12,
       curve: { a: 36864.31, k: -7272.24, c: 0.02286 },
       rows: [
         { id: '0.50', d: 0.5, ref: 21623, no: 11 },
@@ -203,7 +203,7 @@
         if (o.next < -127 || o.next > 127) { o.state = 'range'; return o; }
       }
       o.focus = believed(sys, row, o.gap * STEP * sys.sign);
-      o.state = Math.abs(o.gap) * STEP <= sys.okCounts ? 'ok' : 'write';
+      o.state = settled(sys, o.gap) ? 'ok' : 'write';
       // 稍早已經有兩筆以上互相吻合，只有這次不同：該懷疑的是這次。
       if (same.length >= 2 && !agree.length && Math.max.apply(null, same) - Math.min.apply(null, same) <= AGREE && !confirmed[row.no]) {
         o.state = 'recheck'; o.off = o.zero - mean(same); o.against = 'today';
@@ -232,7 +232,7 @@
       if (opt.follow) rows.forEach(function (o) {
         if (o.state !== 'empty' || !o.known) return;
         o.change = nearest(out.shift); o.next = o.stored + o.change; o.followed = true;
-        o.state = o.next < -127 || o.next > 127 ? 'range' : Math.abs(out.shift) * STEP <= sys.okCounts ? 'ok' : 'write';
+        o.state = o.next < -127 || o.next > 127 ? 'range' : settled(sys, out.shift) ? 'ok' : 'write';
       });
     }
     out.writes = rows.filter(function (o) { return o.state === 'write' && o.known && o.change !== 0; });
@@ -241,6 +241,9 @@
     out.measured = rows.filter(function (o) { return o.m !== undefined; });
     return out;
   }
+
+  // 到位了沒。被動看要改幾階：2 階以內是讀數的浮動。主動看和基準差多少：容許 10。
+  function settled(sys, gap) { return sys.okSteps ? Math.abs(nearest(gap)) <= sys.okSteps : Math.abs(gap) * STEP <= sys.okCounts; }
 
   // 這個誤差對某顆鏡頭的意義。
   function lensVerdict(o, lens) {

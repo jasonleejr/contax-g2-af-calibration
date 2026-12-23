@@ -6,65 +6,79 @@
 <title>Contax G2 AF 校正</title>
 <meta name="description" content="輸入 Contax G2 主 LCD 上的四位讀數，看出對焦差幾公分，以及該寫回相機的值。依原廠維修手冊 C-5-6，非官方整理。">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#161719">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Contax G2 AF 校正">
 <meta property="og:description" content="輸入四位讀數，看出對焦差幾公分，以及該寫回相機的值。">
 <meta property="og:image" content="https://jasonleejr.github.io/contax-g2-af-calibration/img/og.jpg">
-<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" imagesizes="(min-width: 900px) 108vw, 135vw" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="core.js?v=4" defer></script>
-<script src="app.js?v=4" defer></script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/front-900.webp 900w, img/front-1400.webp 1400w, img/front-2000.webp 2000w" imagesizes="(min-width: 900px) 100vw, 170vw" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=5">
+<script src="core.js?v=5" defer></script>
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-text">
-    <h1>Contax G2 <span>AF 校正</span></h1>
-    <p>把主 LCD 上的四位讀數打進來，直接看到對焦差幾公分，和該寫回相機的值。</p>
-    <p class="hero-links">
-      <a class="btn solid" href="#calc">輸入讀數</a>
-      <a class="btn" href="#read">第一次做，先看怎麼讀</a>
-    </p>
+<div class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">G2 校正</a>
+    <nav aria-label="頁內導覽"><a href="#read">讀數</a><a href="#calc">計算</a><a href="#write">寫入</a><a href="#ref">基準值</a></nav>
   </div>
-  <img class="hero-img" src="img/hero-1400.webp" srcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" sizes="(min-width: 900px) 108vw, 135vw" width="2000" height="1333" alt="暗處的 Contax G2，裝著 Planar 45mm f/2" fetchpriority="high">
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap center hero-text">
+    <h1><span class="nb">Contax G2</span> <span class="nb">AF 校正</span></h1>
+    <p class="lead"><span class="nb">輸入四位讀數，</span><span class="nb">看出對焦差幾公分，</span><span class="nb">和該寫回相機的值。</span></p>
+    <div class="btns">
+      <a class="btn solid" href="#calc">輸入讀數</a>
+      <a class="btn text" href="#read">先看怎麼讀</a>
+    </div>
+  </div>
+  <img class="photo" src="img/front-1400.webp" srcset="img/front-900.webp 900w, img/front-1400.webp 1400w, img/front-2000.webp 2000w" sizes="(min-width: 900px) 100vw, 170vw" width="2000" height="1333" alt="Contax G2 正面，裝著 Planar 45mm f/2" fetchpriority="high">
 </header>
 
 <main>
 
 <section id="read" class="wrap" aria-labelledby="read-h">
-  <h2 id="read-h"><b>1</b>讀數</h2>
-  <p class="lead">點任一步，照片會移到那個零件，LCD 顯示你該看到的畫面。</p>
-  <p class="warn-line"><strong>兩件事先記住。</strong>實拍對焦準就不要調。項目 <code>6F</code> 是「全部清除」，在那裡按住快門 2 秒會清空相機的記憶體，轉過頭時別碰快門。</p>
+  <div class="center">
+    <h2 id="read-h">讀出四個數字</h2>
+    <p class="lead">照著步驟走，畫面會帶你到那個零件。</p>
+    <div class="alert">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path fill-rule="evenodd" d="M11 3.2a2.3 2.3 0 0 1 4 0l9.4 16.6a2.3 2.3 0 0 1-2 3.4H3.6a2.3 2.3 0 0 1-2-3.4zM11.7 9l.3 7h2l.3-7zM13 17.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+      <p><strong>轉過 <code>6F</code> 時別碰快門。</strong>那是「全部清除」，按住 2 秒會清空相機的記憶體。<br>實拍對焦準的話，就不要調。</p>
+    </div>
+  </div>
   <div class="player" id="player-read"></div>
 </section>
 
-<section id="calc" aria-labelledby="calc-h">
-  <div class="wrap">
-    <h2 id="calc-h"><b>2</b>計算</h2>
-    <div class="controls">
-      <fieldset class="seg" id="seg-sys"><legend>系統</legend></fieldset>
-      <fieldset class="seg" id="seg-lens"><legend>你最長的鏡頭</legend></fieldset>
-    </div>
+<section id="calc" class="wrap" aria-labelledby="calc-h">
+  <h2 id="calc-h">填進來，看差多少</h2>
+  <div class="calc">
+    <fieldset class="seg" id="seg-sys"><legend>系統</legend></fieldset>
+    <fieldset class="seg" id="seg-lens"><legend>你最長的鏡頭</legend></fieldset>
     <p class="note" id="sys-note" hidden></p>
-    <form class="paste" id="paste" autocomplete="off">
-      <label for="paste-in">整段貼上</label>
-      <div>
-        <input id="paste-in" spellcheck="false" autocapitalize="off" placeholder="0.5m 54cx 54bx 1m 732x 2m 816x No.11 ec">
-        <button class="btn" type="submit">填入</button>
-      </div>
-      <p id="paste-msg" class="small" role="status"></p>
-    </form>
-    <div class="points" id="points"></div>
+    <div class="panel">
+      <div id="points"></div>
+      <form class="paste" id="paste" autocomplete="off">
+        <label for="paste-in">或整段貼上</label>
+        <div>
+          <input id="paste-in" spellcheck="false" autocapitalize="off" placeholder="0.5m 54cx 1m 732x">
+          <button class="btn" type="submit">填入</button>
+        </div>
+        <p id="paste-msg" class="small" role="status"></p>
+      </form>
+      <noscript><p class="note">計算需要 JavaScript。下面的基準值和公式仍可閱讀。</p></noscript>
+    </div>
     <div class="verdict" id="verdict" aria-live="polite"></div>
-    <noscript><p class="note">計算需要 JavaScript。下面的基準值和公式仍可閱讀。</p></noscript>
   </div>
 </section>
 
 <section id="write" class="wrap" aria-labelledby="write-h">
-  <h2 id="write-h"><b>3</b>寫入</h2>
-  <p class="lead" id="write-lead"></p>
+  <div class="center">
+    <h2 id="write-h">寫回相機</h2>
+    <p class="lead" id="write-lead"></p>
+  </div>
   <div class="player" id="player-write"></div>
-  <div class="after" id="write-after"></div>
+  <div class="after center" id="write-after"></div>
 </section>
 
 <section id="log" class="wrap" aria-labelledby="log-h" hidden>
@@ -72,35 +86,41 @@
   <div id="log-body"></div>
 </section>
 
-<section id="why" class="wrap" aria-labelledby="why-h">
-  <h2 id="why-h"><span><span class="nb">為什麼昨天準，</span><span class="nb">今天又偏</span></span></h2>
-  <div class="cols">
-    <div>
-      <p>同一台 G2 量了三天。每個點是一個距離還原之後的偏差，直線是那天的平均。</p>
-      <p>四個距離幾乎黏在一起，整組卻在幾天內移動了 10 階。被動測距的誤差主要是<strong>一個會漂的零點</strong>，不是四個各自壞掉的距離。</p>
-      <p>所以四個距離同時往一邊偏時，照當天的讀數改，隔幾天可能又跑掉。寫入歷次的平均比較耐用；記下兩次以上，上面的紀錄會替你算。</p>
+<section id="why" aria-labelledby="why-h">
+  <div class="wrap center"><h2 id="why-h"><span class="nb">昨天準，</span><span class="nb">今天又偏</span></h2></div>
+  <img class="photo why-photo" src="img/hero-1400.webp" srcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" sizes="(min-width: 900px) 100vw, 135vw" width="2000" height="1333" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="big"><span class="nb">四個距離黏在一起移動，</span><span class="nb">漂的是整個零點。</span></p>
+        <p>同一台 G2 量了三天，每個點是一個距離還原之後的偏差。四點始終靠在一起，整組卻移動了 10 階。</p>
+        <p>所以照當天的讀數改，隔幾天可能又跑掉。<strong>寫入歷次的平均比較耐用</strong>，記下兩次以上，「你的紀錄」會替你算。</p>
+      </div>
+      <figure class="drift" id="drift">
+        <figcaption>還原後的偏差（階）。愈左，相機看得愈近。</figcaption>
+      </figure>
     </div>
-    <figure class="drift" id="drift">
-      <figcaption>還原後的偏差（階）。愈左，相機看得愈近。</figcaption>
-    </figure>
+    <div class="split top sub">
+      <h3>和手冊算法<span class="nb">差在哪</span></h3>
+      <dl class="diffs">
+        <div><dt>現有值不是 00 也能算</dt><dd>手冊假設相機從沒調過。在一台機身上實測，<code>1A</code> 顯示的是套用現有值之後的讀數，所以要把算出的值加上去，不是蓋掉。</dd></div>
+        <div><dt>同一天的讀數一起平均</dt><dd>同樣的值，兩次讀數常差 2 階。只看最後一次會來回改；把每一輪都還原再平均，三輪後的誤差在模擬裡從 2.1 階降到 1.6 階。差超過 8 階的不拿來平均。</dd></div>
+        <div><dt>取最接近的階</dt><dd>手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。差 1 階時，手冊的值會一併列出。</dd></div>
+        <div><dt>2 階以內不叫你改</dt><dd>那是讀數本身的浮動。再改只是在追雜訊。</dd></div>
+        <div><dt>換算成照片看得到的事</dt><dd>誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。</dd></div>
+      </dl>
+    </div>
   </div>
-
-  <h3>和手冊算法的差別</h3>
-  <dl class="diffs">
-    <div><dt>現有值不是 00 也能算</dt><dd>手冊假設相機從沒調過。在一台機身上實測，<code>1A</code> 顯示的是套用現有值之後的讀數，所以要把算出的值加上去，不是蓋掉。</dd></div>
-    <div><dt>同一天的讀數一起平均</dt><dd>同樣的值，兩次讀數常差 2 階。只看最後一次會來回改；把每一輪都還原再平均，三輪後的誤差在模擬裡從 2.1 階降到 1.5 階。差超過 8 階的不拿來平均。</dd></div>
-    <div><dt>取最接近的階</dt><dd>手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。差 1 階時，手冊的值會一併列出。</dd></div>
-    <div><dt>2 階以內不叫你改</dt><dd>那是讀數本身的浮動。再改只是在追雜訊。</dd></div>
-    <div><dt>換算成照片看得到的事</dt><dd>誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。</dd></div>
-  </dl>
 </section>
 
 <section id="ref" class="wrap" aria-labelledby="ref-h">
-  <h2 id="ref-h">基準值</h2>
-  <p class="lead">出自維修手冊 C-5-6，寫入項目都在調整模式 III。</p>
-  <div class="cols tables">
+  <div class="center">
+    <h2 id="ref-h">基準值</h2>
+    <p class="lead"><span class="nb">出自維修手冊 C-5-6，</span><span class="nb">寫入項目都在調整模式 III。</span></p>
+  </div>
+  <div class="tables">
     <div class="scroll"><table>
-      <caption>被動 AF，看項目 1A</caption>
+      <caption>被動 AF　1A</caption>
       <thead><tr><th scope="col">距離</th><th scope="col">十六進位</th><th scope="col">十進位</th><th scope="col">寫入</th></tr></thead>
       <tbody>
         <tr><td>0.50 m</td><td>5477</td><td>21623</td><td>No.&nbsp;11</td></tr>
@@ -110,29 +130,27 @@
       </tbody>
     </table></div>
     <div class="scroll"><table>
-      <caption>主動 AF，看項目 1F</caption>
+      <caption>主動 AF　1F</caption>
       <thead><tr><th scope="col">距離</th><th scope="col">十六進位</th><th scope="col">十進位</th><th scope="col">寫入</th></tr></thead>
       <tbody>
         <tr><td>0.50 m</td><td>02E0</td><td>736</td><td>No.&nbsp;19</td></tr>
         <tr><td>1.00 m</td><td>01CA</td><td>458</td><td>No.&nbsp;20</td></tr>
-        <tr class="fixed"><td>1.50 m<sup>*</sup></td><td>0170</td><td>368</td><td>No.&nbsp;21</td></tr>
+        <tr class="fixed"><td>1.50 m<sup><a href="#fix150" aria-label="說明">*</a></sup></td><td>0170</td><td>368</td><td>No.&nbsp;21</td></tr>
         <tr><td>2.95 m</td><td>0119</td><td>281</td><td>No.&nbsp;22</td></tr>
       </tbody>
     </table></div>
   </div>
 
-  <h3 id="fix150">* 手冊把 1.50 m 印成 2.00 m</h3>
-  <div class="cols">
+  <div class="split top sub" id="fix150">
+    <h3><span class="nb">1.50&nbsp;m，</span><span class="nb">不是 2.00&nbsp;m</span></h3>
     <div>
-      <p>用另外三個基準值反推，368 落在 <strong>1.501 m</strong>。三台 G2 在 2.00 m 實測的是 319 到 331，沒有一台接近 368。</p>
-      <p>這是推算加實測，不是原廠更正。照 2.00 m 去調，會把原本正常的主動 AF 調壞。</p>
-    </div>
-    <div>
-      <p><strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。</p>
-      <p>舊版還說 No.&nbsp;12、13 會牽動 0.50 m 的讀數。重新核對全部數據後，那是第一筆讀數量錯；每個項目只影響自己的距離。</p>
+      <p class="big">手冊把主動 AF 的第三點印錯了。</p>
+      <p>用另外三個基準值反推，368 落在 <strong>1.501&nbsp;m</strong>。三台 G2 在 2.00&nbsp;m 實測的是 319 到 331，沒有一台接近 368。這是推算加實測，不是原廠更正。照 2.00&nbsp;m 去調，會把原本正常的主動 AF 調壞。</p>
+      <p><strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。舊版說 No.&nbsp;12、13 會牽動 0.50&nbsp;m 的讀數，也不對；每個項目只影響自己的距離。</p>
     </div>
   </div>
 
+  <div class="folds">
   <details>
     <summary>手冊的原始公式</summary>
     <ol class="formula">
@@ -153,6 +171,7 @@
       <li>主動 AF 的重複寫入要你參照步驟 13、14，應該是 12、13。</li>
     </ul>
   </details>
+  </div>
 </section>
 
 </main>
