@@ -67,28 +67,63 @@ section { padding-top: var(--gap); scroll-margin-top: calc(var(--gap) * -0.4); }
 .nav.scrolled { background: rgba(18, 18, 15, 0.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .nav a { color: var(--text); font-family: var(--kai); font-size: 17px; letter-spacing: 0.02em; white-space: nowrap; text-decoration: none; }
-.nav .brand { line-height: var(--nav); font-size: 19px; }
+.nav .brand { flex: none; line-height: var(--nav); font-size: 19px; }
+.at-page { display: none; }
+.at-page svg { width: 18px; height: 18px; margin: 0 4px 0 -5px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html[data-page]:not([data-page="home"]) .at-page { display: inline; font-size: 17px; }
+html[data-page]:not([data-page="home"]) .at-home { display: none; }
 .nav nav { display: flex; margin-right: -14px; }
 .nav nav a { display: flex; align-items: center; height: var(--nav); padding: 0 14px; opacity: 0.86; transition: opacity 0.2s; }
 .nav nav a:hover, .nav nav a[aria-current] { opacity: 1; }
 .nav nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: var(--metal); }
 
+/* 一次顯示一頁，html 的 data-page 由網址決定。沒有 JavaScript 時全部列出 */
+html[data-page] .page { display: none; }
+html[data-page="home"] #home, html[data-page="af"] #af, html[data-page="dials"] #dials, html[data-page="count"] #count, html[data-page="shutter"] #shutter, html[data-page="meter"] #meter, html[data-page="flash"] #flash, html[data-page="battery"] #battery { display: block; }
+h1:focus { outline: none; }
+
+/* 功能頁開頭 */
+.intro { padding-top: calc(var(--nav) + clamp(32px, 4.4vw, 68px)); }
+.intro h1 { font-size: clamp(34px, 3.2vw, 46px); line-height: 1.3; }
+.intro .lead { margin-top: 12px; }
+.intro + section { padding-top: clamp(56px, 5vw, 80px); }
+.facts { display: grid; margin: clamp(28px, 2.6vw, 40px) 0 0; border-top: 1px solid var(--hair); }
+.facts dt { font-family: var(--kai); font-size: 16px; line-height: 1.6; color: var(--dim); }
+.facts dd { margin: 0; font-size: 18px; line-height: 1.65; }
+@media (max-width: 699px) { .facts div { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hair); } }
+@media (min-width: 700px) { .facts { grid-template-columns: 2fr 2fr 1fr; gap: 0 clamp(36px, 5vw, 76px); } .facts div { padding-top: 18px; } .facts dd { margin-top: 2px; } }
+
+/* 首頁的功能按鍵 */
+.menu { padding-top: clamp(28px, 4vw, 56px); }
+.menu h2 { margin-bottom: 20px; }
+.fns { list-style: none; display: grid; gap: 28px 16px; margin: 0 0 clamp(56px, 6vw, 88px); padding: 0; grid-template-columns: 1fr 1fr; }
+.fns:last-child { margin-bottom: 0; }
+.fns li { min-width: 0; }
+.fns a { display: block; color: var(--text); text-decoration: none; }
+.fns a:focus-visible { border-radius: var(--R); }
+.fns img { display: block; width: 100%; height: auto; border-radius: var(--R); background: var(--raise); transition: filter 0.3s; }
+.fns a:hover img { filter: brightness(1.18); }
+.fns b { display: block; margin-top: 14px; font: 400 clamp(20px, 1.7vw, 24px)/1.4 var(--ming); }
+.fns span { display: block; font-family: var(--kai); font-size: 16px; line-height: 1.55; color: var(--dim); }
+.fns .w { display: inline; }
+@media (max-width: 699px) { .fns img { border-radius: 18px; } .three li:first-child { grid-column: 1 / -1; } .three li:first-child img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; } }
+@media (min-width: 700px) { .fns { gap: 36px clamp(18px, 2.2vw, 32px); } .three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .four { grid-template-columns: repeat(4, 1fr); } }
+
 /* 封面：照片從失焦到合焦 */
-.cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100svh; min-height: 540px; max-height: 1240px; padding: calc(var(--nav) + clamp(20px, 7svh, 76px)) var(--edge) clamp(36px, 7svh, 76px); overflow: hidden; isolation: isolate; }
+.cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 74svh; min-height: 480px; max-height: 980px; padding: calc(var(--nav) + clamp(20px, 7svh, 76px)) var(--edge) clamp(36px, 7svh, 76px); overflow: hidden; isolation: isolate; }
 .cover picture { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 76%; animation: focus 1.7s var(--ease) both; }
-.cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 18, 15, 0.6), transparent 22%), linear-gradient(transparent 62%, var(--bg)), linear-gradient(90deg, rgba(18, 18, 15, 0.5), transparent 46%); }
+.cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 18, 15, 0.6), transparent 22%), linear-gradient(transparent 62%, var(--bg) calc(100% - 3px)), linear-gradient(90deg, rgba(18, 18, 15, 0.5), transparent 46%); }
 @keyframes focus { from { filter: blur(22px); transform: scale(1.05); } }
 .cover h1 { font-size: clamp(40px, 4.4vw, 68px); line-height: 1.15; }
 .cover h1 span { display: block; margin-top: 0.5em; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.4; }
 .cover-foot p { margin: 16px 0 0; max-width: 22em; }
-.cover .btns { margin-top: 28px; }
-.cover .btn:not(.solid) { background: rgba(18, 18, 15, 0.44); }
 @media (max-width: 899px) and (orientation: portrait) {   /* 照片往上收，標題在機頂上方，說明在機身下方 */
-  .cover { justify-content: space-between; padding-top: calc(var(--nav) + clamp(8px, 12svh - 70px, 72px)); padding-bottom: clamp(28px, 5svh, 56px); }
-  .cover picture { bottom: 100px; }
+  .cover { justify-content: space-between; padding-top: calc(var(--nav) + clamp(8px, 12svh - 70px, 72px)); padding-bottom: 24px; }
+  .cover picture { bottom: 56px; }
   .cover img { object-position: 50% 100%; }
-  .cover::after { background: linear-gradient(rgba(18, 18, 15, 0.74), rgba(18, 18, 15, 0.1) 44%, transparent 56%), linear-gradient(transparent calc(100% - 330px), rgba(18, 18, 15, 0.9) calc(100% - 190px), var(--bg) calc(100% - 102px)); }
+  .cover::after { background: linear-gradient(rgba(18, 18, 15, 0.74), rgba(18, 18, 15, 0.1) 44%, transparent 56%), linear-gradient(transparent calc(100% - 270px), rgba(18, 18, 15, 0.9) calc(100% - 130px), var(--bg) calc(100% - 60px)); }
   .cover h1 { font-size: clamp(40px, min(13vw, 6.4svh), 76px); }
   .cover-foot p { margin: 0; }
 }
@@ -96,7 +131,6 @@ section { padding-top: var(--gap); scroll-margin-top: calc(var(--gap) * -0.4); }
   .cover { min-height: 400px; padding-bottom: 24px; }
   .cover h1 { font-size: 36px; }
   .cover-foot p { display: none; }
-  .cover .btns { margin-top: 10px; }
 }
 
 /* 段落開頭 */
@@ -218,7 +252,7 @@ section { padding-top: var(--gap); scroll-margin-top: calc(var(--gap) * -0.4); }
 .pt { padding: 18px 0; border-top: 1px solid var(--hair); }
 .pt-d { font-size: 20px; font-weight: 500; line-height: 1.25; }
 .pt-d i { font-style: normal; font-size: 15px; font-weight: 400; margin-left: 3px; color: var(--dim); }
-.pt-d small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--dim); }
+.pt-d small { display: block; font-family: var(--kai); margin-top: 2px; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--dim); }
 .pt [data-stored] { padding-inline: 0; }
 .pt-out { display: flex; align-items: center; justify-content: flex-end; }
 .pt-out output { font: 500 24px/1.2 var(--kai); color: var(--metal); }
@@ -246,6 +280,42 @@ section { padding-top: var(--gap); scroll-margin-top: calc(var(--gap) * -0.4); }
   .pt-out output { font-size: 28px; }
   .pt-g { padding-left: 112px; }
 }
+
+/* 對焦以外的計算表單 */
+.blk { margin-bottom: 14px; }
+.blk span { margin-left: 14px; font: 400 18px/1 var(--kai); color: var(--dim); }
+.pt + .blk, .pair + .blk { margin-top: 56px; }
+.panel > .pt:last-child, .panel > .pair:last-child { border-bottom: 1px solid var(--hair); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fields.one { max-width: 300px; grid-template-columns: 1fr; margin-bottom: 40px; }
+.field { min-width: 0; }
+.field label { display: block; margin-bottom: 8px; font-family: var(--kai); font-size: 17px; line-height: 1.5; color: var(--dim); }
+.panel .field input { font-size: 20px; }
+.panel .field input::placeholder { font-size: 17px; }
+.msg { margin-top: 32px; font-size: 17px; }
+.msg:empty { display: none; }
+.msg p { margin: 0; }
+.row-head.even, .pt.even { grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr) 44px; }
+.pair .pt + .pt { border-top: 0; padding-top: 0; }
+.pair .pt input { padding-inline: 6px; text-align: center; }
+.row-head.even span:nth-child(2) { text-align: center; }
+.pair .pt-g { padding: 0 0 22px; }
+.pt-d.t { font: 400 17px/1.3 var(--kai); color: var(--dim); }
+.row-head.three, .pt.three { grid-template-columns: minmax(0, 1fr) 92px 56px; }
+.row-head.three span:nth-child(2) { text-align: center; }
+.row-head.three span:nth-child(3) { text-align: right; }
+.pt.three .pt-g { padding-left: 0; }
+.shots { margin-bottom: 18px; }
+.shots .lcd { display: inline-flex; padding: 14px 20px 18px; }
+.shots .lcd small { font-size: 15px; margin-bottom: 4px; }
+.shots .lcd svg { height: clamp(46px, 5vw, 62px); }
+.set { margin: 0 0 20px; }
+.set div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--hair); }
+.set dt { font-family: var(--kai); font-size: 17px; color: var(--dim); }
+.set dd { margin: 0; font-family: var(--kai); font-size: 17px; }
+.link { padding: 0; border: 0; background: none; color: var(--metal); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line); cursor: pointer; }
+.link:hover { color: #fff; }
+@media (min-width: 560px) { .row-head.even, .pt.even { grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr) 56px; } .pair .pt-g { padding-left: 112px; } .row-head.three, .pt.three { grid-template-columns: minmax(0, 1fr) 110px 72px; } }
 
 /* 景深尺：中線是準焦，兩側是「縮到這個光圈才清楚」，綠色是全開就清楚 */
 .scale { position: relative; height: 48px; margin: 0 9px 4px; font: 400 14px/1 var(--kai); color: var(--dim); }
@@ -278,6 +348,7 @@ section { padding-top: var(--gap); scroll-margin-top: calc(var(--gap) * -0.4); }
 @media (min-width: 900px) {
   .calc { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
   .calc .note { align-self: end; }
+  .calc > .seg:only-of-type { grid-column: 1 / -1; }
   .verdict { position: sticky; top: calc(var(--nav) + 40px); align-self: start; padding-top: 26px; }
 }
 .after { margin-top: 32px; }
@@ -326,6 +397,7 @@ th { padding-block: 6px 10px; font-size: 16px; font-weight: 400; color: var(--di
 td { color: var(--dim); }
 td:first-child, .tables td:nth-child(2), tr.sum td { color: var(--text); }
 .tables td:nth-child(2) { font-weight: 500; }
+.tables.full { grid-template-columns: minmax(0, 820px); margin-top: 28px; }
 sup { line-height: 0; }
 sup a { padding: 8px 10px; margin: -8px -10px -8px -7px; font-size: 21px; color: var(--orange); text-decoration: none; }
 .fix { display: grid; gap: 40px clamp(48px, 7vw, 112px); align-items: center; margin-top: clamp(88px, 10vw, 152px); scroll-margin-top: 90px; }
@@ -355,8 +427,12 @@ details > :last-child { margin-bottom: 32px; }
 textarea { width: 100%; min-height: 200px; margin-top: 24px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--raise); color: var(--text); font: 400 17px/1.8 var(--kai); }
 footer { margin-top: var(--gap); padding-bottom: 72px; font-family: var(--kai); font-size: 16px; line-height: 1.8; color: var(--dim); }
 footer p { max-width: 46em; margin: 0; }
+.back { margin-bottom: 40px; }
+@media (max-width: 559px) { .back { width: 100%; } }
+html[data-page="home"] .back { display: none; }
 
-@media (max-width: 374px) { .nav .brand { display: none; } .nav nav { margin: 0 -14px; flex: 1; justify-content: space-between; } }
+@media (max-width: 429px) { .at-page { font-size: 0 !important; } .at-page svg { width: 24px; height: 24px; margin: 0; vertical-align: middle; } html:not([data-page="home"]) .nav .brand { min-width: 40px; margin-left: -8px; } }
+@media (max-width: 374px) { .nav nav { margin-right: -9px; } .nav nav a { padding: 0 9px; } }
 @media (prefers-reduced-transparency: reduce) { .nav.scrolled { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { :root { --dim: #d9d4c8; --hair: rgba(236, 228, 210, 0.5); --line: rgba(236, 228, 210, 0.8); } }
 @media (prefers-reduced-motion: reduce) {

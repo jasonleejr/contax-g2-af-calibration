@@ -6,7 +6,7 @@ import pathlib, re, sys, urllib.parse
 root = pathlib.Path(__file__).resolve().parent
 page = (root / 'index.html').read_text()
 src = re.sub(r'<!--.*?-->', '', page, flags=re.S)
-for f in ('app.js', 'core.js'):
+for f in ('app.js', 'core.js', 'ui.js', 'pages.js'):
     s = (root / f).read_text()
     src += re.sub(r'(^|\s)//.*', '', re.sub(r'/\*.*?\*/', '', s, flags=re.S))
 cjk = ''.join(sorted({c for c in src if ord(c) > 0x7f}))

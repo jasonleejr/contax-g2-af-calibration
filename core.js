@@ -1,4 +1,4 @@
-/* Contax G2 AF 校正的運算核心。只做計算，不碰畫面，可單獨測試（test/core.test.js）。
+/* Contax G2 校正的運算核心。只做計算，不碰畫面，可單獨測試（test/core.test.js）。
    讀數單位：主 LCD 的四位十六進位。「階」= EEPROM 調整值的 1，等於讀數的 16。 */
 (function (root) {
   'use strict';
@@ -295,11 +295,148 @@
     });
   }
 
+  /* ---------- 對焦以外的調整項目 ----------
+     方向：手冊 A 章 [9] 從正面看，順時針往近、逆時針往 ∞；C-9 頁順時針變小、逆時針變大。
+     所以手冊寫「轉往近距離」就是把值改小，「轉往 ∞」就是改大。 */
+  function plain(raw) { return norm(raw).replace(/[−–—‐]/g, '-').replace(/[，,\s]/g, ''); }
+  // 十進位整數。空白回傳 null，看不懂回傳 NaN
+  function parseDec(raw) { var t = plain(raw); return t === '' ? null : /^[+-]?\d{1,5}$/.test(t) ? parseInt(t, 10) : NaN; }
+  // 曝光差，例如 +0.3、-1/3、0.5EV
+  function parseEV(raw) {
+    var t = plain(raw).replace(/EV$/, ''), m;
+    if (t === '') return null;
+    if ((m = /^([+-]?)(\d+)\/(\d+)$/.exec(t))) return +m[3] ? (m[1] === '-' ? -1 : 1) * m[2] / m[3] : NaN;
+    return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
+  }
+  // 快門時間換成 µs。可以寫 252、0.252 ms、1/3968；沒寫單位時，小於 10 當成 ms
+  function parseTime(raw) {
+    var t = plain(raw).replace(/[µΜμ]/g, 'U'), m;
+    if (t === '') return null;
+    if ((m = /^1\/(\d+(?:\.\d+)?)S?$/.exec(t))) return +m[1] ? 1e6 / m[1] : NaN;
+    m = /^(\d+\.?\d*|\.\d+)(US|MS|S)?$/.exec(t);
+    if (!m) return NaN;
+    var v = parseFloat(m[1]), u = m[2] || (v < 10 ? 'MS' : 'US');
+    return u === 'S' ? v * 1e6 : u === 'MS' ? v * 1000 : v;
+  }
+  function awayFromZero(x) { return (x < 0 ? -1 : 1) * Math.round(Math.abs(x)) + 0; }
+  function in8(n) { return n >= -128 && n <= 127; }
+
+  // C-5-2：轉盤。寫入值 = 讀數 − 設計值
+  var DIALS = {
+    speed: { item: '11', rows: [{ id: 'B', ref: 26, no: 29 }, { id: '30', ref: 130, no: 30 }, { id: '4000', ref: 221, no: 31 }] },
+    comp: { item: '12', rows: [{ id: '+2', ref: 32, no: 33 }, { id: '0', ref: 128, no: 34 }, { id: '−2', ref: 224, no: 35 }] }
+  };
+  // 手冊沒說讀數是否已包含現有值。alt 是「已包含」時該寫的值：寫入後再讀一次，讀數變了才用它；
+  // 算出來和現有值相同、轉盤卻還是對不上，也用它。
+  function adjust(x, storedRaw) {
+    var o = { x: x }, s = parseStored(storedRaw);
+    if (s.error) { o.state = 'error'; o.field = 'stored'; o.error = s.error; return o; }
+    o.known = !s.unknown;
+    if (o.known) { o.stored = s.value; o.storedHex = s.text; }
+    if (!in8(x)) { o.state = 'range'; return o; }
+    o.next = x; o.hex = hex8(x);
+    o.state = o.known && o.stored === x ? 'ok' : 'write';
+    if (o.known && o.stored !== 0 && in8(o.stored + x)) o.alt = hex8(o.stored + x);
+    return o;
+  }
+  function dial(key, readings, stored) {
+    var D = DIALS[key];
+    return D.rows.map(function (row) {
+      var r = parseDec(readings[row.no]), o;
+      if (r === null) { o = adjust(0, stored[row.no]); if (o.state !== 'error') { o.state = 'empty'; delete o.hex; delete o.alt; } }
+      else if (!(r >= 0 && r <= 255)) o = { state: 'error', field: 'reading', error: '讀數是 0 到 255 的十進位數字。' };
+      else {
+        o = adjust(r - row.ref, stored[row.no]);
+        var near = D.rows.slice().sort(function (a, b) { return Math.abs(a.ref - r) - Math.abs(b.ref - r); })[0];
+        if (near !== row && o.state !== 'error') { o.state = 'swapped'; o.other = near; }
+      }
+      o.row = row; o.no = row.no; o.r = r; return o;
+    });
+  }
+
+  // C-5-7：電池。4.1 V 時的讀數 − 143 寫到 No. 24，再加 12 寫到 No. 23
+  function battery(reading, stored) {
+    var r = parseDec(reading), rows = [{ id: '無負載', no: 23, add: 12 }, { id: '有負載', no: 24, add: 0 }];
+    return rows.map(function (row) {
+      var o = adjust((r || 0) - 143 + row.add, stored[row.no]);
+      if (r === null) { if (o.state !== 'error') { o.state = 'empty'; delete o.hex; delete o.alt; } }
+      else if (!(r >= 0 && r <= 255)) o = { state: 'error', field: 'reading', error: '讀數是 0 到 255 的十進位數字。' };
+      else if (o.state !== 'error' && Math.abs(r - 143) > 30) o.far = true;
+      row.d = 143; o.row = row; o.no = row.no; o.r = r; return o;
+    });
+  }
+
+  // C-5-3：快門時間。1/4000 秒調到 244 µs，1 階 4 µs，值愈大愈慢
+  var SPEEDS = [['1', 1035, 1000, 966, 0.05], ['1/2', 517.6, 500, 483, 0.05], ['1/4', 258.3, 250, 241.5, 0.05], ['1/8', 134, 125, 116.6, 0.1], ['1/15', 66.99, 62.5, 58.32, 0.1],
+    ['1/30', 33.55, 31.3, 29.2, 0.1], ['1/60', 16.75, 15.63, 14.58, 0.1], ['1/125', 8.37, 7.81, 7.29, 0.1], ['1/250', 4.81, 3.91, 3.17, 0.3], ['1/500', 2.4, 1.95, 1.58, 0.3],
+    ['1/1000', 1.21, 0.98, 0.8, 0.3], ['1/2000', 0.647, 0.49, 0.371, 0.4], ['1/4000', 0.37, 0.244, 0.161, 0.6], ['1/6000', 0.274, 0.163, 0.097, 0.75]];   // 檔位、上限、中心、下限（ms）、容差（EV）
+  function shutter(timeRaw, storedRaw) {
+    var t = parseTime(timeRaw), s = parseDec(storedRaw), o = { t: t, stored: s, known: s !== null };
+    if (s !== null && !in8(s)) { o.state = 'error'; o.field = 'stored'; o.error = '現有值是十進位整數，例如 3 或 −5。'; return o; }
+    if (t === null) { o.state = 'empty'; return o; }
+    if (!(t > 0)) { o.state = 'error'; o.field = 'reading'; o.error = '寫成 252、0.252 ms 或 1/3968 都可以。'; return o; }
+    if (t < 61 || t > 976) { o.state = 'far'; return o; }   // 差兩檔以上，多半是轉盤或單位不對
+    o.ev = Math.log(t / 244) / Math.LN2;
+    o.inRange = t >= 161 && t <= 370;
+    o.change = -awayFromZero((t - 244) / 4) + 0;
+    o.state = o.change === 0 ? 'ok' : 'write';
+    if (o.known) { o.next = s + o.change; if (!in8(o.next)) o.state = 'range'; }
+    return o;
+  }
+
+  // C-5-4：測光。手冊只給方向，沒給 1 階是幾 EV；量過兩次之後用這兩次推出下一個值
+  function meter(trials) {
+    var list = [], o = {};
+    for (var i = 0; i < trials.length; i++) {
+      var e = parseEV(trials[i].ev), v = parseDec(trials[i].v);
+      if (e === null) { if (v !== null && !in8(v)) return { state: 'error', field: 'v', at: i, error: '值是十進位整數，例如 3 或 −5。' }; continue; }
+      if (!(Math.abs(e) <= 8)) return { state: 'error', field: 'ev', at: i, error: '曝光差寫成 +0.3 或 −0.5。' };
+      if (v !== null && !in8(v)) return { state: 'error', field: 'v', at: i, error: '值是十進位整數，例如 3 或 −5。' };
+      list.push({ ev: e, v: v });
+    }
+    if (!list.length) return { state: 'empty' };
+    var b = list[list.length - 1], a = list.length > 1 ? list[0] : null;
+    o.ev = b.ev; o.v = b.v; o.inRange = Math.abs(b.ev) <= 0.5 + 1e-9; o.n = list.length;
+    if (Math.abs(b.ev) < 0.05) { o.state = 'ok'; return o; }
+    o.state = 'write'; o.up = b.ev < 0;
+    if (!a || a.v === null || b.v === null) return o;
+    if (a.v === b.v) { o.state = 'stuck'; return o; }
+    o.per = (b.ev - a.ev) / (b.v - a.v);   // 1 階改變幾 EV；方向固定，值愈大曝光愈多
+    if (!(o.per > 1e-6)) { o.state = 'stuck'; return o; }
+    o.next = b.v - awayFromZero(b.ev / o.per) + 0;
+    if (o.next === b.v) o.state = 'ok'; else if (!in8(o.next)) o.state = 'range';
+    return o;
+  }
+
+  // C-5-5：TTL 閃光燈。曝光差 ÷ −0.33，加上現有值，結果要在 ±3 之內；±0.5 EV 以內不用調
+  function flash(evRaw, storedRaw) {
+    var e = parseEV(evRaw), s = parseDec(storedRaw), o = { ev: e, stored: s, known: s !== null };
+    if (s !== null && !(Math.abs(s) <= 9)) { o.state = 'error'; o.field = 'stored'; o.error = '現有值應該在 −3 到 +3 之間。'; return o; }
+    if (e === null) { o.state = 'empty'; return o; }
+    if (!(Math.abs(e) <= 8)) { o.state = 'error'; o.field = 'reading'; o.error = '曝光差寫成 +0.7 或 −1.3。'; return o; }
+    o.change = awayFromZero(e / -0.33);
+    if (Math.abs(e) <= 0.5 + 1e-9) { o.state = 'ok'; return o; }
+    o.state = 'write';
+    if (o.known) { o.next = s + o.change; if (Math.abs(o.next) > 3) o.state = 'range'; }
+    return o;
+  }
+
+  // C-5-8：快門次數 = 09（萬位）接 08（後四位）
+  function shots(hiRaw, loRaw) {
+    var hi = parseDec(hiRaw), lo = parseDec(loRaw);
+    if (hi !== null && !(hi >= 0 && hi <= 99)) return { state: 'error', field: '09', error: '09 是萬位，最多兩位數。' };
+    if (lo !== null && !(lo >= 0 && lo <= 9999)) return { state: 'error', field: '08', error: '08 是後四位，最多四位數。' };
+    if (hi === null || lo === null) return { state: 'empty', part: hi !== null || lo !== null };
+    return { state: 'ok', n: hi * 10000 + lo };
+  }
+
   root.AF = {
     SYS: SYS, LENSES: LENSES, STOPS: STOPS, STEP: STEP,
     toHex: toHex, hex8: hex8, signed8: signed8, norm: norm, nearest: nearest, median: median,
     parseReading: parseReading, parseStored: parseStored, parseNote: parseNote,
     manualCalc: manualCalc, believed: believed, stopNeeded: stopNeeded, stopLabel: stopLabel,
-    evaluate: evaluate, lensVerdict: lensVerdict, sessions: sessions, pastOfToday: pastOfToday, longTerm: longTerm
+    evaluate: evaluate, lensVerdict: lensVerdict, sessions: sessions, pastOfToday: pastOfToday, longTerm: longTerm,
+    DIALS: DIALS, SPEEDS: SPEEDS, parseDec: parseDec, parseEV: parseEV, parseTime: parseTime,
+    dial: dial, battery: battery, shutter: shutter, meter: meter, flash: flash, shots: shots
   };
 })(typeof window !== 'undefined' ? window : globalThis);
