@@ -182,6 +182,7 @@
 
   // 快門時間：值 +1 = +4 µs，照著改就回到 244
   eq([AF.shutter('264', '3').next, AF.shutter('224', '3').next, AF.shutter('244', '0').state, AF.shutter('0.246', '0').state], [-2, 8, 'ok', 'write'], '快門時間');
+  eq([AF.shutter('0,246 ms', '0').next, AF.shutter('0.246 ms', '0').next, AF.flash('+1,0', '0').next, AF.meter([{ ev: '+0,8', v: '0' }]).up], [AF.shutter('246', '0').next, AF.shutter('246', '0').next, -3, false], '逗號小數點（德文、法文）');
   for (var us = 170, off = 0; us <= 360; us++) { var q = AF.shutter(String(us), '0'); off = Math.max(off, Math.abs(us + 4 * (q.next || 0) - 244)); } ok(off <= 2, '改完離 244 µs 不超過 2 µs', off);
   eq([AF.shutter('1/1000', '0').state, AF.shutter('370', '').inRange, AF.shutter('371', '').inRange, AF.shutter('264', '').next], ['far', true, false, undefined], '快門時間的界線');
   AF.SPEEDS.forEach(function (r) { ok(Math.abs(Math.log(r[1] / r[2]) / Math.LN2 - r[4]) < 0.03 && Math.abs(Math.log(r[2] / r[3]) / Math.LN2 - r[4]) < 0.03, '容許範圍和 EV 一致 ' + r[0], r); });
