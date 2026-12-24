@@ -1,14 +1,17 @@
 /* 各頁共用的畫面零件：斷行、七段顯示、照片操作台、共用步驟、偏差尺。 */
 (function () {
   'use strict';
+  var T = window.T;
 
   /* ---------- 小工具 ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
   function one(n) { var r = Math.round(n * 10) / 10; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(1); }
 
+  function size() { return { s: 0.9, l: 1.15, xl: 1.3 }[document.documentElement.dataset.size] || 1; }   // 和 style.css 的 --t 相同
+
   // 中文斷行時不把詞拆開，數字和後面的單位也留在同一行
-  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  var seg = T.lang === 'zh' && window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
   var TERMS = /(背蓋|回捲|捲鈕|撥桿|歸零|想歸|在漂|清空|標紅|貼上|舊版|取整|調壞|機頂|填完|填錯|擺錯|量好|存好|實拍|這步|扇窗|追著|這裡|改回)$/;   // 斷詞器不認得的詞
   function keep(root) {
     if (!seg || !root) return;
@@ -46,7 +49,7 @@
     }).join('');
   }
   function lcd(text, label, blink) {
-    return '<div class="lcd">' + (label ? '<small>' + label + '</small>' : '') + '<svg viewBox="0 0 ' + (text.length * 16 - 4) + ' 20" role="img" aria-label="' + esc(text.trim() || '空白') + '"' +
+    return '<div class="lcd">' + (label ? '<small>' + label + '</small>' : '') + '<svg viewBox="0 0 ' + (text.length * 16 - 4) + ' 20" role="img" aria-label="' + esc(text.trim() || T('空白')) + '"' +
       (blink ? ' class="blink"' : '') + '>' + glyphs(text, true) + '</svg></div>';
   }
 
@@ -62,8 +65,8 @@
   };
   var SIZE = { top: [2000, 1457], front: [2000, 1333] };
   var WINDOWS = {
-    passive: { r: [[995, 192, 128, 188], [1307, 207, 106, 180]], t: [['兩扇被動測距窗', 1205, 168]] },
-    active: { r: [[842, 192, 145, 188], [1599, 270, 98, 127]], t: [['接收', 914, 168], ['發射', 1648, 246]] }
+    passive: { r: [[995, 192, 128, 188], [1307, 207, 106, 180]], t: [[T('兩扇被動測距窗'), 1205, 168]] },
+    active: { r: [[842, 192, 145, 188], [1599, 270, 98, 127]], t: [[T('接收'), 914, 168], [T('發射'), 1648, 246]] }
   };
   function arrow(dir, k) {   // 對焦轉盤外圍的弧形箭頭，照片就是從正面看；k 是 1 個畫面像素等於幾個照片像素
     var cw = dir === 'cw', p = SPOT.dial, r = p.r + 34, a0 = cw ? -150 : -30, a1 = cw ? -30 : -150, back = cw ? -11 : 11;
@@ -78,9 +81,9 @@
   }
   function mountPlayer(root) {
     root.innerHTML = '<div class="stage"><div class="view">' +
-      cam('top', 'Contax G2 機頂', 'src="img/top-2000.webp" srcset="img/top-1000.webp 1000w, img/top-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
-      cam('front', 'Contax G2 正面', 'src="img/front-2000.webp" srcset="img/front-900.webp 900w, img/front-1400.webp 1400w, img/front-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
-      '</div><div class="hud"><div data-main></div><div data-count></div><div class="move"><button type="button" class="btn" data-d="-1" aria-label="上一步">' + chevron(-1) + '</button><button type="button" class="btn" data-d="1" aria-label="下一步">' + chevron(1) + '</button></div></div></div>' +
+      cam('top', T('Contax G2 機頂'), 'src="img/top-2000.webp" srcset="img/top-1000.webp 1000w, img/top-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
+      cam('front', T('Contax G2 正面'), 'src="img/front-2000.webp" srcset="img/front-900.webp 900w, img/front-1400.webp 1400w, img/front-2000.webp 2000w" sizes="(max-width: 899px) 700px, 2000px"') +
+      '</div><div class="hud"><div data-main></div><div data-count></div><div class="move">' + '<button type="button" class="btn" data-d="-1" aria-label="' + T('上一步') + '">' + chevron(-1) + '</button>' + '<button type="button" class="btn" data-d="1" aria-label="' + T('下一步') + '">' + chevron(1) + '</button></div></div></div>' +
       '<ol class="steps"></ol><div class="cap"></div><p class="sr" role="status"></p>';
     var q = function (s) { return root.querySelector(s); }, list = [], at = 0, view = q('.view');
     function draw() {   // 把鏡頭移到這一步的零件，其他地方壓暗
@@ -109,7 +112,7 @@
           holes += 'M' + x + ' ' + y + 'h' + rw + 'v' + rh + 'h' + -rw + 'z';
           rings += '<rect class="ring" style="stroke-width:' + 2.5 * px + '" x="' + x + '" y="' + y + '" width="' + rw + '" height="' + rh + '" rx="' + 9 * px + '"/>';
         });
-        tags = WINDOWS[s.win].t.map(function (t) { return '<text class="tag" style="font-size:' + 18 * px + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
+        tags = WINDOWS[s.win].t.map(function (t) { return '<text class="tag" style="font-size:' + 18 * px * size() + 'px" x="' + t[1] + '" y="' + t[2] + '">' + t[0] + '</text>'; }).join('');
       } else keys.forEach(function (n) {
         var p = SPOT[n]; if (!p.r) return;
         holes += 'M' + (p.x - p.r) + ' ' + p.y + 'a' + p.r + ' ' + p.r + ' 0 1 0 ' + 2 * p.r + ' 0a' + p.r + ' ' + p.r + ' 0 1 0 ' + -2 * p.r + ' 0z';
@@ -121,19 +124,19 @@
       at = Math.max(0, Math.min(list.length - 1, i));
       var s = list[at], main = s.main || '    ';
       q('[data-lcd]').innerHTML = '<g transform="matrix(1.606 -.2125 .35 1.675 683.5 665)">' + glyphs(main, false, 'glyph-shadow') + '</g><g transform="matrix(1.606 -.2125 .35 1.675 687.7 656.7)">' + glyphs(main, false, 'glyph') + '</g>';
-      q('[data-main]').innerHTML = lcd(main, '主 LCD', s.blink === 'main');
-      q('[data-count]').innerHTML = lcd(s.count || '00', '計數器', s.blink === 'count');
+      q('[data-main]').innerHTML = lcd(main, T('主 LCD'), s.blink === 'main');
+      q('[data-count]').innerHTML = lcd(s.count || '00', T('計數器'), s.blink === 'count');
       draw();
       root.querySelectorAll('.steps li').forEach(function (li) {
         var g = +li.getAttribute('data-g'), head = li.classList.contains('group'), on = head ? g === s.g : +li.getAttribute('data-n') === at;
         li.classList.toggle('on', on); li.classList.toggle('off', !head && g !== s.g && g >= 0);
         if (on && !head) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current');
       });
-      var pos = '第 ' + (at + 1) + ' 步，共 ' + list.length + ' 步', body = '<p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '');
+      var pos = T('第 {0} 步，共 {1} 步', at + 1, list.length), body = '<p>' + s.t + '</p>' + (s.sub ? '<p>' + s.sub + '</p>' : '');
       q('.cap').innerHTML = '<p aria-label="' + pos + '">' + (at + 1) + ' / ' + list.length + '</p>' + body; keep(q('.cap'));
-      if (say) q('[role="status"]').textContent = pos + '。' + s.t.replace(/<[^>]+>/g, '');
+      if (say) q('[role="status"]').textContent = pos + T('。') + T.sp + s.t.replace(/<[^>]+>/g, '');
       var strip = q('.steps'), cur = q('.steps li.on:not(.group)');
-      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: say ? 'smooth' : 'auto' });
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: say && document.documentElement.dataset.motion !== 'off' ? 'smooth' : 'auto' });
       q('[data-d="-1"]').disabled = at === 0; q('[data-d="1"]').disabled = at === list.length - 1;
     }
     root.addEventListener('click', function (e) {
@@ -153,6 +156,7 @@
       if (Math.abs(d) > 48) { view.classList.add('ready'); show(at + (d < 0 ? 1 : -1), true); }
     });
     if (window.ResizeObserver) new ResizeObserver(function () { view.classList.remove('ready'); draw(); }).observe(view); else window.addEventListener('resize', draw);
+    window.addEventListener('prefs', draw);   // 文字大小改了，圖上的標籤跟著變
     return { set: function (steps) {
       var g = -1; list = steps;
       steps.forEach(function (s) { if (s.group) g++; s.g = g; });
@@ -168,33 +172,33 @@
   /* ---------- 共用步驟 ---------- */
   function enter() {   // C-10：進入手動調整模式，停在模式 I
     return [
-      { group: '進入調整模式', name: '開機', t: '確認裡面沒有底片。主開關撥到「ON」。', spot: 'switch', main: 'AF  ', count: '00' },
-      { name: '驅動模式', t: '驅動模式轉盤轉到 S、CL、CH 或自拍。', sub: '停在多重曝光會進不去。', spot: 'drive', main: 'AF  ', count: '00' },
-      { name: '打開背蓋', t: '打開背蓋。', spot: 'back', main: 'AF  ', count: '00' },
-      { name: '按 R 和快門', t: '按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。', sub: '主 LCD 全亮後放開，計數器會閃 01。', spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
-      { name: '調整模式 I', t: 'A.B.C. 撥桿撥到「OFF」。', sub: '這是調整模式 I。', spot: 'abc', main: '----', count: '01', blink: 'count' }
+      { group: T('進入調整模式'), name: T('開機'), t: T('確認裡面沒有底片。主開關撥到「ON」。'), spot: 'switch', main: 'AF  ', count: '00' },
+      { name: T('驅動模式'), t: T('驅動模式轉盤轉到 S、CL、CH 或自拍。'), sub: T('停在多重曝光會進不去。'), spot: 'drive', main: 'AF  ', count: '00' },
+      { name: T('打開背蓋'), t: T('打開背蓋。'), spot: 'back', main: 'AF  ', count: '00' },
+      { name: T('按 R 和快門'), t: T('按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。'), sub: T('主 LCD 全亮後放開，計數器會閃 01。'), spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
+      { name: T('調整模式 I'), t: T('A.B.C. 撥桿撥到「OFF」。'), sub: T('這是調整模式 I。'), spot: 'abc', main: '----', count: '01', blink: 'count' }
     ];
   }
-  function turnTo(no, main, sub, extra) { return Object.assign({ name: '轉到 ' + no, t: '轉對焦轉盤，讓計數器顯示 ' + no + '。', sub: sub, spot: 'dial', dir: 'ccw', main: main, count: no, blink: 'count' }, extra || {}); }
-  function off() { return { name: '關機', t: '關掉主開關，或關上背蓋。', spot: 'all', main: 'AF  ', count: '00' }; }
+  function turnTo(no, main, sub, extra) { return Object.assign({ name: T('轉到 {0}', no), t: T('轉對焦轉盤，讓計數器顯示 {0}。', no), sub: sub, spot: 'dial', dir: 'ccw', main: main, count: no, blink: 'count' }, extra || {}); }
+  function off() { return { name: T('關機'), t: T('關掉主開關，或關上背蓋。'), spot: 'all', main: 'AF  ', count: '00' }; }
   function four(v) { v = String(v === undefined || v === null || v === '' ? '--' : v).replace('−', '-'); return v !== '--' && v[0] === '-' ? '-' + ('   ' + v.slice(1)).slice(-3) : ('    ' + v).slice(-4); }   // 負號在最左邊那一位
   /* C-11：改值並存入。cfg.mode 是 1 或 3；cfg.items 是要改的項目 { no, id, from, to, up }，沒有就用 cfg.demo 示範；cfg.after 是每改完一項要多做的步驟 */
   function writeSteps(cfg) {
     var iii = cfg.mode === 3, label = iii ? 'No. ' : '', demo = !(cfg.items && cfg.items.length);
-    var out = [iii ? { name: '調整模式 III', t: 'A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。', sub: '這是調整模式 III。', spot: 'abc', main: '----', count: '01', blink: 'count' }
-      : { name: '調整模式 I', t: 'A.B.C. 撥桿在「OFF」，主開關在「ON」。', sub: '這是調整模式 I。', spot: 'abc', main: '----', count: '01', blink: 'count' }];
+    var out = [iii ? { name: T('調整模式 III'), t: T('A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。'), sub: T('這是調整模式 III。'), spot: 'abc', main: '----', count: '01', blink: 'count' }
+      : { name: T('調整模式 I'), t: T('A.B.C. 撥桿在「OFF」，主開關在「ON」。'), sub: T('這是調整模式 I。'), spot: 'abc', main: '----', count: '01', blink: 'count' }];
     (demo ? [cfg.demo] : cfg.items).forEach(function (w) {
       var no = String(w.no), knows = w.from !== undefined, name = label + no, one = !w.any;   // any：示範時不指定項目
-      out.push({ group: w.any ? '要修改的項目' : demo ? name : name + '<span>' + (w.id ? '<i>' + w.id + '，</i>' : '') + (knows ? w.from + ' → ' : '寫 ') + w.to + '</span>', name: one ? '轉到 ' + name : '轉到該項目',
-        t: '轉對焦轉盤到 ' + (one ? name : label + '要改的項目') + '。', sub: knows ? '主 LCD 應該顯示 ' + w.from + '。' : one && !demo ? '改之前先抄下主 LCD 上的現有值。' : '', spot: 'dial', dir: 'ccw', main: four(w.from), count: no, blink: 'count' });
-      out.push({ name: '開始修改', t: '主開關「ON」→「AEL」。', sub: '換成數值在閃。', spot: 'switch', main: four(w.from), count: no, blink: 'main' });
-      out.push({ name: demo ? '修改數值' : '改為 ' + w.to, t: demo ? '轉對焦轉盤，改成算出來的值。' : '轉對焦轉盤，改成 ' + w.to + '。', sub: w.hint ? w.hint : demo || w.up === undefined ? '從正面看，順時針變小，逆時針變大。' : (w.up ? '數值要變大：從正面看，逆時針。' : '數值要變小：從正面看，順時針。'),
+      out.push({ group: w.any ? T('要修改的項目') : demo ? name : name + '<span>' + (w.id ? '<i>' + w.id + T('，') + '</i>' : '') + (knows ? w.from + ' → ' + w.to : T('寫 {0}', w.to)) + '</span>', name: one ? T('轉到 {0}', name) : T('轉到該項目'),
+        t: one ? T('轉對焦轉盤到 {0}。', name) : T('轉對焦轉盤，選到要改的項目。'), sub: knows ? T('主 LCD 應該顯示 {0}。', w.from) : one && !demo ? T('改之前先抄下主 LCD 上的現有值。') : '', spot: 'dial', dir: 'ccw', main: four(w.from), count: no, blink: 'count' });
+      out.push({ name: T('開始修改'), t: T('主開關「ON」→「AEL」。'), sub: T('換成數值在閃。'), spot: 'switch', main: four(w.from), count: no, blink: 'main' });
+      out.push({ name: demo ? T('修改數值') : T('改為 {0}', w.to), t: demo ? T('轉對焦轉盤，改成算出來的值。') : T('轉對焦轉盤，改成 {0}。', w.to), sub: w.hint ? w.hint : demo || w.up === undefined ? T('從正面看，順時針變小，逆時針變大。') : (w.up ? T('數值要變大：從正面看，逆時針。') : T('數值要變小：從正面看，順時針。')),
         spot: 'dial', dir: w.up ? 'ccw' : 'cw', main: four(w.to), count: no, blink: 'main' });
-      out.push({ name: '確認', t: '主開關撥回「ON」。', sub: '沒撥回就轉轉盤，剛改的值會跑掉。', spot: 'switch', main: four(w.to), count: no, blink: 'count' });
+      out.push({ name: T('確認'), t: T('主開關撥回「ON」。'), sub: T('沒撥回就轉轉盤，剛改的值會跑掉。'), spot: 'switch', main: four(w.to), count: no, blink: 'count' });
       if (cfg.after) out.push(Object.assign({ main: four(w.to), count: no, blink: 'count' }, cfg.after));
     });
-    out.push({ group: '存入', name: '轉到 ' + label + '00', t: '轉到 ' + label + '00。', sub: '主 LCD 顯示 0000。', spot: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
-    out.push({ name: '按快門', t: '按快門鈕存入。', sub: '主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。', spot: 'shutter', main: '----', count: '00', blink: 'count' });
+    out.push({ group: T('存入'), name: T('轉到 {0}', label + '00'), t: T('轉到 {0}。', label + '00'), sub: T('主 LCD 顯示 0000。'), spot: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
+    out.push({ name: T('按快門'), t: T('按快門鈕存入。'), sub: T('主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。'), spot: 'shutter', main: '----', count: '00', blink: 'count' });
     out.push(off());
     return out;
   }
@@ -207,5 +211,5 @@
       '<div class="needle ' + cls + off + '" style="left:' + (50 + p * 48) + '%"></div></div>';
   }
 
-  window.UI = { esc: esc, signed: signed, one: one, keep: keep, lcd: lcd, mountPlayer: mountPlayer, enter: enter, turnTo: turnTo, off: off, writeSteps: writeSteps, scale: scale, four: four };
+  window.UI = { esc: esc, size: size, signed: signed, one: one, keep: keep, lcd: lcd, mountPlayer: mountPlayer, enter: enter, turnTo: turnTo, off: off, writeSteps: writeSteps, scale: scale, four: four };
 })();

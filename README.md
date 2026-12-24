@@ -39,14 +39,24 @@
 - `ui.js`：共用的照片步驟、七段顯示、斷行
 - `app.js`：自動對焦頁
 - `pages.js`：換頁和其他六個功能
-- `fonts.py`：改過頁面文字後執行 `python3 fonts.py`，字型連結會更新成只載入用到的字。中文優先用裝置上的標楷體和新細明體，沒有時改用 Google Fonts 的芫荽和思源宋體；英數字是 STIX Two Text
+- `i18n.js`、`settings.js`：換語言和設定面板
+- `lang/strings.txt`：中、英、日、德、法的對照表。`lang.py` 把它轉成 `lang/*.js`，並檢查有沒有漏翻
+- `fonts.py`：把字型連結更新成只載入用到的字。中文優先用裝置上的標楷體和新細明體，沒有時改用 Google Fonts 的芫荽和思源宋體；英數字是 STIX Two Text
 - `test/core.test.js`：計算的測試。macOS 可以直接跑：
 
 ```
 /System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc core.js test/core.test.js
 ```
 
-輸入的數字只存在自己的瀏覽器裡。
+- `test/layout.test.js`：各語言、字級、螢幕寬度的版面。在瀏覽器主控台執行 `await import('/test/layout.test.js').then(m => m.run())`
+
+改過文字後：中文直接寫在頁面和程式裡，程式裡的句子用 `T('…')` 包起來。`python3 lang.py --missing` 會列出還沒翻譯的句子，補進 `lang/strings.txt`，再依序執行 `python3 lang.py` 和 `python3 fonts.py`。
+
+## 設定
+
+語言、文字大小、對比、動畫。第一次開啟時依瀏覽器的語言決定，網址加 `?lang=en`（ja、de、fr、zh）可以指定語言。
+
+輸入的數字和設定只存在自己的瀏覽器裡。
 
 ## 注意
 

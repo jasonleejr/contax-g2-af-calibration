@@ -66,7 +66,7 @@
     for (var i = 0; i < toks.length; i++) {
       var t = toks[i];
       if (sysKey === 'active' && /^[0-9A-F]{2}[0-9A-FX]$/.test(t)) t = '0' + t;
-      if (!/^[0-9A-F]{3}[0-9A-FX]$/.test(t)) return { error: '「' + t + '」不是四位讀數，例如 54AF；最後一位在跳可以打 54AX。' };
+      if (!/^[0-9A-F]{3}[0-9A-FX]$/.test(t)) return { error: '「{0}」不是四位讀數，例如 54AF；最後一位在跳可以打 54AX。', arg: t };
       if (/^FFF[FX]$/.test(t)) { failed++; continue; }
       var wild = t.charAt(3) === 'X';
       vals.push(parseInt(wild ? t.slice(0, 3) + '0' : t, 16) + (wild ? 7.5 : 0));
@@ -85,7 +85,7 @@
   // 整段貼上：「0.5m 54cx 54bx 1m 732x 2.95m 869x No.11 ec」。
   function parseNote(raw, sysKey) {
     var out = { readings: { passive: {}, active: {} }, stored: {}, unknown: [], unplaced: [], sys: null, count: 0 };
-    var text = norm(raw).replace(/(^|\s)\.(?=\d)/g, '$10.').replace(/(\d+(?:\.\d+)?)\s*(?:M(?![A-Z0-9])|公尺|米)/g, ' @$1 ');
+    var text = norm(raw).replace(/(^|\s)\.(?=\d)/g, '$10.').replace(/(^|[^0-9A-Z.,])(\d),(\d{1,2})(?=\s*M(?![A-Z0-9]))/g, '$1$2.$3').replace(/(\d+(?:\.\d+)?)\s*(?:M(?![A-Z0-9])|公尺|米)/g, ' @$1 ');
     var toks = text.split(/[^0-9A-Z.@#]+/);
     var sys = sysKey || 'passive', dist = null, item = null;
     toks.forEach(function (t) {
@@ -174,7 +174,7 @@
       if (o.known) { o.stored = s.value; o.storedHex = s.text; }
       if (s.error) { o.state = 'error'; o.error = s.error; o.field = 'stored'; return o; }
       if (r.empty) { o.state = 'empty'; return o; }
-      if (r.error) { o.state = 'error'; o.error = r.error; o.field = 'reading'; return o; }
+      if (r.error) { o.state = 'error'; o.error = r.error; o.arg = r.arg; o.field = 'reading'; return o; }
       if (r.allFailed) { o.state = 'failed'; return o; }
       o.m = r.value; o.n = r.n; o.spread = r.spread; o.failed = r.failed;
       o.x = sys.sign === 1 ? o.m - row.ref : row.ref - o.m;
@@ -298,7 +298,9 @@
   /* ---------- 對焦以外的調整項目 ----------
      方向：手冊 A 章 [9] 從正面看，順時針往近、逆時針往 ∞；C-9 頁順時針變小、逆時針變大。
      所以手冊寫「轉往近距離」就是把值改小，「轉往 ∞」就是改大。 */
-  function plain(raw) { return norm(raw).replace(/[−–—‐]/g, '-').replace(/[，,\s]/g, ''); }
+  // 德文和法文用逗號當小數點，例如「0,3」。「24,401」是千分位，拿掉
+  function comma(s) { return s.replace(/^(\s*[+\-]?\s*)(\d{1,4}),(\d{1,3})(?![\d.,])/, function (all, a, b, c) { return b === '0' || c.length < 3 ? a + b + '.' + c : all; }); }
+  function plain(raw) { return comma(norm(raw).replace(/[−–—‐]/g, '-')).replace(/[，,\s]/g, ''); }
   // 十進位整數。空白回傳 null，看不懂回傳 NaN
   function parseDec(raw) { var t = plain(raw); return t === '' ? null : /^[+-]?\d{1,5}$/.test(t) ? parseInt(t, 10) : NaN; }
   // 曝光差，例如 +0.3、-1/3、0.5EV
