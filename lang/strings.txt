@@ -1,0 +1,2849 @@
+G2 校正
+G2 calibration
+G2 調整
+G2 einstellen
+Réglage G2
+
+所有功能
+All functions
+すべての機能
+Alle Funktionen
+Toutes les fonctions
+
+設定
+Settings
+設定
+Einstellungen
+Réglages
+
+語言
+Language
+言語
+Sprache
+Langue
+
+文字大小
+Text size
+文字の大きさ
+Schriftgröße
+Taille du texte
+
+對比
+Contrast
+コントラスト
+Kontrast
+Contraste
+
+標準
+Normal
+標準
+Normal
+Normal
+
+高
+High
+高
+Hoch
+Élevé
+
+動畫
+Animation
+アニメーション
+Animationen
+Animations
+
+開
+On
+オン
+Ein
+Oui
+
+關
+Off
+オフ
+Aus
+Non
+
+Contax G2 <span>校正與查詢</span>
+Contax G2 <span>Calibration and lookup</span>
+Contax G2 <span>調整と確認</span>
+Contax G2 <span>Einstellen und Auslesen</span>
+Contax G2 <span>Réglage et consultation</span>
+
+<span class="nb">依原廠維修手冊，</span><span class="nb">讀數、計算、寫入。</span>
+Read, calculate and write values, following the factory repair manual.
+メーカーの修理マニュアルに沿って、読み取り、計算、書き込みを行います。
+Auslesen, berechnen, schreiben – nach dem Reparaturhandbuch des Herstellers.
+Lire, calculer et écrire les valeurs, selon le manuel de réparation du fabricant.
+
+不需儀器
+No equipment needed
+測定器は不要
+Ohne Messgeräte
+Sans instrument
+
+自動對焦
+Autofocus
+オートフォーカス
+Autofokus
+Autofocus
+
+被動與主動測距的偏差
+Passive and Active AF deviation
+パッシブAFとアクティブAFのずれ
+Abweichung von passivem und aktivem AF
+Écart de l’AF passif et actif
+
+轉盤
+Dials
+ダイヤル
+Einstellräder
+Molettes
+
+快門與曝光補償的刻度
+Shutter speed and exposure compensation scales
+シャッターと露出補正の目盛り
+Skalen für Verschlusszeit und Belichtungskorrektur
+Repères de vitesse et de correction d’exposition
+
+快門次數
+Shutter count
+シャッター回数
+Auslösungen
+Déclenchements
+
+機身記錄的張數
+Frames recorded by the body
+ボディに記録された枚数
+Im Gehäuse gezählte Aufnahmen
+Vues enregistrées par le boîtier
+
+需要儀器
+Equipment needed
+測定器が必要
+Mit Messgeräten
+Avec instruments
+
+快門時間
+Shutter speed
+シャッター速度
+Verschlusszeit
+Vitesse d’obturation
+
+快門測試器
+Shutter tester
+シャッターテスター
+Verschlusstester
+Testeur d’obturateur
+
+測光
+Metering
+測光
+Belichtungsmessung
+Mesure d’exposition
+
+AE 測試器
+AE tester
+AEテスター
+AE-Tester
+Testeur AE
+
+閃光燈
+Flash
+フラッシュ
+Blitz
+Flash
+
+閃光測光表、TLA 閃光燈
+Flash meter, TLA flash
+フラッシュメーター、TLAフラッシュ
+Blitzbelichtungsmesser, TLA-Blitz
+Flashmètre, flash TLA
+
+電池檢查
+Battery check
+バッテリーチェック
+Batterieprüfung
+Contrôle de la pile
+
+可調穩壓電源
+Adjustable power supply
+可変安定化電源
+Regelbares Netzgerät
+Alimentation réglable
+
+輸入測距讀數，算出對焦差幾公分，以及該寫回相機的值。
+Enter the AF readings to see how many centimeters the focus is off and which values to write back.
+測距の読み値を入力すると、ピントが何センチずれているか、カメラに書き戻す値がいくつかを計算します。
+AF-Messwerte eintragen: Berechnet wird, um wie viele Zentimeter der Fokus abweicht und welche Werte zurückzuschreiben sind.
+Saisissez les valeurs AF : le site calcule l’écart de mise au point en centimètres et les valeurs à réécrire dans l’appareil.
+
+工具
+Tools
+用具
+Hilfsmittel
+Matériel
+
+腳架、捲尺、黑白直條紋圖表
+Tripod, tape measure, chart with vertical black and white stripes
+三脚、巻尺、白黒の縦じまチャート
+Stativ, Maßband, Tafel mit senkrechten schwarz-weißen Streifen
+Trépied, mètre ruban, mire à rayures verticales noires et blanches
+
+項目
+Item
+項目
+Punkt
+Point
+
+讀 1A、1F，寫 No. 11–14、19–22
+Reads 1A and 1F, writes No. 11–14 and 19–22
+1A、1Fを読み、No. 11–14、19–22に書き込み
+Liest 1A und 1F, schreibt No. 11–14 und 19–22
+Lit 1A et 1F, écrit No. 11–14 et 19–22
+
+手冊
+Manual
+マニュアル
+Handbuch
+Manuel
+
+讀取測距讀數
+Take the AF readings
+測距値の読み取り
+AF-Messwerte auslesen
+Relever les valeurs AF
+
+依序操作，照片會標出對應的零件。
+Follow the steps in order. The part concerned is marked on the photo.
+順番に操作します。該当する部品は写真に示されます。
+Der Reihe nach vorgehen. Das jeweilige Teil ist im Foto markiert.
+Suivez les étapes dans l’ordre. La pièce concernée est indiquée sur la photo.
+
+<strong>轉過 <code>6F</code> 時別碰快門。</strong>按住 2 秒就會清空相機的記憶體。
+<strong>Do not touch the shutter release while passing <code>6F</code>.</strong> Holding it for 2 seconds clears the camera’s memory.
+<strong><code>6F</code>を通過するときはシャッターボタンに触れないでください。</strong>2秒押し続けると、カメラのメモリーが消去されます。
+<strong>Den Auslöser nicht berühren, während <code>6F</code> durchläuft.</strong> Wer ihn 2 Sekunden drückt, löscht den Speicher der Kamera.
+<strong>Ne touchez pas le déclencheur en passant par <code>6F</code>.</strong> Un appui de 2 secondes efface la mémoire de l’appareil.
+
+實拍對焦準的話，就不要調。
+If your pictures are in focus, do not adjust anything.
+実写でピントが合っているなら、調整しないでください。
+Stimmt der Fokus auf den Bildern, nichts einstellen.
+Si vos photos sont nettes, ne réglez rien.
+
+計算修正值
+Calculate the corrections
+補正値の計算
+Korrekturwerte berechnen
+Calculer les corrections
+
+系統
+System
+方式
+System
+Système
+
+你最長的鏡頭
+Your longest lens
+お持ちの最も長いレンズ
+Ihr längstes Objektiv
+Votre plus longue focale
+
+或整段貼上
+Or paste everything at once
+まとめて貼り付ける
+Oder alles auf einmal einfügen
+Ou collez tout d’un coup
+
+填入
+Fill in
+入力
+Eintragen
+Remplir
+
+寫入修正值
+Write the corrections
+補正値の書き込み
+Korrekturwerte schreiben
+Écrire les corrections
+
+校正紀錄
+Calibration record
+調整記録
+Einstellprotokoll
+Relevé de réglage
+
+零點漂移
+Zero drift
+ゼロ点の移動
+Nullpunktdrift
+Dérive du zéro
+
+同一台 G2 量了三天，每個點是一個距離還原之後的偏差。四個距離一起偏移，整組前後差了 10 階，代表漂的是整個零點，不是單一距離。
+One G2 measured on three days. Each dot is the raw deviation at one distance. All four distances move together, and the whole set shifted by 10 steps. What drifts is the zero point, not a single distance.
+同じG2を3日間測定した結果です。点は各距離の補正前のずれを示します。4つの距離がそろって動き、全体で10ステップずれました。動いているのは特定の距離ではなく、ゼロ点全体です。
+Eine G2, an drei Tagen gemessen. Jeder Punkt ist die Abweichung ohne Korrektur bei einer Entfernung. Alle vier wandern gemeinsam, insgesamt um 10 Stufen. Es driftet also der Nullpunkt, nicht eine einzelne Entfernung.
+Un même G2 mesuré sur trois jours. Chaque point est l’écart sans correction à une distance. Les quatre distances bougent ensemble, de 10 pas au total. C’est donc le zéro qui dérive, pas une distance isolée.
+
+所以照當天的讀數改，隔幾天可能又跑掉。<strong>寫入歷次的平均比較耐用</strong>，記下兩次以上，「校正紀錄」會列出平均。
+So a correction based on one day’s reading may be off again a few days later. <strong>The overall mean lasts longer.</strong> Once two or more rounds are recorded, “Calibration record” lists the mean.
+そのため、その日の読み値で合わせても、数日後にはまたずれることがあります。<strong>全回の平均を書き込むほうが長持ちします。</strong>2回以上記録すると、「調整記録」に平均が表示されます。
+Wer nach der Messung eines Tages korrigiert, liegt ein paar Tage später womöglich wieder daneben. <strong>Das Gesamtmittel hält länger.</strong> Ab zwei Durchgängen steht das Mittel im „Einstellprotokoll“.
+Une correction basée sur la mesure d’un seul jour peut donc être fausse quelques jours plus tard. <strong>La moyenne générale est plus durable.</strong> À partir de deux séries notées, elle figure dans le « Relevé de réglage ».
+
+還原後的偏差（階）。愈左，相機看得愈近。
+Raw deviation in steps. Further left means the camera measures nearer.
+補正前のずれ（ステップ）。左にあるほど、カメラは近いと測距しています。
+Abweichung ohne Korrektur in Stufen. Je weiter links, desto näher misst die Kamera.
+Écart sans correction, en pas. Plus on est à gauche, plus l’appareil mesure près.
+
+計算方式
+How it is calculated
+計算方法
+So wird gerechnet
+Méthode de calcul
+
+現有值的處理
+How the stored value is used
+現在値の扱い
+Umgang mit dem gespeicherten Wert
+Traitement de la valeur en mémoire
+
+手冊假設相機從沒調過。在一台機身上實測，<code>1A</code> 顯示的是套用現有值之後的讀數，所以要把算出的值加上去，不是蓋掉。
+The manual assumes a camera that has never been adjusted. Measurements on one body show that <code>1A</code> displays the reading with the stored value already applied. The result therefore has to be added to the stored value, not written over it.
+マニュアルは一度も調整されていないカメラを前提にしています。1台で実測したところ、<code>1A</code>に表示されるのは現在値を適用したあとの読み値でした。したがって、計算結果は現在値に置き換えるのではなく、足す必要があります。
+Das Handbuch geht von einer nie eingestellten Kamera aus. Messungen an einem Gehäuse zeigen, dass <code>1A</code> den Messwert bereits mit dem gespeicherten Wert anzeigt. Das Ergebnis muss deshalb zum gespeicherten Wert addiert werden und darf ihn nicht ersetzen.
+Le manuel suppose un appareil jamais réglé. Des mesures sur un boîtier montrent que <code>1A</code> affiche la valeur lue après application de la valeur en mémoire. Il faut donc ajouter le résultat à la valeur en mémoire, et non la remplacer.
+
+同日讀數平均
+Averaging readings of the same day
+同じ日の読み値の平均
+Messwerte eines Tages mitteln
+Moyenne des mesures du jour
+
+同樣的值，兩次讀數常差 2 階。只看最後一次會來回改；把每一輪都還原再平均，三輪後的誤差在模擬裡從 2.1 階降到 1.6 階。差超過 8 階的不拿來平均。
+With the same value stored, two readings often differ by 2 steps. Going by the last one alone means changing back and forth. Averaging the raw deviations of every round brings the error after three rounds from 2.1 to 1.6 steps in simulation. Rounds that differ by more than 8 steps are not averaged.
+同じ値でも、2回の読み値はよく2ステップほど違います。最後の1回だけを見ると、行ったり来たりの修正になります。各回の補正前のずれを平均すると、3回後の誤差はシミュレーションで2.1ステップから1.6ステップに下がります。8ステップを超えて離れた回は平均に含めません。
+Beim selben gespeicherten Wert unterscheiden sich zwei Messungen oft um 2 Stufen. Wer nur die letzte nimmt, ändert ständig hin und her. Werden die Abweichungen aller Durchgänge ohne Korrektur gemittelt, sinkt der Fehler nach drei Durchgängen in der Simulation von 2.1 auf 1.6 Stufen. Durchgänge mit mehr als 8 Stufen Unterschied werden nicht gemittelt.
+Avec la même valeur en mémoire, deux lectures diffèrent souvent de 2 pas. Ne suivre que la dernière conduit à corriger sans cesse. En moyennant les écarts sans correction de chaque série, l’erreur après trois séries passe, en simulation, de 2.1 à 1.6 pas. Les séries qui diffèrent de plus de 8 pas ne sont pas moyennées.
+
+取整方式
+Rounding
+端数の処理
+Rundung
+Arrondi
+
+手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。差 1 階時，手冊的值會一併列出。
+The manual simply drops the remainder, which leaves an error of up to 15. Rounding to the nearest leaves at most 8. The two differ by 1 step at most and agree in both of the manual’s examples. When they differ, the manual’s value is shown as well.
+マニュアルは端数を切り捨てるため、最大15の誤差が残ります。四捨五入なら最大8です。両者の差は最大1ステップで、マニュアルの2つの例では同じ答えになります。1ステップ違うときは、マニュアルの値も併記します。
+Das Handbuch schneidet den Rest ab, dabei bleibt ein Fehler von bis zu 15. Beim Runden sind es höchstens 8. Beide Wege unterscheiden sich um höchstens 1 Stufe und stimmen in den zwei Beispielen des Handbuchs überein. Weichen sie voneinander ab, steht der Wert des Handbuchs dabei.
+Le manuel tronque, ce qui laisse une erreur allant jusqu’à 15. En arrondissant au plus proche, elle est de 8 au plus. Les deux méthodes diffèrent d’un pas au maximum et concordent dans les deux exemples du manuel. En cas d’écart, la valeur du manuel est aussi indiquée.
+
+不需調整的範圍
+No adjustment needed within
+調整不要の範囲
+Keine Einstellung nötig bei
+Pas de réglage nécessaire entre
+
+2 階以內是讀數本身的浮動，不需要調整。
+Up to 2 steps is normal scatter in the readings. No adjustment needed.
+2ステップ以内は読み値のばらつきなので、調整は不要です。
+Bis zu 2 Stufen sind normale Streuung der Messwerte und müssen nicht korrigiert werden.
+Jusqu’à 2 pas, c’est la dispersion normale des mesures. Aucun réglage nécessaire.
+
+換算成光圈
+As an aperture
+絞りへの換算
+In Blenden ausgedrückt
+Conversion en ouverture
+
+誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。
+Using a thin lens and a 0.03 mm circle of confusion, the error is expressed as the aperture needed for a sharp picture.
+薄肉レンズと0.03 mmの許容錯乱円を使い、ずれを「どこまで絞れば鮮明になるか」に換算します。
+Mit einer dünnen Linse und 0.03 mm Zerstreuungskreis wird der Fehler als die Blende angegeben, ab der das Bild scharf ist.
+Avec une lentille mince et un cercle de confusion de 0.03 mm, l’erreur est exprimée par l’ouverture nécessaire pour une image nette.
+
+原廠基準值
+Factory reference values
+メーカー基準値
+Referenzwerte des Herstellers
+Valeurs de référence du fabricant
+
+<span class="nb">出自維修手冊 C-5-6，</span><span class="nb">寫入項目都在調整模式 III。</span>
+From repair manual C-5-6. All items are written in Adjusting Mode III.
+修理マニュアルC-5-6より。書き込みはすべて調整モードIIIで行います。
+Aus dem Reparaturhandbuch, C-5-6. Alle Werte werden im Einstellmodus III geschrieben.
+D’après le manuel de réparation, C-5-6. Toutes les valeurs s’écrivent en mode de réglage III.
+
+被動 AF（1A）
+Passive AF (1A)
+パッシブAF（1A）
+Passiver AF (1A)
+AF passif (1A)
+
+距離
+Distance
+距離
+Entfernung
+Distance
+
+十六進位@欄
+Hex
+16進数
+Hex
+Hexa
+
+十進位
+Decimal
+10進数
+Dezimal
+Décimal
+
+寫入
+Write
+書き込み
+Schreiben
+Écriture
+
+主動 AF（1F）
+Active AF (1F)
+アクティブAF（1F）
+Aktiver AF (1F)
+AF actif (1F)
+
+主動 AF 第三點的更正
+Correction to the third Active AF point
+アクティブAF第3点の訂正
+Berichtigung zum dritten Punkt des aktiven AF
+Correction du troisième point de l’AF actif
+
+手冊印的是 2.00&nbsp;m，應為 <strong>1.50&nbsp;m</strong>。用另外三個基準值反推，368 落在 <strong>1.501&nbsp;m</strong>。三台 G2 在 2.00&nbsp;m 實測的是 319 到 331，沒有一台接近 368。這是推算加實測，不是原廠更正。照 2.00&nbsp;m 去調，會把原本正常的主動 AF 調壞。
+The manual prints 2.00 m. It should be <strong>1.50 m</strong>. Working back from the other three reference values, 368 falls at <strong>1.501 m</strong>. Three G2 bodies measured at 2.00 m gave 319 to 331, none of them near 368. This rests on calculation and measurement; it is not a correction issued by the manufacturer. Adjusting at 2.00 m would spoil an Active AF that was working properly.
+マニュアルには2.00 mと印刷されていますが、正しくは<strong>1.50 m</strong>です。ほかの3つの基準値から逆算すると、368は<strong>1.501 m</strong>に当たります。3台のG2を2.00 mで実測した値は319から331で、368に近いものはありませんでした。これは計算と実測による判断で、メーカーの訂正ではありません。2.00 mで調整すると、正常だったアクティブAFを狂わせてしまいます。
+Im Handbuch steht 2.00 m, richtig ist <strong>1.50 m</strong>. Aus den drei anderen Referenzwerten zurückgerechnet liegt 368 bei <strong>1.501 m</strong>. Drei G2 ergaben bei 2.00 m Werte von 319 bis 331, keine kam in die Nähe von 368. Das beruht auf Rechnung und Messung, nicht auf einer Berichtigung des Herstellers. Wer bei 2.00 m einstellt, verstellt einen einwandfreien aktiven AF.
+Le manuel indique 2.00 m ; il faut lire <strong>1.50 m</strong>. En repartant des trois autres références, 368 correspond à <strong>1.501 m</strong>. Trois G2 mesurés à 2.00 m donnent de 319 à 331, aucun ne s’approche de 368. C’est le résultat d’un calcul et de mesures, pas une correction du fabricant. Régler à 2.00 m dérèglerait un AF actif qui fonctionnait bien.
+
+<strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。舊版說 No.&nbsp;12、13 會牽動 0.50&nbsp;m 的讀數，也不對；每個項目只影響自己的距離。
+<strong>This page had the same error until 23 December 2026.</strong> If you changed No. 21 using the old version, put the original value back. The old version also said that No. 12 and 13 affect the 0.50 m reading. That was wrong: each item affects only its own distance.
+<strong>このページも2026年12月23日まで誤っていました。</strong>以前の版を見てNo. 21を変更した場合は、元の値に戻してください。以前の版にあった「No. 12と13が0.50 mの読み値に影響する」という説明も誤りです。各項目が影響するのは、その距離だけです。
+<strong>Auch diese Seite war bis zum 23. Dezember 2026 falsch.</strong> Wer No. 21 nach der alten Fassung geändert hat, sollte den ursprünglichen Wert zurückschreiben. Falsch war auch die Angabe, No. 12 und 13 würden den Messwert bei 0.50 m beeinflussen: Jeder Wert wirkt nur auf seine eigene Entfernung.
+<strong>Cette page contenait la même erreur jusqu’au 23 décembre 2026.</strong> Si vous avez modifié No. 21 avec l’ancienne version, remettez la valeur d’origine. L’ancienne version disait aussi que No. 12 et 13 influencent la valeur lue à 0.50 m. C’était faux : chaque réglage n’agit que sur sa propre distance.
+
+手冊公式
+Formulas from the manual
+マニュアルの計算式
+Formeln aus dem Handbuch
+Formules du manuel
+
+讀數換成十進位。
+Convert the reading to decimal.
+読み値を10進数に直します。
+Den Messwert in eine Dezimalzahl umwandeln.
+Convertissez la valeur lue en décimal.
+
+被動：X = 讀數 − 基準值。主動：X = 基準值 − 讀數。
+Passive: X = reading − reference. Active: X = reference − reading.
+パッシブ：X = 読み値 − 基準値。アクティブ：X = 基準値 − 読み値。
+Passiv: X = Messwert − Referenz. Aktiv: X = Referenz − Messwert.
+Passif : X = valeur lue − référence. Actif : X = référence − valeur lue.
+
+X 要在 −2033 和 2033 之間，否則得換 AF 模組。
+X must be between −2033 and 2033. Otherwise the AF module has to be replaced.
+Xは−2033から2033の範囲でなければなりません。外れる場合はAFモジュールの交換が必要です。
+X muss zwischen −2033 und 2033 liegen, sonst muss das AF-Modul getauscht werden.
+X doit être compris entre −2033 et 2033, sinon il faut remplacer le module AF.
+
+X 為正，Y = X；X 為負，Y = 4096 + X。
+If X is positive, Y = X. If X is negative, Y = 4096 + X.
+Xが正ならY = X、負ならY = 4096 + X。
+Ist X positiv, gilt Y = X. Ist X negativ, gilt Y = 4096 + X.
+Si X est positif, Y = X. Si X est négatif, Y = 4096 + X.
+
+Z = Y ÷ 256 的整數。W = Y − Z × 256。V = W ÷ 16 的整數。
+Z = whole part of Y ÷ 256. W = Y − Z × 256. V = whole part of W ÷ 16.
+Z = Y ÷ 256の整数部。W = Y − Z × 256。V = W ÷ 16の整数部。
+Z = ganzzahliger Teil von Y ÷ 256. W = Y − Z × 256. V = ganzzahliger Teil von W ÷ 16.
+Z = partie entière de Y ÷ 256. W = Y − Z × 256. V = partie entière de W ÷ 16.
+
+Z、V 各換成一位十六進位，合起來就是寫入值。
+Convert Z and V to one hex digit each. Together they are the value to write.
+ZとVをそれぞれ16進数1桁に直し、並べたものが書き込む値です。
+Z und V je in eine Hex-Ziffer umwandeln. Zusammen ergeben sie den zu schreibenden Wert.
+Convertissez Z et V en un chiffre hexadécimal chacun. Réunis, ils forment la valeur à écrire.
+
+範例：被動 <code>54AF</code> → X 56 → <code>03</code>。主動 <code>031B</code> → X −59 → <code>FC</code>。
+Examples: Passive <code>54AF</code> → X 56 → <code>03</code>. Active <code>031B</code> → X −59 → <code>FC</code>.
+例：パッシブ<code>54AF</code> → X 56 → <code>03</code>。アクティブ<code>031B</code> → X −59 → <code>FC</code>。
+Beispiele: passiv <code>54AF</code> → X 56 → <code>03</code>. Aktiv <code>031B</code> → X −59 → <code>FC</code>.
+Exemples : passif <code>54AF</code> → X 56 → <code>03</code>. Actif <code>031B</code> → X −59 → <code>FC</code>.
+
+手冊勘誤
+Errors in the manual
+マニュアルの誤り
+Fehler im Handbuch
+Erreurs du manuel
+
+組合最終值那一步寫「高位用 W」，應該是 Z；旁邊的圖是對的。
+Where the final value is put together, the text says “use W for the high digit”. It should be Z; the figure next to it is correct.
+最終値を組み立てる手順に「上位桁にWを使う」とありますが、正しくはZです。横の図は正しく描かれています。
+Beim Zusammensetzen des Endwerts steht „W für die höhere Stelle“. Richtig ist Z; die Abbildung daneben stimmt.
+Pour composer la valeur finale, le texte dit « W pour le chiffre de poids fort ». Il s’agit de Z ; la figure voisine est juste.
+
+主動 AF 的計算範例印成 736 − 1947，應該是 736 − 795。
+The Active AF example is printed as 736 − 1947. It should be 736 − 795.
+アクティブAFの計算例は736 − 1947と印刷されていますが、正しくは736 − 795です。
+Das Rechenbeispiel zum aktiven AF ist als 736 − 1947 gedruckt. Richtig ist 736 − 795.
+L’exemple de calcul de l’AF actif est imprimé 736 − 1947. Il faut lire 736 − 795.
+
+主動 AF 的重複寫入要你參照步驟 13、14，應該是 12、13。
+For repeat writes in Active AF the manual refers to steps 13 and 14. It should be 12 and 13.
+アクティブAFの繰り返し書き込みは手順13、14を参照とありますが、正しくは12、13です。
+Für weitere Werte beim aktiven AF verweist das Handbuch auf Schritt 13 und 14. Richtig sind 12 und 13.
+Pour répéter l’écriture en AF actif, le manuel renvoie aux étapes 13 et 14. Il s’agit de 12 et 13.
+
+轉盤刻度和相機顯示不一致時才需要調。
+Only needed when a dial and the camera display disagree.
+ダイヤルの目盛りとカメラの表示が合わないときにだけ調整します。
+Nur nötig, wenn Skala und Kameraanzeige nicht übereinstimmen.
+Nécessaire seulement si la molette et l’affichage ne concordent pas.
+
+不需要
+None
+不要
+Nicht nötig
+Aucun
+
+讀 11、12，寫 No. 29–31、33–35
+Reads 11 and 12, writes No. 29–31 and 33–35
+11、12を読み、No. 29–31、33–35に書き込み
+Liest 11 und 12, schreibt No. 29–31 und 33–35
+Lit 11 et 12, écrit No. 29–31 et 33–35
+
+讀取轉盤讀數
+Take the dial readings
+ダイヤルの読み取り
+Messwerte der Räder auslesen
+Relever les valeurs des molettes
+
+只調其中一個轉盤也可以。
+You can adjust just one of the dials.
+片方のダイヤルだけの調整もできます。
+Es kann auch nur eines der Räder eingestellt werden.
+Vous pouvez ne régler qu’une seule molette.
+
+開始之前先抄下現有值，這是你的備份。
+Before you start, note the stored values. They are your backup.
+始める前に、現在値を控えてください。これがバックアップになります。
+Vor Beginn die gespeicherten Werte notieren. Sie sind Ihre Sicherung.
+Avant de commencer, notez les valeurs en mémoire. C’est votre sauvegarde.
+
+原廠設計值
+Factory design values
+メーカー設計値
+Sollwerte des Herstellers
+Valeurs nominales du fabricant
+
+修正值 = 讀數 − 設計值，換成十六進位再寫入。
+Correction = reading − design value. Convert to hex before writing.
+補正値 = 読み値 − 設計値。16進数に直して書き込みます。
+Korrekturwert = Messwert − Sollwert. Vor dem Schreiben in Hex umwandeln.
+Correction = valeur lue − valeur nominale. Convertissez en hexadécimal avant d’écrire.
+
+快門轉盤（11）
+Shutter Dial (11)
+シャッターダイヤル（11）
+Zeitenrad (11)
+Molette des vitesses (11)
+
+位置
+Position
+位置
+Stellung
+Position
+
+設計值
+Design value
+設計値
+Sollwert
+Valeur nominale
+
+曝光補償轉盤（12）
+Exposure Compensation Dial (12)
+露出補正ダイヤル（12）
+Belichtungskorrekturrad (12)
+Molette de correction d’exposition (12)
+
+快門轉盤第 6 步寫「轉到 X」，公式和設計值表都是 B。這裡用 B。
+Step 6 for the Shutter Dial says “turn to X”, but the formula and the design value table both use B. This site uses B.
+シャッターダイヤルの手順6は「Xに合わせる」ですが、計算式と設計値の表はどちらもBです。ここではBを使います。
+Schritt 6 beim Zeitenrad verlangt „auf X drehen“, Formel und Sollwerttabelle nennen aber B. Hier gilt B.
+L’étape 6 de la molette des vitesses dit « tourner sur X », mais la formule et le tableau des valeurs nominales indiquent B. Ce site utilise B.
+
+讀出機身記錄的張數，只看不改。
+Reads the number of frames recorded by the body. Nothing is changed.
+ボディに記録された枚数を読み取ります。値は変更しません。
+Liest die Zahl der im Gehäuse gezählten Aufnahmen aus. Es wird nichts geändert.
+Lit le nombre de vues enregistré par le boîtier. Rien n’est modifié.
+
+讀 08、09
+Reads 08 and 09
+08、09を読み取り
+Liest 08 und 09
+Lit 08 et 09
+
+讀取快門次數
+Read the shutter count
+シャッター回数の読み取り
+Auslösungen auslesen
+Lire le nombre de déclenchements
+
+兩個數字接起來就是次數。
+Put the two numbers together to get the count.
+2つの数字をつなげたものが回数です。
+Beide Zahlen hintereinander ergeben die Anzahl.
+Mis bout à bout, les deux nombres donnent le total.
+
+主開關留在「ON」，在「AEL」轉轉盤會改到次數。
+Leave the Main Switch at “ON”. At “AEL” the dial changes the count.
+メインスイッチは「ON」のままにします。「AEL」でダイヤルを回すと回数が変わってしまいます。
+Den Hauptschalter auf „ON“ lassen. Bei „AEL“ verändert das Rad den Zählerstand.
+Laissez l’interrupteur principal sur « ON ». Sur « AEL », la molette modifie le compte.
+
+換算張數
+Work out the count
+回数の計算
+Anzahl berechnen
+Calculer le total
+
+把 1/4000 秒的實際時間調到 244 µs。這一項要排在測光之前。
+Brings the actual 1/4000 s exposure to 244 µs. Do this before metering.
+1/4000秒の実際の時間を244 µsに合わせます。測光より先に行います。
+Stellt die tatsächliche Zeit von 1/4000 s auf 244 µs ein. Vor der Belichtungsmessung erledigen.
+Amène le temps réel du 1/4000 s à 244 µs. À faire avant la mesure d’exposition.
+
+快門測試器，手冊用 EF-5000 或 EF-8000
+Shutter tester; the manual uses an EF-5000 or EF-8000
+シャッターテスター（マニュアルではEF-5000またはEF-8000）
+Verschlusstester, im Handbuch EF-5000 oder EF-8000
+Testeur d’obturateur ; le manuel utilise un EF-5000 ou un EF-8000
+
+讀寫都在 02
+Reads and writes 02
+02で読み書き
+Liest und schreibt 02
+Lit et écrit 02
+
+測量快門時間
+Measure the shutter speed
+シャッター速度の測定
+Verschlusszeit messen
+Mesurer la vitesse d’obturation
+
+只調高速端，其他檔位跟著走。
+Only the high-speed end is adjusted; the other speeds follow.
+調整するのは高速側だけで、ほかの速度もそれに従います。
+Eingestellt wird nur das kurze Ende, die übrigen Zeiten folgen.
+Seules les vitesses rapides sont réglées ; les autres suivent.
+
+開始之前先抄下 02 的現有值，這是你的備份。
+Before you start, note the stored value at 02. It is your backup.
+始める前に、02の現在値を控えてください。これがバックアップになります。
+Vor Beginn den gespeicherten Wert unter 02 notieren. Er ist Ihre Sicherung.
+Avant de commencer, notez la valeur en mémoire à 02. C’est votre sauvegarde.
+
+容許範圍
+Tolerance
+許容範囲
+Toleranz
+Tolérance
+
+單位是 ms，出自維修手冊 C-5-3。
+In ms, from repair manual C-5-3.
+単位はms。修理マニュアルC-5-3より。
+In ms, aus dem Reparaturhandbuch, C-5-3.
+En ms, d’après le manuel de réparation, C-5-3.
+
+檔位
+Setting
+設定値
+Zeit
+Vitesse
+
+上限
+Maximum
+上限
+Maximum
+Maximum
+
+中心值
+Target
+中心値
+Sollwert
+Valeur centrale
+
+下限
+Minimum
+下限
+Minimum
+Minimum
+
+容差 EV
+Tolerance, EV
+許容差 EV
+Toleranz, EV
+Tolérance, EV
+
+調整 TTL 和外部兩套測光。先調好快門時間再做。
+Adjusts both TTL and external metering. Adjust the shutter speed first.
+TTLと外部の2つの測光を調整します。先にシャッター速度を合わせてください。
+Stellt TTL-Messung und externe Messung ein. Zuerst die Verschlusszeit einstellen.
+Règle la mesure TTL et la mesure externe. Réglez d’abord la vitesse d’obturation.
+
+AE 測試器、Planar 45mm f/2、Hologon 16mm f/8
+AE tester, Planar 45mm f/2, Hologon 16mm f/8
+AEテスター、Planar 45mm f/2、Hologon 16mm f/8
+AE-Tester, Planar 45mm f/2, Hologon 16mm f/8
+Testeur AE, Planar 45mm f/2, Hologon 16mm f/8
+
+讀寫都在 04–07
+Reads and writes 04–07
+04–07で読み書き
+Liest und schreibt 04–07
+Lit et écrit 04–07
+
+測量曝光差
+Measure the exposure difference
+露出差の測定
+Belichtungsabweichung messen
+Mesurer l’écart d’exposition
+
+開始之前先抄下四個現有值，這是你的備份。
+Before you start, note the four stored values. They are your backup.
+始める前に、4つの現在値を控えてください。これがバックアップになります。
+Vor Beginn die vier gespeicherten Werte notieren. Sie sind Ihre Sicherung.
+Avant de commencer, notez les quatre valeurs en mémoire. C’est votre sauvegarde.
+
+調整 TLA 閃光燈的 TTL 自動曝光量。
+Adjusts the TTL auto exposure of a TLA flash.
+TLAフラッシュのTTL自動調光量を調整します。
+Stellt die TTL-Blitzautomatik mit TLA-Blitzen ein.
+Règle l’exposition TTL automatique des flashs TLA.
+
+TLA 閃光燈、閃光測光表、Planar 45mm f/2、腳架、18% 灰卡、底片
+TLA flash, flash meter, Planar 45mm f/2, tripod, 18% gray card, film
+TLAフラッシュ、フラッシュメーター、Planar 45mm f/2、三脚、18%グレーカード、フィルム
+TLA-Blitz, Blitzbelichtungsmesser, Planar 45mm f/2, Stativ, 18-%-Graukarte, Film
+Flash TLA, flashmètre, Planar 45mm f/2, trépied, carte grise 18 %, film
+
+讀寫都在 03
+Reads and writes 03
+03で読み書き
+Liest und schreibt 03
+Lit et écrit 03
+
+先抄現有值，再裝底片量。
+Note the stored value first, then load film and measure.
+先に現在値を控え、それからフィルムを入れて測ります。
+Zuerst den gespeicherten Wert notieren, dann Film einlegen und messen.
+Notez d’abord la valeur en mémoire, puis chargez le film et mesurez.
+
+寫入時要開背蓋，裝著的底片會曝光。
+Writing requires an open back cover. Any film inside will be exposed.
+書き込みでは裏ぶたを開けます。入っているフィルムは感光します。
+Zum Schreiben muss die Rückwand offen sein. Eingelegter Film wird belichtet.
+L’écriture se fait dos ouvert. Le film en place sera voilé.
+
+換過主 FPC 之後才需要做。
+Only needed after the main FPC has been replaced.
+メインFPCを交換したあとにだけ必要です。
+Nur nach einem Tausch der Haupt-FPC nötig.
+Nécessaire seulement après remplacement du FPC principal.
+
+可調穩壓電源、假電池
+Adjustable power supply, dummy battery
+可変安定化電源、ダミーバッテリー
+Regelbares Netzgerät, Dummy-Batterie
+Alimentation réglable, pile factice
+
+讀 14，寫 No. 23、24
+Reads 14, writes No. 23 and 24
+14を読み、No. 23、24に書き込み
+Liest 14, schreibt No. 23 und 24
+Lit 14, écrit No. 23 et 24
+
+讀取電壓讀數
+Take the voltage reading
+電圧の読み取り
+Spannung auslesen
+Relever la tension
+
+供電 6 V，讀數在 4.1 V 時抄。
+Power the camera at 6 V; take the reading at 4.1 V.
+電源は6 V、読み取りは4.1 Vで行います。
+Versorgung mit 6 V, abgelesen wird bei 4.1 V.
+Alimentez en 6 V ; relevez la valeur à 4.1 V.
+
+假電池的正負極接反可能燒壞相機。
+Reversing the polarity of the dummy battery can burn out the camera.
+ダミーバッテリーの極性を逆にすると、カメラが焼損するおそれがあります。
+Eine verpolte Dummy-Batterie kann die Kamera zerstören.
+Une pile factice branchée à l’envers peut griller l’appareil.
+
+有負載（No. 24）= 4.1 V 時的讀數 − 143。
+With load (No. 24) = reading at 4.1 V − 143.
+負荷あり（No. 24）= 4.1 Vでの読み値 − 143。
+Mit Last (No. 24) = Messwert bei 4.1 V − 143.
+En charge (No. 24) = valeur lue à 4.1 V − 143.
+
+無負載（No. 23）= 有負載的值 + 12。
+Without load (No. 23) = value with load + 12.
+負荷なし（No. 23）= 負荷ありの値 + 12。
+Ohne Last (No. 23) = Wert mit Last + 12.
+À vide (No. 23) = valeur en charge + 12.
+
+兩個值都換成十六進位再寫入。
+Convert both values to hex before writing.
+どちらの値も16進数に直して書き込みます。
+Beide Werte vor dem Schreiben in Hex umwandeln.
+Convertissez les deux valeurs en hexadécimal avant d’écrire.
+
+第 13 步寫入 No. 24 之前，主開關印成「AEL」→「ON」，應該是「ON」→「AEL」。
+Before writing No. 24, step 13 prints the Main Switch as “AEL” → “ON”. It should be “ON” → “AEL”.
+手順13のNo. 24を書き込む前の部分で、メインスイッチが「AEL」→「ON」と印刷されていますが、正しくは「ON」→「AEL」です。
+In Schritt 13 steht vor dem Schreiben von No. 24 Hauptschalter „AEL“ → „ON“. Richtig ist „ON“ → „AEL“.
+À l’étape 13, avant l’écriture de No. 24, l’interrupteur principal est indiqué « AEL » → « ON ». Il faut « ON » → « AEL ».
+
+非官方整理，與 Contax、京瓷及原廠服務單位無關。寫錯值會讓相機變得不準，風險自負。你輸入的數字只存在這台裝置的瀏覽器裡。
+Compiled unofficially, with no connection to Contax, Kyocera or any factory service. Writing a wrong value will make the camera inaccurate; proceed at your own risk. The numbers you enter are stored only in this device’s browser.
+非公式の資料で、Contax、京セラ、メーカーのサービス部門とは関係ありません。誤った値を書き込むとカメラの精度が落ちます。自己責任で行ってください。入力した数値は、この端末のブラウザーにだけ保存されます。
+Inoffizielle Zusammenstellung ohne Verbindung zu Contax, Kyocera oder dem Werksservice. Ein falscher Wert macht die Kamera ungenau; Anwendung auf eigenes Risiko. Eingegebene Zahlen werden nur im Browser dieses Geräts gespeichert.
+Document non officiel, sans lien avec Contax, Kyocera ou leur service après-vente. Une valeur erronée rend l’appareil imprécis ; vous agissez à vos risques. Les nombres saisis restent uniquement dans le navigateur de cet appareil.
+
+Contax G2 的自動對焦、快門時間、測光、閃光燈、轉盤、電池校正，以及快門次數查詢。依原廠維修手冊，非官方整理。
+Autofocus, shutter speed, metering, flash, dial and battery calibration for the Contax G2, plus shutter count. Based on the factory repair manual. Unofficial.
+Contax G2のオートフォーカス、シャッター速度、測光、フラッシュ、ダイヤル、バッテリーの調整と、シャッター回数の確認。メーカーの修理マニュアルに基づく非公式の資料です。
+Autofokus, Verschlusszeit, Belichtungsmessung, Blitz, Einstellräder und Batterieprüfung der Contax G2 einstellen und Auslösungen auslesen. Nach dem Reparaturhandbuch des Herstellers. Inoffiziell.
+Réglage de l’autofocus, de l’obturateur, de la mesure, du flash, des molettes et de la pile du Contax G2, et nombre de déclenchements. D’après le manuel de réparation du fabricant. Non officiel.
+
+頁內導覽
+On this page
+ページ内の移動
+Auf dieser Seite
+Dans cette page
+
+關閉
+Close
+閉じる
+Schließen
+Fermer
+
+小
+Small
+小
+Klein
+Petit
+
+大
+Large
+大
+Groß
+Grand
+
+特大
+Extra large
+特大
+Sehr groß
+Très grand
+
+Contax G2，裝著 Planar 45mm f/2，鏡片映出橘色和綠色的鍍膜反光
+Contax G2 with the Planar 45mm f/2, its coating reflecting orange and green
+Planar 45mm f/2を付けたContax G2。レンズにオレンジと緑のコーティングの反射
+Contax G2 mit Planar 45mm f/2, die Vergütung spiegelt orange und grün
+Contax G2 avec le Planar 45mm f/2 ; le traitement de la lentille reflète l’orange et le vert
+
+讀數
+Reading
+読み値
+Messwert
+Valeur lue
+
+計算
+Calculate
+計算
+Berechnen
+Calculer
+
+基準值
+Reference
+基準値
+Referenz
+Référence
+
+說明
+Note
+説明
+Hinweis
+Remarque
+
+Planar 45mm f/2 鏡片上的紅綠鍍膜反光
+Red and green coating reflections on the Planar 45mm f/2
+Planar 45mm f/2のコーティングの赤と緑の反射
+Rote und grüne Vergütungsreflexe auf dem Planar 45mm f/2
+Reflets rouges et verts du traitement du Planar 45mm f/2
+
+測量
+Measure
+測定
+Messen
+Mesurer
+
+被動 AF
+Passive AF
+パッシブAF
+Passiver AF
+AF passif
+
+主動 AF
+Active AF
+アクティブAF
+Aktiver AF
+AF actif
+
+「{0}」不是四位讀數，例如 54AF；最後一位在跳可以打 54AX。
+“{0}” is not a four-digit reading such as 54AF. If the last digit flickers, type 54AX.
+「{0}」は4桁の読み値ではありません（例：54AF）。最後の桁がちらつくときは54AXと入力できます。
+„{0}“ ist kein vierstelliger Messwert wie 54AF. Springt die letzte Stelle, 54AX eingeben.
+« {0} » n’est pas une valeur à quatre chiffres comme 54AF. Si le dernier chiffre varie, tapez 54AX.
+
+現有值是兩位十六進位，例如 00 或 FA。
+The stored value is two hex digits, such as 00 or FA.
+現在値は2桁の16進数です（例：00、FA）。
+Der gespeicherte Wert hat zwei Hex-Stellen, z. B. 00 oder FA.
+La valeur en mémoire comporte deux chiffres hexadécimaux, par exemple 00 ou FA.
+
+讀數是 0 到 255 的十進位數字。
+The reading is a decimal number from 0 to 255.
+読み値は0から255の10進数です。
+Der Messwert ist eine Dezimalzahl von 0 bis 255.
+La valeur lue est un nombre décimal de 0 à 255.
+
+無負載
+Without load
+負荷なし
+Ohne Last
+À vide
+
+有負載
+With load
+負荷あり
+Mit Last
+En charge
+
+現有值是十進位整數，例如 3 或 −5。
+The stored value is a decimal whole number, such as 3 or −5.
+現在値は10進数の整数です（例：3、−5）。
+Der gespeicherte Wert ist eine ganze Dezimalzahl, z. B. 3 oder −5.
+La valeur en mémoire est un entier décimal, par exemple 3 ou −5.
+
+寫成 252、0.252 ms 或 1/3968 都可以。
+252, 0.252 ms or 1/3968 all work.
+252、0.252 ms、1/3968のいずれの形でも入力できます。
+252, 0.252 ms oder 1/3968 sind möglich.
+252, 0.252 ms ou 1/3968 conviennent.
+
+值是十進位整數，例如 3 或 −5。
+The value is a decimal whole number, such as 3 or −5.
+値は10進数の整数です（例：3、−5）。
+Der Wert ist eine ganze Dezimalzahl, z. B. 3 oder −5.
+La valeur est un entier décimal, par exemple 3 ou −5.
+
+曝光差寫成 +0.3 或 −0.5。
+Write the exposure difference as +0.3 or −0.5.
+露出差は+0.3や−0.5のように入力します。
+Belichtungsabweichung als +0.3 oder −0.5 eingeben.
+Écrivez l’écart d’exposition sous la forme +0.3 ou −0.5.
+
+現有值應該在 −3 到 +3 之間。
+The stored value should be between −3 and +3.
+現在値は−3から+3の範囲のはずです。
+Der gespeicherte Wert sollte zwischen −3 und +3 liegen.
+La valeur en mémoire devrait être comprise entre −3 et +3.
+
+曝光差寫成 +0.7 或 −1.3。
+Write the exposure difference as +0.7 or −1.3.
+露出差は+0.7や−1.3のように入力します。
+Belichtungsabweichung als +0.7 oder −1.3 eingeben.
+Écrivez l’écart d’exposition sous la forme +0.7 ou −1.3.
+
+09 是萬位，最多兩位數。
+09 holds the ten-thousands, so two digits at most.
+09は万の位なので、2桁までです。
+09 enthält die Zehntausender, also höchstens zwei Ziffern.
+09 contient les dizaines de mille : deux chiffres au plus.
+
+08 是後四位，最多四位數。
+08 holds the last four digits, so four digits at most.
+08は下4桁なので、4桁までです。
+08 enthält die letzten vier Stellen, also höchstens vier Ziffern.
+08 contient les quatre derniers chiffres : quatre chiffres au plus.
+
+空白
+Blank
+表示なし
+Leer
+Vide
+
+兩扇被動測距窗
+The two Passive AF windows
+2つのパッシブAF窓
+Die beiden Fenster des passiven AF
+Les deux fenêtres de l’AF passif
+
+接收
+Receiver
+受光
+Empfänger
+Réception
+
+發射
+Emitter
+投光
+Sender
+Émission
+
+Contax G2 機頂
+Contax G2, top
+Contax G2 上面
+Contax G2, Oberseite
+Contax G2, dessus
+
+Contax G2 正面
+Contax G2, front
+Contax G2 正面
+Contax G2, Vorderseite
+Contax G2, face avant
+
+上一步
+Previous step
+前の手順
+Vorheriger Schritt
+Étape précédente
+
+下一步
+Next step
+次の手順
+Nächster Schritt
+Étape suivante
+
+主 LCD
+Main LCD
+メイン液晶
+Haupt-LCD
+LCD principal
+
+計數器
+Counter
+カウンター
+Zählwerk
+Compteur
+
+第 {0} 步，共 {1} 步
+Step {0} of {1}
+手順 {0} / {1}
+Schritt {0} von {1}
+Étape {0} sur {1}
+
+。
+.
+。
+.
+.
+
+進入調整模式
+Enter the adjusting mode
+調整モードに入る
+Einstellmodus aufrufen
+Entrer en mode de réglage
+
+開機
+Switch on
+電源を入れる
+Einschalten
+Mettre sous tension
+
+確認裡面沒有底片。主開關撥到「ON」。
+Make sure there is no film inside. Set the Main Switch to “ON”.
+フィルムが入っていないことを確認し、メインスイッチを「ON」にします。
+Sicherstellen, dass kein Film eingelegt ist. Hauptschalter auf „ON“.
+Assurez-vous qu’il n’y a pas de film. Mettez l’interrupteur principal sur « ON ».
+
+驅動模式
+Drive mode
+ドライブモード
+Antriebsart
+Mode d’entraînement
+
+驅動模式轉盤轉到 S、CL、CH 或自拍。
+Set the Drive Mode Selector Dial to S, CL, CH or self-timer.
+ドライブモードセレクターダイヤルをS、CL、CHまたはセルフタイマーにします。
+Den Wähler für die Antriebsart auf S, CL, CH oder Selbstauslöser stellen.
+Mettez le sélecteur du mode d’entraînement sur S, CL, CH ou retardateur.
+
+停在多重曝光會進不去。
+It does not work with the dial at multiple exposure.
+多重露出の位置では入れません。
+In der Stellung Mehrfachbelichtung funktioniert es nicht.
+Cela ne fonctionne pas en position surimpression.
+
+打開背蓋
+Open the back cover
+裏ぶたを開ける
+Rückwand öffnen
+Ouvrir le dos
+
+打開背蓋。
+Open the back cover.
+裏ぶたを開けます。
+Die Rückwand öffnen.
+Ouvrez le dos.
+
+按 R 和快門
+Press R and the shutter release
+Rとシャッターボタンを押す
+R und Auslöser drücken
+Appuyer sur R et le déclencheur
+
+按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。
+Hold the Manual Rewind Button (R) at the lower left of the body, press the shutter release all the way down within 2 seconds and hold it for at least 1 second.
+ボディ左側下部の途中巻き戻しボタン（R）を押したまま、2秒以内にシャッターボタンを全押しし、1秒以上押し続けます。
+Die Rückspultaste (R) unten links am Gehäuse gedrückt halten, innerhalb von 2 Sekunden den Auslöser ganz durchdrücken und mindestens 1 Sekunde halten.
+Maintenez le bouton de rembobinage manuel (R), en bas à gauche du boîtier ; dans les 2 secondes, enfoncez le déclencheur à fond et maintenez-le au moins 1 seconde.
+
+主 LCD 全亮後放開，計數器會閃 01。
+Release when every segment of the Main LCD lights up. The counter then flashes 01.
+メイン液晶が全点灯したら放します。カウンターに01が点滅します。
+Loslassen, sobald alle Segmente der Haupt-LCD leuchten. Das Zählwerk blinkt dann mit 01.
+Relâchez quand tous les segments du LCD principal s’allument. Le compteur clignote alors sur 01.
+
+調整模式 I
+Adjusting Mode I
+調整モードI
+Einstellmodus I
+Mode de réglage I
+
+A.B.C. 撥桿撥到「OFF」。
+Set the A.B.C. Lever to “OFF”.
+A.B.C.レバーを「OFF」にします。
+Den A.B.C.-Hebel auf „OFF“ stellen.
+Mettez le levier A.B.C. sur « OFF ».
+
+這是調整模式 I。
+This is Adjusting Mode I.
+これが調整モードIです。
+Das ist der Einstellmodus I.
+C’est le mode de réglage I.
+
+轉到 {0}
+Go to {0}
+{0}を選ぶ
+{0} wählen
+Aller à {0}
+
+轉對焦轉盤，讓計數器顯示 {0}。
+Turn the Focus Dial until the counter shows {0}.
+フォーカスダイヤルを回して、カウンターを{0}にします。
+Das Fokusrad drehen, bis das Zählwerk {0} zeigt.
+Tournez la molette de mise au point jusqu’à ce que le compteur affiche {0}.
+
+關機
+Switch off
+電源を切る
+Ausschalten
+Éteindre
+
+關掉主開關，或關上背蓋。
+Switch off the Main Switch or close the back cover.
+メインスイッチを切るか、裏ぶたを閉じます。
+Hauptschalter ausschalten oder Rückwand schließen.
+Coupez l’interrupteur principal ou fermez le dos.
+
+調整模式 III
+Adjusting Mode III
+調整モードIII
+Einstellmodus III
+Mode de réglage III
+
+A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。
+Set the A.B.C. Lever to “±1.0”, with the Main Switch at “ON”.
+A.B.C.レバーを「±1.0」、メインスイッチを「ON」にします。
+Den A.B.C.-Hebel auf „±1.0“ stellen, Hauptschalter auf „ON“.
+Mettez le levier A.B.C. sur « ±1.0 », interrupteur principal sur « ON ».
+
+這是調整模式 III。
+This is Adjusting Mode III.
+これが調整モードIIIです。
+Das ist der Einstellmodus III.
+C’est le mode de réglage III.
+
+A.B.C. 撥桿在「OFF」，主開關在「ON」。
+A.B.C. Lever at “OFF”, Main Switch at “ON”.
+A.B.C.レバーは「OFF」、メインスイッチは「ON」。
+A.B.C.-Hebel auf „OFF“, Hauptschalter auf „ON“.
+Levier A.B.C. sur « OFF », interrupteur principal sur « ON ».
+
+要修改的項目
+Item to change
+変更する項目
+Zu ändernder Punkt
+Point à modifier
+
+，
+,␠
+、
+,␠
+,␠
+
+寫 {0}
+Write {0}
+{0}を書き込む
+{0} schreiben
+Écrire {0}
+
+轉到該項目
+Go to the item
+項目を選ぶ
+Punkt wählen
+Aller au point voulu
+
+轉對焦轉盤到 {0}。
+Turn the Focus Dial to {0}.
+フォーカスダイヤルを回して{0}にします。
+Das Fokusrad auf {0} drehen.
+Tournez la molette de mise au point jusqu’à {0}.
+
+轉對焦轉盤，選到要改的項目。
+Turn the Focus Dial to select the item to change.
+フォーカスダイヤルを回して、変更する項目を選びます。
+Mit dem Fokusrad den zu ändernden Punkt wählen.
+Avec la molette de mise au point, sélectionnez le point à modifier.
+
+主 LCD 應該顯示 {0}。
+The Main LCD should show {0}.
+メイン液晶に{0}と表示されるはずです。
+Die Haupt-LCD sollte {0} zeigen.
+Le LCD principal doit afficher {0}.
+
+改之前先抄下主 LCD 上的現有值。
+Before changing anything, note the stored value on the Main LCD.
+変更する前に、メイン液晶の現在値を控えます。
+Vor dem Ändern den gespeicherten Wert von der Haupt-LCD notieren.
+Avant toute modification, notez la valeur en mémoire affichée sur le LCD principal.
+
+開始修改
+Start changing
+変更を始める
+Ändern beginnen
+Commencer la modification
+
+主開關「ON」→「AEL」。
+Main Switch “ON” → “AEL”.
+メインスイッチを「ON」→「AEL」。
+Hauptschalter „ON“ → „AEL“.
+Interrupteur principal « ON » → « AEL ».
+
+換成數值在閃。
+Now the value flashes instead.
+今度は値のほうが点滅します。
+Jetzt blinkt der Wert.
+C’est maintenant la valeur qui clignote.
+
+修改數值
+Change the value
+値を変更
+Wert ändern
+Modifier la valeur
+
+改為 {0}
+Change to {0}
+{0}に変更
+Auf {0} ändern
+Passer à {0}
+
+轉對焦轉盤，改成算出來的值。
+Turn the Focus Dial until the calculated value appears.
+フォーカスダイヤルを回して、計算した値にします。
+Mit dem Fokusrad den berechneten Wert einstellen.
+Avec la molette de mise au point, affichez la valeur calculée.
+
+轉對焦轉盤，改成 {0}。
+Turn the Focus Dial to set {0}.
+フォーカスダイヤルを回して{0}にします。
+Mit dem Fokusrad {0} einstellen.
+Avec la molette de mise au point, réglez {0}.
+
+從正面看，順時針變小，逆時針變大。
+Seen from the front, clockwise lowers the value and counterclockwise raises it.
+正面から見て時計回りで小さく、反時計回りで大きくなります。
+Von vorn gesehen sinkt der Wert im Uhrzeigersinn und steigt gegen den Uhrzeigersinn.
+Vu de face, le sens horaire diminue la valeur et le sens antihoraire l’augmente.
+
+數值要變大：從正面看，逆時針。
+To raise the value: counterclockwise, seen from the front.
+値を大きくする：正面から見て反時計回り。
+Wert erhöhen: von vorn gesehen gegen den Uhrzeigersinn.
+Pour augmenter la valeur : sens antihoraire, vu de face.
+
+數值要變小：從正面看，順時針。
+To lower the value: clockwise, seen from the front.
+値を小さくする：正面から見て時計回り。
+Wert senken: von vorn gesehen im Uhrzeigersinn.
+Pour diminuer la valeur : sens horaire, vu de face.
+
+確認
+Check
+確認
+Prüfen
+Vérifier
+
+主開關撥回「ON」。
+Set the Main Switch back to “ON”.
+メインスイッチを「ON」に戻します。
+Den Hauptschalter zurück auf „ON“ stellen.
+Remettez l’interrupteur principal sur « ON ».
+
+沒撥回就轉轉盤，剛改的值會跑掉。
+If you do not switch back, turning the dial alters the value you just set.
+戻さずにダイヤルを回すと、変更したばかりの値が動いてしまいます。
+Ohne Zurückschalten verändert das Rad den gerade eingestellten Wert.
+Sans ce retour, la molette modifie la valeur que vous venez de régler.
+
+存入
+Save
+保存
+Speichern
+Enregistrer
+
+轉到 {0}。
+Go to {0}.
+{0}を選びます。
+{0} wählen.
+Allez à {0}.
+
+主 LCD 顯示 0000。
+The Main LCD shows 0000.
+メイン液晶に0000と表示されます。
+Die Haupt-LCD zeigt 0000.
+Le LCD principal affiche 0000.
+
+按快門
+Press the shutter release
+シャッターボタンを押す
+Auslösen
+Appuyer sur le déclencheur
+
+按快門鈕存入。
+Press the shutter release to save.
+シャッターボタンを押して保存します。
+Zum Speichern den Auslöser drücken.
+Appuyez sur le déclencheur pour enregistrer.
+
+主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。
+It is saved only once the Main LCD shows ----. If you switch off before that, every change is lost.
+メイン液晶が----になって初めて保存されます。その前に電源を切ると、変更はすべて失われます。
+Gespeichert ist erst, wenn die Haupt-LCD ---- zeigt. Wer vorher ausschaltet, verliert alle Änderungen.
+L’enregistrement n’est fait que lorsque le LCD principal affiche ----. Si vous éteignez avant, toutes les modifications sont perdues.
+
+{0} 階
+{0} {0:step|steps}
+{0}ステップ
+{0} {0:Stufe|Stufen}
+{0} pas
+
+舊紀錄
+Earlier entry
+以前の記録
+Früherer Eintrag
+Ancien relevé
+
+距離基準
+Distance Reference Index
+距離基準マーク
+Entfernungsmarke
+Repère de distance
+
+從正面看，逆時針變大。
+Seen from the front, counterclockwise raises the value.
+正面から見て反時計回りで大きくなります。
+Von vorn gesehen steigt der Wert gegen den Uhrzeigersinn.
+Vu de face, le sens antihoraire augmente la valeur.
+
+架設相機
+Set up the camera
+カメラを設置する
+Kamera aufstellen
+Installer l’appareil
+
+相機上腳架，正對牆上的圖表。距離從圖表量到機頂的 {0} 記號。
+Put the camera on a tripod, square to the chart on the wall. Measure the distance from the chart to the {0} mark on top of the camera.
+カメラを三脚に載せ、壁のチャートに正対させます。距離はチャートからカメラ上面の{0}マークまで測ります。
+Kamera auf ein Stativ setzen, parallel zur Tafel an der Wand. Die Entfernung von der Tafel bis zur Markierung {0} auf der Kameraoberseite messen.
+Placez l’appareil sur trépied, bien en face de la mire au mur. Mesurez la distance de la mire au repère {0} sur le dessus de l’appareil.
+
+圖表用高對比的黑白直條紋，不要反光。
+Use a high-contrast chart with vertical black and white stripes, free of glare.
+白黒の縦じまでコントラストの高い、反射のないチャートを使います。
+Eine kontrastreiche Tafel mit senkrechten schwarz-weißen Streifen ohne Spiegelungen verwenden.
+Utilisez une mire très contrastée à rayures verticales noires et blanches, sans reflets.
+
+對準測距窗
+Line up the AF windows
+AF窓を合わせる
+AF-Fenster ausrichten
+Aligner les fenêtres AF
+
+圖表對準這兩扇窗。
+Line the chart up with these two windows.
+チャートをこの2つの窓の正面に合わせます。
+Die Tafel auf diese beiden Fenster ausrichten.
+Alignez la mire sur ces deux fenêtres.
+
+圖表對準發射窗和接收窗。
+Line the chart up with the emitting and receiving windows.
+チャートを投光窓と受光窓の正面に合わせます。
+Die Tafel auf das Sende- und das Empfangsfenster ausrichten.
+Alignez la mire sur les fenêtres d’émission et de réception.
+
+測距看的是窗，不是鏡頭。別讓手或背帶擋到。
+The camera measures through these windows, not through the lens. Keep your hands and the strap clear.
+測距はレンズではなく窓で行います。手やストラップでふさがないでください。
+Gemessen wird durch die Fenster, nicht durch das Objektiv. Hände und Riemen fernhalten.
+La mesure passe par ces fenêtres, pas par l’objectif. N’y mettez ni la main ni la courroie.
+
+記錄讀數
+Note the reading
+読み値を記録
+Messwert notieren
+Noter la valeur lue
+
+抄下四位讀數。四個距離都量：{0}&nbsp;m。
+Note the four-digit reading. Measure all four distances: {0} m.
+4桁の読み値を控えます。{0} mの4つの距離をすべて測ります。
+Den vierstelligen Messwert notieren. Alle vier Entfernungen messen: {0} m.
+Notez la valeur à quatre chiffres. Mesurez les quatre distances : {0} m.
+
+、
+,␠
+、
+,␠
+,␠
+
+最後一位會跳，記成 54AX 就好。FFFF 是沒量到，略過。
+If the last digit flickers, note it as 54AX. FFFF means no measurement; skip it.
+最後の桁がちらつくときは54AXのように控えます。FFFFは測距できなかったことを示すので、無視します。
+Springt die letzte Stelle, einfach 54AX notieren. FFFF heißt keine Messung, überspringen.
+Si le dernier chiffre varie, notez 54AX. FFFF signifie pas de mesure ; ignorez-la.
+
+記錄現有值
+Note the stored value
+現在値を記録
+Gespeicherten Wert notieren
+Noter la valeur en mémoire
+
+A.B.C. 撥桿撥到「±1.0」，轉到 No. {0}，抄下現有值。
+Set the A.B.C. Lever to “±1.0”, go to No. {0} and note the stored values.
+A.B.C.レバーを「±1.0」にし、No. {0}の現在値を控えます。
+A.B.C.-Hebel auf „±1.0“, No. {0} wählen und die gespeicherten Werte notieren.
+Levier A.B.C. sur « ±1.0 », allez à No. {0} et notez les valeurs en mémoire.
+
+只看不改：主開關留在 ON，不要按快門。這四個值也是你的備份。
+Reading only: leave the Main Switch at ON and do not press the shutter release. These four values are also your backup.
+読み取りのみです。メインスイッチはONのまま、シャッターボタンは押しません。この4つの値はバックアップにもなります。
+Nur ablesen: Hauptschalter auf ON lassen, Auslöser nicht drücken. Diese vier Werte sind zugleich Ihre Sicherung.
+Lecture seule : laissez l’interrupteur principal sur ON et n’appuyez pas sur le déclencheur. Ces quatre valeurs sont aussi votre sauvegarde.
+
+距離@欄
+Distance
+距離
+Abstand
+Distance
+
+{0} 讀數
+{0} reading
+{0}の読み値
+Messwert {0}
+Valeur {0}
+
+現有值@欄
+Stored
+現在値
+Bisher
+Actuelle
+
+寫入@欄
+Write
+書込
+Neu
+Écrire
+
+{0} m 的 {1} 讀數
+{1} reading at {0} m
+{0} mでの{1}の読み値
+Messwert {1} bei {0} m
+Valeur {1} lue à {0} m
+
+基準 {0}
+Ref. {0}
+基準 {0}
+Ref. {0}
+Réf. {0}
+
+No. {0} 現有值
+No. {0}, stored value
+No. {0}の現在値
+No. {0}, gespeicherter Wert
+No. {0}, valeur en mémoire
+
+看成無限遠以外
+Measured as beyond infinity
+無限遠より先と測距
+Gemessen: jenseits von unendlich
+Mesuré au-delà de l’infini
+
+剛好對在 {0} m
+Exactly {0} m
+ちょうど{0} m
+Genau {0} m
+Exactement {0} m
+
+看成 {0} m，偏遠 {1}
+Measured as {0} m, {1} too far
+{0} mと測距、{1}遠い
+Gemessen {0} m, {1} zu weit
+Mesuré {0} m, {1} trop loin
+
+看成 {0} m，偏近 {1}
+Measured as {0} m, {1} too near
+{0} mと測距、{1}近い
+Gemessen {0} m, {1} zu nah
+Mesuré {0} m, {1} trop près
+
+看成 {0} m，合焦偏後 {1}
+Measured as {0} m, focus {1} behind
+{0} mと測距、{1}後ピン
+Gemessen {0} m, Schärfe {1} dahinter
+Mesuré {0} m, mise au point {1} en arrière
+
+看成 {0} m，合焦偏前 {1}
+Measured as {0} m, focus {1} in front
+{0} mと測距、{1}前ピン
+Gemessen {0} m, Schärfe {1} davor
+Mesuré {0} m, mise au point {1} en avant
+
+FFFF 代表相機沒量到。加強光線和圖表對比，再讀一次。
+FFFF means the camera could not measure. Use more light and a chart with more contrast, then read again.
+FFFFは測距できなかったことを示します。照明を明るくし、チャートのコントラストを上げてから読み直してください。
+FFFF heißt, die Kamera konnte nicht messen. Mehr Licht und eine kontrastreichere Tafel verwenden, dann erneut auslesen.
+FFFF signifie que l’appareil n’a pas pu mesurer. Éclairez davantage, prenez une mire plus contrastée, puis recommencez la lecture.
+
+這比較像 {0} m 的讀數。
+This looks more like the reading for {0} m.
+これは{0} mの読み値に近い値です。
+Das sieht eher nach dem Messwert für {0} m aus.
+Cela ressemble plutôt à la valeur de {0} m.
+
+主動這一點要在 1.50 m 量。在 2.00 m 讀到 0140 上下是正常的。
+Measure this Active AF point at 1.50 m. At 2.00 m a reading of about 0140 is normal.
+アクティブAFのこの点は1.50 mで測ります。2.00 mで0140前後になるのは正常です。
+Diesen Punkt des aktiven AF bei 1.50 m messen. Bei 2.00 m ist ein Messwert um 0140 normal.
+Mesurez ce point de l’AF actif à 1.50 m. À 2.00 m, une valeur voisine de 0140 est normale.
+
+檢查是不是填錯格，或距離擺錯。
+Check for a number in the wrong box or a wrong distance.
+欄の間違いや、距離の設定違いがないか確認してください。
+Prüfen, ob ein falsches Feld ausgefüllt oder die Entfernung falsch ist.
+Vérifiez qu’il n’y a pas d’erreur de case ou de distance.
+
+超出可調範圍（±2033）。
+Outside the adjustable range (±2033).
+調整できる範囲（±2033）を超えています。
+Außerhalb des Einstellbereichs (±2033).
+Hors de la plage de réglage (±2033).
+
+先確認讀數和現有值沒抄錯。都對的話，手冊的處置是更換 AF 模組。
+First check that the reading and stored value were copied correctly. If both are right, the manual says to replace the AF module.
+まず読み値と現在値の写し間違いがないか確認してください。どちらも正しければ、マニュアルの処置はAFモジュールの交換です。
+Zuerst prüfen, ob Messwert und gespeicherter Wert richtig notiert sind. Stimmen beide, ist laut Handbuch das AF-Modul zu tauschen.
+Vérifiez d’abord que la valeur lue et la valeur en mémoire sont bien recopiées. Si oui, le manuel demande de remplacer le module AF.
+
+和今天稍早的讀數差了 {0} 階，多半是這次沒量好。
+This differs by {0} steps from today’s earlier reading. Most likely this measurement was off.
+今日の先の読み値と{0}ステップ違います。今回の測定がうまくいかなかった可能性が高いです。
+Weicht um {0} Stufen von der früheren Messung heute ab. Wahrscheinlich ist diese Messung misslungen.
+Écart de {0} pas avec la mesure précédente du jour. Cette mesure est sans doute mauvaise.
+
+和其他距離差了 {0} 階，多半是這次沒量好。
+This differs by {0} steps from the other distances. Most likely this measurement was off.
+ほかの距離と{0}ステップ違います。今回の測定がうまくいかなかった可能性が高いです。
+Weicht um {0} Stufen von den anderen Entfernungen ab. Wahrscheinlich ist diese Messung misslungen.
+Écart de {0} pas avec les autres distances. Cette mesure est sans doute mauvaise.
+
+先不要寫。重擺距離再讀一次；數字還是一樣，就按「重讀過了」。
+Do not write yet. Set up the distance again and take another reading. If the number is the same, press “Checked again”.
+まだ書き込まないでください。距離を設定し直して、もう一度読みます。同じ数値なら「再確認済み」を押します。
+Noch nicht schreiben. Entfernung neu einrichten und erneut auslesen. Bleibt die Zahl gleich, „Nachgeprüft“ drücken.
+N’écrivez pas encore. Refaites la mise en place et relisez. Si le nombre est le même, appuyez sur « Revérifié ».
+
+重讀過了
+Checked again
+再確認済み
+Nachgeprüft
+Revérifié
+
+沒有量，跟著其他距離一起移動 {0}。
+Not measured; moved by {0} together with the other distances.
+測定なし。ほかの距離に合わせて{0}動かします。
+Nicht gemessen, mit den anderen Entfernungen um {0} verschoben.
+Non mesurée ; déplacée de {0} avec les autres distances.
+
+到位，不用動
+On target, no change
+合っています。変更不要
+Stimmt, keine Änderung
+Juste, rien à changer
+
+現有值要 {0}。填入現有值才能算出要寫什麼。
+Change the stored value by {0}. Enter the stored value to find out what to write.
+現在値を{0}変更します。現在値を入力すると、書き込む値がわかります。
+Den gespeicherten Wert um {0} ändern. Gespeicherten Wert eintragen, dann ergibt sich der neue Wert.
+Modifiez la valeur en mémoire de {0}. Saisissez-la pour savoir quoi écrire.
+
+{0}mm 最近只到 {1} m，用不到這一點
+The {0}mm focuses no closer than {1} m, so this point does not matter
+{0}mmの最短撮影距離は{1} mなので、この距離は使いません
+Das {0}mm stellt erst ab {1} m scharf, dieser Punkt spielt keine Rolle
+Le {0}mm ne fait la mise au point qu’à partir de {1} m, ce point est sans effet
+
+{0} 全開也看不出來
+Not visible on the {0}, even wide open
+{0}では開放でも見分けがつきません
+Mit dem {0} selbst bei Offenblende nicht sichtbar
+Invisible avec le {0}, même à pleine ouverture
+
+{0}mm 要縮到 f/{1} 才清楚
+Sharp on the {0}mm only from f/{1}
+{0}mmではf/{1}まで絞ると鮮明になります
+Mit dem {0}mm erst ab f/{1} scharf
+Net avec le {0}mm à partir de f/{1} seulement
+
+{0}mm 縮到 f/22 也不清楚
+Not sharp on the {0}mm even at f/22
+{0}mmではf/22まで絞っても鮮明になりません
+Mit dem {0}mm selbst bei f/22 nicht scharf
+Pas net avec le {0}mm, même à f/22
+
+和基準差 {0}，容許 10
+{0} from the reference; 10 is allowed
+基準との差 {0}、許容 10
+{0} neben der Referenz, erlaubt sind 10
+{0} d’écart avec la référence, 10 admis
+
+和今天稍早的讀數差太多，只採用這次的
+Too far from today’s earlier readings; only this one is used
+今日の先の読み値と離れすぎているため、今回だけを使います
+Zu weit von den früheren Messungen heute entfernt; nur diese zählt
+Trop loin des mesures précédentes du jour ; seule celle-ci est retenue
+
+今天 {0} 次讀數平均
+Mean of {0} readings today
+今日の{0}回の平均
+Mittel aus {0} Messungen heute
+Moyenne de {0} mesures aujourd’hui
+
+手冊取整數是 {0}
+The manual’s rounding gives {0}
+マニュアルの端数処理では{0}
+Die Rundung des Handbuchs ergibt {0}
+L’arrondi du manuel donne {0}
+
+；
+.␠
+。
+.␠
+.␠
+
+{0} → {1}，加 {2}
+{0} → {1}, up {2}
+{0} → {1}、{2}増やす
+{0} → {1}, {2} mehr
+{0} → {1}, plus {2}
+
+{0} → {1}，減 {2}
+{0} → {1}, down {2}
+{0} → {1}、{2}減らす
+{0} → {1}, {2} weniger
+{0} → {1}, moins {2}
+
+到位
+On target
+合っています
+Stimmt
+Juste
+
+填一個距離就會開始算，不用等四個都填完。
+Results appear as soon as you enter one distance. You need not fill in all four.
+1つの距離を入力した時点で計算を始めます。4つともそろうのを待つ必要はありません。
+Gerechnet wird ab der ersten Entfernung, es müssen nicht alle vier ausgefüllt sein.
+Le calcul commence dès la première distance ; inutile de remplir les quatre.
+
+{0} 個距離需要確認
+{0} {0:distance needs|distances need} checking
+確認が必要な距離：{0}か所
+{0} {0:Entfernung|Entfernungen} prüfen
+{0} {0:distance|distances} à vérifier
+
+缺少現有值
+Stored value missing
+現在値が未入力
+Gespeicherter Wert fehlt
+Valeur en mémoire manquante
+
+需修改 {0} 項
+{0} {0:item|items} to change
+変更する項目：{0}
+{0} {0:Wert|Werte} zu ändern
+{0} {0:valeur|valeurs} à modifier
+
+四個距離都在容許範圍內
+All four distances are within tolerance
+4つの距離はすべて許容範囲内です
+Alle vier Entfernungen liegen in der Toleranz
+Les quatre distances sont dans la tolérance
+
+已量的距離都在容許範圍內
+The measured distances are within tolerance
+測定した距離は許容範囲内です
+Die gemessenen Entfernungen liegen in der Toleranz
+Les distances mesurées sont dans la tolérance
+
+現有值在調整模式 III 的 No. {0}。只有確定從沒調過的相機才是 00。
+The stored value is at No. {0} in Adjusting Mode III. Only a camera that has definitely never been adjusted has 00 there.
+現在値は調整モードIIIのNo. {0}にあります。00なのは、一度も調整されていないことが確かなカメラだけです。
+Der gespeicherte Wert steht im Einstellmodus III unter No. {0}. Nur bei einer Kamera, die sicher nie eingestellt wurde, steht dort 00.
+La valeur en mémoire se trouve à No. {0} en mode de réglage III. Seul un appareil qui n’a, de façon certaine, jamais été réglé y affiche 00.
+
+這幾個距離一起往遠偏了約 {0} 階。這是整個零點在漂，不是某個距離壞掉。
+These distances have all shifted about {0} steps toward far. The whole zero point has drifted; no single distance is at fault.
+これらの距離はそろって遠い側に約{0}ステップずれています。特定の距離の異常ではなく、ゼロ点全体の移動です。
+Diese Entfernungen sind gemeinsam um etwa {0} Stufen Richtung Ferne gewandert. Der ganze Nullpunkt ist gedriftet, keine einzelne Entfernung ist defekt.
+Ces distances ont toutes glissé d’environ {0} pas vers le loin. C’est le zéro qui a dérivé, pas une distance en particulier.
+
+這幾個距離一起往近偏了約 {0} 階。這是整個零點在漂，不是某個距離壞掉。
+These distances have all shifted about {0} steps toward near. The whole zero point has drifted; no single distance is at fault.
+これらの距離はそろって近い側に約{0}ステップずれています。特定の距離の異常ではなく、ゼロ点全体の移動です。
+Diese Entfernungen sind gemeinsam um etwa {0} Stufen Richtung Nähe gewandert. Der ganze Nullpunkt ist gedriftet, keine einzelne Entfernung ist defekt.
+Ces distances ont toutes glissé d’environ {0} pas vers le près. C’est le zéro qui a dérivé, pas une distance en particulier.
+
+偏差在景深範圍內
+The error is within the depth of field
+ずれは被写界深度の範囲内です
+Die Abweichung liegt in der Schärfentiefe
+L’écart reste dans la profondeur de champ
+
+以 {0} 來說，全開也看不出來，不改也可以。想歸零的話，要改 {1} 項。
+With the {0} the error is not visible even wide open, so you can leave it. To bring it to zero, change {1} {1:item|items}.
+{0}では開放でも見分けがつかないので、変更しなくても構いません。ゼロに合わせる場合は{1}項目を変更します。
+Mit dem {0} ist der Fehler selbst bei Offenblende nicht sichtbar, es kann so bleiben. Um ihn auf null zu bringen, {1} {1:Wert|Werte} ändern.
+Avec le {0}, l’écart est invisible même à pleine ouverture ; vous pouvez le laisser. Pour l’annuler, modifiez {1} {1:valeur|valeurs}.
+
+剩下的差距是讀數本身的浮動，再調也不會更準。
+The remaining difference is scatter in the readings. More adjusting will not improve it.
+残りの差は読み値のばらつきです。これ以上調整しても良くなりません。
+Der verbleibende Unterschied ist Streuung der Messwerte. Weiteres Einstellen verbessert nichts.
+L’écart restant est la dispersion des mesures. Régler davantage n’améliorera rien.
+
+沒量的 {0} m 跟著一起移動。四個距離通常一起漂，趕時間時可以只量一個。
+{0} m was not measured and moves along with the rest. All four distances usually drift together, so when time is short one is enough.
+測定していない{0} mも一緒に動かします。4つの距離はたいていそろってずれるため、時間がないときは1つ測るだけでも構いません。
+{0} m wurde nicht gemessen und wird mitverschoben. Alle vier Entfernungen driften meist gemeinsam; wenn es eilt, genügt eine.
+{0} m, non mesuré, suit les autres. Les quatre distances dérivent en général ensemble ; si le temps manque, une seule suffit.
+
+看寫入步驟
+Show the writing steps
+書き込み手順を見る
+Schritte zum Schreiben
+Voir les étapes d’écriture
+
+記下這次讀數
+Record this round
+今回の読み値を記録
+Diese Messung notieren
+Noter cette mesure
+
+清空讀數
+Clear readings
+読み値を消去
+Messwerte löschen
+Effacer les valeurs
+
+No. {0} 寫 {1}
+No. {0}: write {1}
+No. {0}に{1}
+No. {0}: {1} schreiben
+No. {0} : écrire {1}
+
+<span class="nb">算出要改的值之後，</span><span class="nb">這裡會換成你的數字。</span>
+Once your values are worked out, they appear here.
+書き込む値が決まると、ここに表示されます。
+Sobald die neuen Werte berechnet sind, stehen sie hier.
+Une fois vos valeurs calculées, elles s’affichent ici.
+
+存好了，記下這次
+Saved in the camera, add to the record
+保存したので記録に残す
+In der Kamera gespeichert, ins Protokoll übernehmen
+Enregistré dans l’appareil, ajouter au relevé
+
+現有值會換成剛寫的值，讀數清空。想確認就再量一輪，會和這次一起平均。
+The value just written becomes the stored value, and the readings are cleared. To check, measure another round; it will be averaged with this one.
+書き込んだ値が現在値になり、読み値は消去されます。確認する場合はもう一度測ると、今回の分と合わせて平均されます。
+Der eben geschriebene Wert gilt nun als gespeichert, die Messwerte werden gelöscht. Zur Kontrolle einen weiteren Durchgang messen; er wird mit diesem gemittelt.
+La valeur écrite devient la valeur en mémoire et les valeurs lues sont effacées. Pour vérifier, refaites une série ; elle sera moyennée avec celle-ci.
+
+第三點在 <strong>1.50 m</strong> 量，不是手冊印的 2.00 m（<a href="#fix150">原因</a>）。主動 AF 只負責先抓個大概，差 10 以內就不要動。
+Measure the third point at <strong>1.50 m</strong>, not at the 2.00 m printed in the manual (<a href="#fix150">why</a>). Active AF only finds the rough distance, so leave differences of up to 10 alone.
+3つ目の点は、マニュアルにある2.00 mではなく<strong>1.50 m</strong>で測ります（<a href="#fix150">理由</a>）。アクティブAFはおおよその距離を求めるだけなので、差が10以内なら変更しません。
+Den dritten Punkt bei <strong>1.50 m</strong> messen, nicht bei den im Handbuch gedruckten 2.00 m (<a href="#fix150">Grund</a>). Der aktive AF bestimmt nur die grobe Entfernung; Abweichungen bis 10 so lassen.
+Mesurez le troisième point à <strong>1.50 m</strong>, et non aux 2.00 m imprimés dans le manuel (<a href="#fix150">pourquoi</a>). L’AF actif ne donne qu’une distance approchée ; jusqu’à 10 d’écart, ne changez rien.
+
+你用舊版寫過 No. 21，那個值是錯的，請改回原本的值。
+You wrote No. 21 using the old version. That value is wrong; put the original value back.
+以前の版でNo. 21を書き込んでいます。その値は誤りなので、元の値に戻してください。
+Sie haben No. 21 nach der alten Fassung geschrieben. Dieser Wert ist falsch; bitte den ursprünglichen Wert zurückschreiben.
+Vous avez écrit No. 21 avec l’ancienne version. Cette valeur est fausse ; remettez la valeur d’origine.
+
+Contax G2 AF 校正紀錄
+Contax G2 AF calibration record
+Contax G2 AF調整記録
+Contax G2: AF-Einstellprotokoll
+Contax G2 : relevé de réglage AF
+
+No. {0}（{1} m）原本 {2}，現在 {3}
+No. {0} ({1} m): was {2}, now {3}
+No. {0}（{1} m）元の値 {2}、現在 {3}
+No. {0} ({1} m): vorher {2}, jetzt {3}
+No. {0} ({1} m) : avant {2}, maintenant {3}
+
+{0} 還原後偏差（階）：
+{0}, raw deviation (steps):␠
+{0} 補正前のずれ（ステップ）：
+{0}, Abweichung ohne Korrektur (Stufen):␠
+{0}, écart sans correction (pas) :␠
+
+階
+Steps
+ステップ
+Stufen
+Pas
+
+原本的值
+Original value
+元の値
+Ursprünglich
+Valeur d’origine
+
+現在的值
+Value now
+現在の値
+Aktuell
+Valeur actuelle
+
+歷次平均
+Overall mean
+全回の平均
+Gesamtmittel
+Moyenne générale
+
+寫入「歷次平均」那一列，到目前為止最差的一天也只偏 {0} 階。零點會漂的相機，這比追著當天的讀數改更耐用。
+Write the “Overall mean” row. Even on the worst day so far it is off by only {0} steps. For a camera whose zero drifts, this lasts longer than chasing each day’s reading.
+「全回の平均」の行を書き込みます。これまでで最も外れた日でも{0}ステップのずれで済みます。ゼロ点が動くカメラでは、その日の読み値を追うより長持ちします。
+Die Zeile „Gesamtmittel“ schreiben. Selbst am bisher schlechtesten Tag beträgt die Abweichung nur {0} Stufen. Bei einer Kamera mit driftendem Nullpunkt hält das länger als das Nachführen jeder Tagesmessung.
+Écrivez la ligne « Moyenne générale ». Même le pire jour jusqu’ici, l’écart n’est que de {0} pas. Sur un appareil dont le zéro dérive, c’est plus durable que de suivre la mesure du jour.
+
+數字是把現有值還原後的偏差。隔天再量一次，這裡會多一列「歷次平均」。
+These are raw deviations, with the stored value taken out. Measure again on another day and an “Overall mean” row appears here.
+数字は現在値の影響を除いた、補正前のずれです。別の日にもう一度測ると、ここに「全回の平均」の行が加わります。
+Die Zahlen sind Abweichungen ohne Korrektur, also ohne den gespeicherten Wert. Nach einer weiteren Messung an einem anderen Tag erscheint hier die Zeile „Gesamtmittel“.
+Ces nombres sont les écarts sans correction, c’est-à-dire sans la valeur en mémoire. Mesurez à nouveau un autre jour et une ligne « Moyenne générale » s’ajoute ici.
+
+複製紀錄
+Copy record
+記録をコピー
+Protokoll kopieren
+Copier le relevé
+
+撤回上一筆
+Undo last entry
+直前の記録を取り消す
+Letzten Eintrag zurücknehmen
+Annuler la dernière saisie
+
+全部清除
+Clear all
+すべて消去
+Alles löschen
+Tout effacer
+
+{0} m：{1} 階
+{0} m: {1} steps
+{0} m：{1}ステップ
+{0} m: {1} Stufen
+{0} m : {1} pas
+
+數值
+Values
+数値
+Werte
+Valeurs
+
+日期
+Date
+日付
+Datum
+Date
+
+沒量
+Not measured
+測定なし
+Nicht gemessen
+Non mesuré
+
+{0} 沒有抄現有值，是從前一次寫入推算的。
+No stored value was noted on {0}; it is inferred from the previous write.
+{0}は現在値を控えていないため、前回の書き込みから推定しています。
+Am {0} wurde kein gespeicherter Wert notiert; er ist aus dem vorherigen Schreiben abgeleitet.
+Le {0}, la valeur en mémoire n’a pas été notée ; elle est déduite de l’écriture précédente.
+
+找不到讀數，寫法像這樣：{0}
+No readings found. Write them like this: {0}
+読み値が見つかりません。次のように入力してください：{0}
+Keine Messwerte gefunden. So eingeben: {0}
+Aucune valeur trouvée. Écrivez comme ceci : {0}
+
+填了 {0} 個數字，主動和被動都有
+{0} numbers filled in, Active and Passive
+{0}個の数値を入力しました（アクティブとパッシブ）
+{0} Zahlen eingetragen, aktiv und passiv
+{0} nombres saisis, en actif et en passif
+
+填了 {0} 個數字
+{0} {0:number|numbers} filled in
+{0}個の数値を入力しました
+{0} {0:Zahl|Zahlen} eingetragen
+{0} {0:nombre saisi|nombres saisis}
+
+沒有對應的距離：{0}
+No matching distance: {0}
+該当する距離がありません：{0}
+Keine passende Entfernung: {0}
+Aucune distance correspondante : {0}
+
+（主動的第三點要在 1.50 m 量）
+␠(measure the third Active point at 1.50 m)
+（アクティブの3点目は1.50 mで測定）
+␠(dritten Punkt des aktiven AF bei 1.50 m messen)
+␠(mesurer le troisième point actif à 1.50 m)
+
+看不懂：{0}
+Not understood: {0}
+読み取れません：{0}
+Nicht erkannt: {0}
+Non compris : {0}
+
+已複製
+Copied
+コピーしました
+Kopiert
+Copié
+
+請手動複製下面的文字
+Please copy the text below by hand
+下の文字を手動でコピーしてください
+Bitte den Text unten von Hand kopieren
+Copiez le texte ci-dessous à la main
+
+連同現有值和原本的值一起刪除，無法復原。
+The stored and original values are deleted too. This cannot be undone.
+現在値と元の値も一緒に消去され、元に戻せません。
+Auch gespeicherte und ursprüngliche Werte werden gelöscht. Das lässt sich nicht rückgängig machen.
+Les valeurs en mémoire et d’origine sont aussi supprimées. C’est irréversible.
+
+確定清除
+Yes, clear all
+消去する
+Ja, löschen
+Oui, effacer
+
+不用改
+No change needed
+変更不要
+Keine Änderung
+Rien à changer
+
+{0} 寫 {1}
+{0}: write {1}
+{0}に{1}
+{0}: {1} schreiben
+{0} : écrire {1}
+
+存好了
+Saved
+保存しました
+Gespeichert
+Enregistré
+
+現有值會換成剛寫的值，讀數清空。
+The value just written becomes the stored value, and the readings are cleared.
+書き込んだ値が現在値になり、読み値は消去されます。
+Der eben geschriebene Wert gilt nun als gespeichert, die Messwerte werden gelöscht.
+La valeur écrite devient la valeur en mémoire et les valeurs lues sont effacées.
+
+快門轉盤
+Shutter Dial
+シャッターダイヤル
+Zeitenrad
+Molette des vitesses
+
+曝光補償轉盤
+Exposure Compensation Dial
+露出補正ダイヤル
+Belichtungskorrekturrad
+Molette de correction d’exposition
+
+{0}在 {1} 的讀數
+{0}, reading at {1}
+{0}の{1}での読み値
+{0}, Messwert bei {1}
+{0}, valeur lue à {1}
+
+設計 {0}
+Design {0}
+設計 {0}
+Soll {0}
+Nom. {0}
+
+數字是十進位。
+The number is decimal.
+数字は10進数です。
+Die Zahl ist dezimal.
+Le nombre est décimal.
+
+位置 {0}
+Position {0}
+位置 {0}
+Stellung {0}
+Position {0}
+
+曝光補償轉盤轉到「{0}」，抄下讀數。
+Turn the Exposure Compensation Dial to “{0}” and note the reading.
+露出補正ダイヤルを「{0}」にして、読み値を控えます。
+Das Belichtungskorrekturrad auf „{0}“ drehen und den Messwert notieren.
+Tournez la molette de correction d’exposition sur « {0} » et notez la valeur lue.
+
+快門轉盤轉到「{0}」，抄下讀數。
+Turn the Shutter Dial to “{0}” and note the reading.
+シャッターダイヤルを「{0}」にして、読み値を控えます。
+Das Zeitenrad auf „{0}“ drehen und den Messwert notieren.
+Tournez la molette des vitesses sur « {0} » et notez la valeur lue.
+
+設計值是 {0}。
+The design value is {0}.
+設計値は{0}です。
+Der Sollwert ist {0}.
+La valeur nominale est {0}.
+
+現有值
+Stored value
+現在値
+Gespeicherter Wert
+Valeur en mémoire
+
+抄現有值
+Note the stored values
+現在値を控える
+Gespeicherte Werte notieren
+Noter les valeurs en mémoire
+
+A.B.C. 撥桿撥到「±1.0」，轉到 No. 29–31 和 33–35，抄下現有值。
+Set the A.B.C. Lever to “±1.0”, go to No. 29–31 and 33–35 and note the stored values.
+A.B.C.レバーを「±1.0」にし、No. 29–31と33–35の現在値を控えます。
+A.B.C.-Hebel auf „±1.0“, No. 29–31 und 33–35 wählen und die gespeicherten Werte notieren.
+Levier A.B.C. sur « ±1.0 », allez à No. 29–31 et 33–35 et notez les valeurs en mémoire.
+
+只看不改：主開關留在 ON，不要按快門。這也是你的備份。
+Reading only: leave the Main Switch at ON and do not press the shutter release. This is also your backup.
+読み取りのみです。メインスイッチはONのまま、シャッターボタンは押しません。この値はバックアップにもなります。
+Nur ablesen: Hauptschalter auf ON lassen, Auslöser nicht drücken. Das ist zugleich Ihre Sicherung.
+Lecture seule : laissez l’interrupteur principal sur ON et n’appuyez pas sur le déclencheur. C’est aussi votre sauvegarde.
+
+這比較像 {0} 的讀數。
+This looks more like the reading for {0}.
+これは{0}の読み値に近い値です。
+Das sieht eher nach dem Messwert für {0} aus.
+Cela ressemble plutôt à la valeur de {0}.
+
+檢查是不是填錯格，或轉盤沒轉到位。
+Check for a number in the wrong box or a dial that is not fully in position.
+欄の間違いや、ダイヤルが正しい位置に入っていないことがないか確認してください。
+Prüfen, ob ein falsches Feld ausgefüllt oder das Rad nicht eingerastet ist.
+Vérifiez qu’il n’y a pas d’erreur de case et que la molette est bien en position.
+
+和設計值差太多，超出可以寫入的範圍。
+Too far from the design value; outside the range that can be written.
+設計値との差が大きく、書き込める範囲を超えています。
+Zu weit vom Sollwert entfernt, außerhalb des schreibbaren Bereichs.
+Trop loin de la valeur nominale, hors de la plage inscriptible.
+
+確認轉盤位置和讀數。
+Check the dial position and the reading.
+ダイヤルの位置と読み値を確認してください。
+Stellung des Rads und Messwert prüfen.
+Vérifiez la position de la molette et la valeur lue.
+
+和現有值相同，不用改
+Same as the stored value, no change needed
+現在値と同じなので変更不要
+Gleich dem gespeicherten Wert, keine Änderung
+Identique à la valeur en mémoire, rien à changer
+
+刻度還是對不上的話，改寫 {0} 再試。
+If the scale still does not match, write {0} instead and try again.
+それでも目盛りが合わない場合は、{0}に書き換えて試してください。
+Stimmt die Skala immer noch nicht, stattdessen {0} schreiben und erneut prüfen.
+Si les repères ne correspondent toujours pas, essayez d’écrire {0}.
+
+{0}，換成十六進位是 {1}。
+{0}, which is {1} in hex.
+{0}、16進数で{1}です。
+{0}, hexadezimal {1}.
+{0}, soit {1} en hexadécimal.
+
+寫入後再讀一次 {0}。讀數跟著變了，就改寫 {1}。
+After writing, read {0} again. If the reading changed with it, write {1} instead.
+書き込んだあと、もう一度{0}を読みます。読み値も変わっていれば、{1}に書き換えます。
+Nach dem Schreiben {0} erneut auslesen. Hat sich der Messwert mitgeändert, stattdessen {1} schreiben.
+Après l’écriture, relisez {0}. Si la valeur lue a changé en même temps, écrivez plutôt {1}.
+
+轉盤轉到指定的位置，填入讀數就會開始算。
+Turn the dial to each position and enter the reading; results appear at once.
+ダイヤルを指定の位置にして読み値を入力すると、計算が始まります。
+Das Rad in die angegebene Stellung drehen und den Messwert eintragen, dann wird gerechnet.
+Tournez la molette sur la position indiquée et saisissez la valeur lue ; le calcul est immédiat.
+
+不需修改
+No change needed
+変更の必要はありません
+Keine Änderung nötig
+Rien à changer
+
+現有值不影響計算，但改之前要抄下來當備份。
+The stored value does not affect the calculation, but note it as a backup before you change it.
+現在値は計算に影響しませんが、変更する前にバックアップとして控えてください。
+Der gespeicherte Wert geht nicht in die Rechnung ein, sollte vor dem Ändern aber als Sicherung notiert werden.
+La valeur en mémoire n’intervient pas dans le calcul, mais notez-la en sauvegarde avant de la modifier.
+
+手冊沒有說明讀數是否已經包含現有值，所以寫入後要再讀一次。
+The manual does not say whether the reading already includes the stored value, so take another reading after writing.
+読み値に現在値が含まれているかどうかはマニュアルに書かれていないため、書き込んだあとにもう一度読む必要があります。
+Das Handbuch sagt nicht, ob der Messwert den gespeicherten Wert schon enthält. Deshalb nach dem Schreiben noch einmal auslesen.
+Le manuel ne précise pas si la valeur lue inclut déjà la valeur en mémoire ; refaites donc une lecture après l’écriture.
+
+快門
+Shutter
+シャッター
+Verschluss
+Obturateur
+
+補償
+Exp. comp.
+補正
+Korrektur
+Correction
+
+{0}（萬位）
+{0} (ten-thousands)
+{0}（万の位）
+{0} (Zehntausender)
+{0} (dizaines de mille)
+
+{0}（後四位）
+{0} (last four digits)
+{0}（下4桁）
+{0} (letzte vier Stellen)
+{0} (quatre derniers chiffres)
+
+主 LCD 是後四位，抄下來。
+The Main LCD shows the last four digits. Note them.
+メイン液晶は下4桁です。控えておきます。
+Die Haupt-LCD zeigt die letzten vier Stellen. Notieren.
+Le LCD principal affiche les quatre derniers chiffres. Notez-les.
+
+主 LCD 是萬位，抄下來。
+The Main LCD shows the ten-thousands. Note them.
+メイン液晶は万の位です。控えておきます。
+Die Haupt-LCD zeigt die Zehntausender. Notieren.
+Le LCD principal affiche les dizaines de mille. Notez-les.
+
+兩格都填才算得出來。
+Fill in both boxes to get a result.
+両方の欄に入力すると計算できます。
+Für das Ergebnis beide Felder ausfüllen.
+Remplissez les deux cases pour obtenir le résultat.
+
+填入兩個數字。手冊的例子：09 是 02、08 是 4401，就是 24401 張。
+Enter both numbers. Example from the manual: 09 is 02 and 08 is 4401, which makes 24401 frames.
+2つの数字を入力します。マニュアルの例：09が02、08が4401なら24401枚です。
+Beide Zahlen eintragen. Beispiel aus dem Handbuch: 09 ist 02 und 08 ist 4401, das sind 24401 Aufnahmen.
+Saisissez les deux nombres. Exemple du manuel : 09 donne 02 et 08 donne 4401, soit 24401 vues.
+
+{0} 張
+{0} {0:frame|frames}
+{0}枚
+{0} {0:Aufnahme|Aufnahmen}
+{0} {0:vue|vues}
+
+記憶體用 6F 清空過的相機，數字不是從出廠算起。
+If the memory was ever cleared with 6F, the count does not start from the factory.
+6Fでメモリーを消去したことのあるカメラでは、出荷時からの通算になりません。
+Wurde der Speicher mit 6F gelöscht, zählt die Zahl nicht ab Werk.
+Si la mémoire a été effacée avec 6F, le total ne part pas de la sortie d’usine.
+
+測到的時間
+Measured time
+測定した時間
+Gemessene Zeit
+Temps mesuré
+
+例如 {0}
+e.g. {0}
+例：{0}
+z. B. {0}
+ex. {0}
+
+{0} 現有值
+{0}, stored value
+{0}の現在値
+{0}, gespeicherter Wert
+{0}, valeur en mémoire
+
+（AUTO）
+␠(AUTO)
+（AUTO）
+␠(AUTO)
+␠(AUTO)
+
+主 LCD 是現有值，抄下來當備份。數字是十進位，左端有負號就是負數。
+The Main LCD shows the stored value. Note it as a backup. The number is decimal; a minus sign at the far left means it is negative.
+メイン液晶は現在値です。バックアップとして控えます。数字は10進数で、左端にマイナスがあれば負の数です。
+Die Haupt-LCD zeigt den gespeicherten Wert. Als Sicherung notieren. Die Zahl ist dezimal; ein Minuszeichen ganz links bedeutet negativ.
+Le LCD principal affiche la valeur en mémoire. Notez-la en sauvegarde. Le nombre est décimal ; un signe moins tout à gauche indique une valeur négative.
+
+快門轉盤轉到「4000」。
+Turn the Shutter Dial to “4000”.
+シャッターダイヤルを「4000」にします。
+Das Zeitenrad auf „4000“ drehen.
+Tournez la molette des vitesses sur « 4000 ».
+
+裝上測試器
+Mount on the tester
+テスターに取り付ける
+Am Tester ansetzen
+Monter sur le testeur
+
+背蓋開著，把相機裝上快門測試器。
+With the back cover open, mount the camera on the shutter tester.
+裏ぶたを開けたまま、カメラをシャッターテスターに取り付けます。
+Kamera bei offener Rückwand am Verschlusstester ansetzen.
+Dos ouvert, montez l’appareil sur le testeur d’obturateur.
+
+按快門，抄下測試器顯示的時間。
+Press the shutter release and note the time shown on the tester.
+シャッターを切り、テスターに表示された時間を控えます。
+Auslösen und die Zeit vom Tester notieren.
+Déclenchez et notez le temps affiché par le testeur.
+
+停在 02 時快門會正常動作，不用離開調整模式。
+At item 02 the shutter works normally. There is no need to leave the adjusting mode.
+02の状態ではシャッターが通常どおり動作します。調整モードを終了する必要はありません。
+Bei Punkt 02 arbeitet der Verschluss normal. Der Einstellmodus muss nicht verlassen werden.
+Au point 02, l’obturateur fonctionne normalement. Inutile de quitter le mode de réglage.
+
+{0} µs，比 {1} µs 慢 {2} µs。
+{0} µs is {2} µs slower than {1} µs.
+{0} µs。{1} µsより{2} µs遅い。
+{0} µs, das sind {2} µs langsamer als {1} µs.
+{0} µs, soit {2} µs plus lent que {1} µs.
+
+{0} µs，比 {1} µs 快 {2} µs。
+{0} µs is {2} µs faster than {1} µs.
+{0} µs。{1} µsより{2} µs速い。
+{0} µs, das sind {2} µs schneller als {1} µs.
+{0} µs, soit {2} µs plus rapide que {1} µs.
+
+在容許範圍內。
+Within tolerance.
+許容範囲内です。
+Innerhalb der Toleranz.
+Dans la tolérance.
+
+超出容許範圍 {0}。
+Outside the tolerance of {0}.
+許容範囲{0}を外れています。
+Außerhalb der Toleranz von {0}.
+Hors de la tolérance de {0}.
+
+填入測試器顯示的時間。沒寫單位就當成 µs，寫 1/3968 也可以。
+Enter the time shown on the tester. Without a unit it is taken as µs; 1/3968 also works.
+テスターに表示された時間を入力します。単位がなければµsとみなします。1/3968の形でも入力できます。
+Vom Tester angezeigte Zeit eintragen. Ohne Einheit gilt µs; auch 1/3968 ist möglich.
+Saisissez le temps affiché par le testeur. Sans unité, il est compris en µs ; 1/3968 convient aussi.
+
+和 1/4000 秒差太多。
+Too far from 1/4000 s.
+1/4000秒と大きく違います。
+Zu weit weg von 1/4000 s.
+Trop loin de 1/4000 s.
+
+確認快門轉盤在「4000」，單位也沒填錯。
+Check that the Shutter Dial is at “4000” and that the unit is right.
+シャッターダイヤルが「4000」になっているか、単位が正しいか確認してください。
+Prüfen, ob das Zeitenrad auf „4000“ steht und die Einheit stimmt.
+Vérifiez que la molette des vitesses est sur « 4000 » et que l’unité est la bonne.
+
+已經在 244 µs，不用調
+Already at 244 µs, no adjustment needed
+すでに244 µsなので調整不要
+Bereits bei 244 µs, keine Einstellung nötig
+Déjà à 244 µs, aucun réglage nécessaire
+
+算出來是 {0}，超出可以寫入的範圍。
+The result is {0}, outside the range that can be written.
+計算結果は{0}で、書き込める範囲を超えています。
+Das Ergebnis ist {0}, außerhalb des schreibbaren Bereichs.
+Le résultat est {0}, hors de la plage inscriptible.
+
+確認現有值沒抄錯。
+Check that the stored value was copied correctly.
+現在値の写し間違いがないか確認してください。
+Prüfen, ob der gespeicherte Wert richtig notiert ist.
+Vérifiez que la valeur en mémoire est bien recopiée.
+
+{0} 改為 {1}
+Change {0} to {1}
+{0}を{1}に変更
+{0} auf {1} ändern
+Mettre {0} à {1}
+
+現有值要 {0}
+Change the stored value by {0}
+現在値を{0}変更
+Gespeicherten Wert um {0} ändern
+Modifier la valeur en mémoire de {0}
+
+1 階是 4 µs，要加 {0} 階。
+One step is 4 µs, so go up {0} {0:step|steps}.
+1ステップは4 µsなので、{0}ステップ増やします。
+Eine Stufe sind 4 µs, also {0} {0:Stufe|Stufen} höher.
+Un pas vaut 4 µs : augmentez de {0} pas.
+
+1 階是 4 µs，要減 {0} 階。
+One step is 4 µs, so go down {0} {0:step|steps}.
+1ステップは4 µsなので、{0}ステップ減らします。
+Eine Stufe sind 4 µs, also {0} {0:Stufe|Stufen} niedriger.
+Un pas vaut 4 µs : diminuez de {0} pas.
+
+填入現有值才知道要寫什麼。
+Enter the stored value to find out what to write.
+現在値を入力すると、書き込む値がわかります。
+Gespeicherten Wert eintragen, dann ergibt sich der neue Wert.
+Saisissez la valeur en mémoire pour savoir quoi écrire.
+
+還在容許範圍內，不調也可以。
+Still within tolerance, so you can leave it.
+まだ許容範囲内なので、調整しなくても構いません。
+Noch in der Toleranz, es kann so bleiben.
+Encore dans la tolérance ; vous pouvez en rester là.
+
+太慢就變小（順時針），太快就變大（逆時針）。
+Too slow: lower the value (clockwise). Too fast: raise it (counterclockwise).
+遅すぎるときは小さく（時計回り）、速すぎるときは大きく（反時計回り）します。
+Zu lang: Wert senken (im Uhrzeigersinn). Zu kurz: Wert erhöhen (gegen den Uhrzeigersinn).
+Trop lent : diminuez (sens horaire). Trop rapide : augmentez (sens antihoraire).
+
+再量一次
+Measure again
+もう一度測る
+Erneut messen
+Mesurer à nouveau
+
+按快門，再量一次時間。
+Press the shutter release and measure the time again.
+シャッターを切り、もう一度時間を測ります。
+Auslösen und die Zeit erneut messen.
+Déclenchez et mesurez à nouveau le temps.
+
+接近 244 µs 就往下存入，還差就重複上面幾步。
+When it is close to 244 µs, go on to save. Otherwise repeat the steps above.
+244 µsに近ければ保存へ進み、まだ差があれば上の手順を繰り返します。
+Nahe 244 µs weiter zum Speichern, sonst die Schritte oben wiederholen.
+Si le temps est proche de 244 µs, passez à l’enregistrement ; sinon, répétez les étapes ci-dessus.
+
+TTL 測光
+TTL metering
+TTL測光
+TTL-Messung
+Mesure TTL
+
+外部測光
+External metering
+外部測光
+Externe Messung
+Mesure externe
+
+測光系統
+Metering system
+測光方式
+Messsystem
+Système de mesure
+
+值
+Value
+値
+Wert
+Valeur
+
+曝光差@欄
+ΔEV
+露出差
+ΔEV
+ΔEV
+
+下次@欄
+Next
+次回
+Nächster
+Suivant
+
+第 {0} 次
+Round {0}
+{0}回目
+Durchgang {0}
+Mesure {0}
+
+{0} 第 {1} 次的值
+{0}, value of round {1}
+{0}、{1}回目の値
+{0}, Wert in Durchgang {1}
+{0}, valeur de la mesure {1}
+
+現有
+Stored
+現在値
+Bisher
+Actuelle
+
+改後
+New
+変更後
+Neu
+Nouvelle
+
+{0} 第 {1} 次的曝光差
+{0}, exposure difference of round {1}
+{0}、{1}回目の露出差
+{0}, Belichtungsabweichung in Durchgang {1}
+{0}, écart d’exposition de la mesure {1}
+
+目前是 TTL 測光的步驟。<button type="button" class="link" data-do="meter">換成外部測光</button>
+These are the steps for TTL metering. <button type="button" class="link" data-do="meter">Switch to external metering</button>
+TTL測光の手順を表示しています。<button type="button" class="link" data-do="meter">外部測光に切り替える</button>
+Angezeigt werden die Schritte für die TTL-Messung. <button type="button" class="link" data-do="meter">Zur externen Messung wechseln</button>
+Étapes affichées : mesure TTL. <button type="button" class="link" data-do="meter">Passer à la mesure externe</button>
+
+目前是外部測光的步驟。<button type="button" class="link" data-do="meter">換成 TTL 測光</button>
+These are the steps for external metering. <button type="button" class="link" data-do="meter">Switch to TTL metering</button>
+外部測光の手順を表示しています。<button type="button" class="link" data-do="meter">TTL測光に切り替える</button>
+Angezeigt werden die Schritte für die externe Messung. <button type="button" class="link" data-do="meter">Zur TTL-Messung wechseln</button>
+Étapes affichées : mesure externe. <button type="button" class="link" data-do="meter">Passer à la mesure TTL</button>
+
+準備
+Preparation
+準備
+Vorbereitung
+Préparation
+
+鏡頭
+Lens
+レンズ
+Objektiv
+Objectif
+
+裝上 {0}，光圈轉到 {1}。
+Attach the {0} and set the aperture to {1}.
+{0}を取り付け、絞りを{1}にします。
+Das {0} ansetzen, Blende {1} einstellen.
+Montez le {0} et réglez l’ouverture sur {1}.
+
+裝上 {0}。
+Attach the {0}.
+{0}を取り付けます。
+Das {0} ansetzen.
+Montez le {0}.
+
+快門轉盤轉到「AUTO」。
+Turn the Shutter Dial to “AUTO”.
+シャッターダイヤルを「AUTO」にします。
+Das Zeitenrad auf „AUTO“ drehen.
+Tournez la molette des vitesses sur « AUTO ».
+
+底片感光度設成 ISO 100。
+Set the film speed to ISO 100.
+フィルム感度をISO 100にします。
+Die Filmempfindlichkeit auf ISO 100 stellen.
+Réglez la sensibilité du film sur ISO 100.
+
+主 LCD 是現有值，抄下來當備份。數字是十進位。
+The Main LCD shows the stored value. Note it as a backup. The number is decimal.
+メイン液晶は現在値です。バックアップとして控えます。数字は10進数です。
+Die Haupt-LCD zeigt den gespeicherten Wert. Als Sicherung notieren. Die Zahl ist dezimal.
+Le LCD principal affiche la valeur en mémoire. Notez-la en sauvegarde. Le nombre est décimal.
+
+測試器
+Tester
+テスター
+Tester
+Testeur
+
+相機裝上 AE 測試器，亮度設成 LV {0}，K 值 1.3。
+Mount the camera on the AE tester. Set the luminance to LV {0} and the K value to 1.3.
+カメラをAEテスターに取り付け、輝度をLV {0}、K値を1.3にします。
+Kamera am AE-Tester ansetzen. Leuchtdichte LV {0}, K-Wert 1.3.
+Montez l’appareil sur le testeur AE. Réglez la luminance sur LV {0} et la constante K sur 1.3.
+
+按快門，抄下測試器顯示的曝光差（ΔEV）。
+Press the shutter release and note the exposure difference (ΔEV) shown on the tester.
+シャッターを切り、テスターに表示された露出差（ΔEV）を控えます。
+Auslösen und die Belichtungsabweichung (ΔEV) vom Tester notieren.
+Déclenchez et notez l’écart d’exposition (ΔEV) affiché par le testeur.
+
+停在這一項時快門會正常動作，不用離開調整模式。
+At this item the shutter works normally. There is no need to leave the adjusting mode.
+この項目ではシャッターが通常どおり動作します。調整モードを終了する必要はありません。
+Bei diesem Punkt arbeitet der Verschluss normal. Der Einstellmodus muss nicht verlassen werden.
+À ce point, l’obturateur fonctionne normalement. Inutile de quitter le mode de réglage.
+
+接近 0 EV，可以存入
+Close to 0 EV, ready to save
+0 EVに近いので保存できます
+Nahe 0 EV, kann gespeichert werden
+Proche de 0 EV, prêt à enregistrer
+
+值改了，曝光差卻沒有往對的方向變。
+The value changed, but the exposure difference did not move the right way.
+値を変えましたが、露出差が正しい方向に変わっていません。
+Der Wert wurde geändert, die Belichtungsabweichung hat sich aber nicht in die richtige Richtung bewegt.
+La valeur a changé, mais l’écart d’exposition n’a pas évolué dans le bon sens.
+
+確認兩次的數字，或再量一次。
+Check the numbers from both rounds, or measure again.
+2回分の数値を確認するか、もう一度測ってください。
+Die Zahlen beider Durchgänge prüfen oder erneut messen.
+Vérifiez les nombres des deux mesures ou mesurez à nouveau.
+
+算出來超出可以寫入的範圍。
+The result is outside the range that can be written.
+計算結果が書き込める範囲を超えています。
+Das Ergebnis liegt außerhalb des schreibbaren Bereichs.
+Le résultat est hors de la plage inscriptible.
+
+確認兩次的數字。
+Check the numbers from both rounds.
+2回分の数値を確認してください。
+Die Zahlen beider Durchgänge prüfen.
+Vérifiez les nombres des deux mesures.
+
+曝光不足，值要改大：從正面看，逆時針。
+Underexposed, raise the value: counterclockwise, seen from the front.
+露出不足なので値を大きくします：正面から見て反時計回り。
+Unterbelichtet, Wert erhöhen: von vorn gesehen gegen den Uhrzeigersinn.
+Sous-exposé, augmentez la valeur : sens antihoraire, vu de face.
+
+曝光過多，值要改小：從正面看，順時針。
+Overexposed, lower the value: clockwise, seen from the front.
+露出オーバーなので値を小さくします：正面から見て時計回り。
+Überbelichtet, Wert senken: von vorn gesehen im Uhrzeigersinn.
+Surexposé, diminuez la valeur : sens horaire, vu de face.
+
+1 階約 {0} EV，下次寫 {1}。
+One step is about {0} EV. Write {1} next.
+1ステップは約{0} EV。次は{1}を書き込みます。
+Eine Stufe sind etwa {0} EV. Als Nächstes {1} schreiben.
+Un pas vaut environ {0} EV. Écrivez ensuite {1}.
+
+先改幾階再量一次，填到「第 2 次」。
+Change it by a few steps, measure again and enter that under “Round 2”.
+まず数ステップ変えて測り直し、「2回目」に入力します。
+Um einige Stufen ändern, neu messen und unter „Durchgang 2“ eintragen.
+Changez de quelques pas, mesurez à nouveau et saisissez le résultat dans « Mesure 2 ».
+
+測量條件
+Measuring conditions
+測定条件
+Messbedingungen
+Conditions de mesure
+
+光圈
+Aperture
+絞り
+Blende
+Ouverture
+
+感光度
+Film speed
+感度
+Empfindlichkeit
+Sensibilité
+
+手冊的原則：LV 15 調基準，LV 8 調斜率。
+The manual’s principle: LV 15 sets the level, LV 8 sets the slope.
+マニュアルの考え方：LV 15で基準、LV 8で傾きを合わせます。
+Grundsatz im Handbuch: LV 15 stellt den Pegel ein, LV 8 die Steilheit.
+Principe du manuel : LV 15 règle le niveau, LV 8 règle la pente.
+
+手冊只寫往哪邊轉，沒有寫 1 階是幾 EV。填兩次，就能推算下一個值。
+The manual says only which way to turn, not how many EV one step is worth. With two rounds entered, the next value can be estimated.
+マニュアルには回す方向だけが書かれていて、1ステップが何EVかは書かれていません。2回分を入力すると、次の値を推定できます。
+Das Handbuch nennt nur die Drehrichtung, nicht wie viel EV eine Stufe ausmacht. Aus zwei Durchgängen lässt sich der nächste Wert schätzen.
+Le manuel indique seulement le sens de rotation, pas la valeur d’un pas en EV. Avec deux mesures, la valeur suivante peut être estimée.
+
+兩個亮度都在容許範圍內，不調也可以。
+Both levels are within tolerance, so you can leave them.
+どちらの明るさも許容範囲内なので、調整しなくても構いません。
+Beide Helligkeiten liegen in der Toleranz, es kann so bleiben.
+Les deux niveaux sont dans la tolérance ; vous pouvez en rester là.
+
+過曝就變小（順時針），不足就變大（逆時針）。
+Overexposed: lower the value (clockwise). Underexposed: raise it (counterclockwise).
+露出オーバーなら小さく（時計回り）、アンダーなら大きく（反時計回り）します。
+Überbelichtet: Wert senken (im Uhrzeigersinn). Unterbelichtet: Wert erhöhen (gegen den Uhrzeigersinn).
+Surexposé : diminuez (sens horaire). Sous-exposé : augmentez (sens antihoraire).
+
+按快門，再量一次曝光差。
+Press the shutter release and measure the exposure difference again.
+シャッターを切り、もう一度露出差を測ります。
+Auslösen und die Belichtungsabweichung erneut messen.
+Déclenchez et mesurez à nouveau l’écart d’exposition.
+
+接近 0 EV 就往下做，還差就重複上面幾步。
+When it is close to 0 EV, go on. Otherwise repeat the steps above.
+0 EVに近ければ次へ進み、まだ差があれば上の手順を繰り返します。
+Nahe 0 EV weitermachen, sonst die Schritte oben wiederholen.
+Si l’écart est proche de 0 EV, continuez ; sinon, répétez les étapes ci-dessus.
+
+曝光差（ΔEV）
+Exposure difference (ΔEV)
+露出差（ΔEV）
+Belichtungsabweichung (ΔEV)
+Écart d’exposition (ΔEV)
+
+{0} 到 {1}
+{0} to {1}
+{0}～{1}
+{0} bis {1}
+{0} à {1}
+
+底片
+Film
+フィルム
+Film
+Film
+
+裝底片。手冊用的是 Ektachrome 64。
+Load film. The manual uses Ektachrome 64.
+フィルムを入れます。マニュアルではEktachrome 64を使っています。
+Film einlegen. Im Handbuch ist es Ektachrome 64.
+Chargez un film. Le manuel utilise de l’Ektachrome 64.
+
+寫入時要開背蓋，這捲會曝光，用不要的底片。
+Writing requires an open back cover, which exposes this roll. Use film you can spare.
+書き込みでは裏ぶたを開けるため、このフィルムは感光します。不要なフィルムを使ってください。
+Zum Schreiben muss die Rückwand offen sein, dabei wird dieser Film belichtet. Einen entbehrlichen Film verwenden.
+L’écriture se fait dos ouvert et voile ce film. Prenez une pellicule sacrifiée.
+
+裝上 TLA 系列閃光燈。
+Attach a TLA series flash.
+TLAシリーズのフラッシュを取り付けます。
+Einen Blitz der TLA-Reihe aufsetzen.
+Montez un flash de la série TLA.
+
+相機上腳架，離閃光測光表 2 m。
+Put the camera on a tripod, 2 m from the flash meter.
+カメラを三脚に載せ、フラッシュメーターから2 m離します。
+Kamera auf ein Stativ setzen, 2 m vom Blitzbelichtungsmesser entfernt.
+Placez l’appareil sur trépied, à 2 m du flashmètre.
+
+被攝體用 18% 灰卡，擋掉其他光線。
+Use an 18% gray card as the subject and block all other light.
+被写体には18%グレーカードを使い、ほかの光を遮ります。
+Als Motiv eine 18-%-Graukarte verwenden und anderes Licht abschirmen.
+Prenez comme sujet une carte grise 18 % et supprimez toute autre lumière.
+
+按快門擊發閃光燈，抄下曝光差（ΔEV）。
+Press the shutter release to fire the flash and note the exposure difference (ΔEV).
+シャッターを切ってフラッシュを発光させ、露出差（ΔEV）を控えます。
+Auslösen, damit der Blitz zündet, und die Belichtungsabweichung (ΔEV) notieren.
+Déclenchez le flash avec le déclencheur et notez l’écart d’exposition (ΔEV).
+
+{0}，加上現有值 {1} 是 {2}。
+{0}. Added to the stored value {1}, that makes {2}.
+{0}。現在値{1}に足すと{2}です。
+{0}. Zum gespeicherten Wert {1} addiert ergibt das {2}.
+{0}. Ajouté à la valeur en mémoire {1}, cela donne {2}.
+
+填入閃光測光表量到的曝光差。
+Enter the exposure difference shown on the flash meter.
+フラッシュメーターで測った露出差を入力します。
+Am Blitzbelichtungsmesser abgelesene Belichtungsabweichung eintragen.
+Saisissez l’écart d’exposition mesuré au flashmètre.
+
+在 ±0.5 EV 以內，不用調
+Within ±0.5 EV, no adjustment needed
+±0.5 EV以内なので調整不要
+Innerhalb von ±0.5 EV, keine Einstellung nötig
+Dans les ±0.5 EV, aucun réglage nécessaire
+
+超出 {0} 到 {1}，不要寫入
+Outside {0} to {1}, do not write
+{0}～{1}の範囲外。書き込まないでください
+Außerhalb von {0} bis {1}, nicht schreiben
+Hors de {0} à {1}, n’écrivez pas
+
+手冊說值不在 −3 到 +3 之間，代表問題可能在別的地方。
+According to the manual, a value outside −3 to +3 means the fault may lie elsewhere.
+値が−3から+3を外れる場合は、別の箇所に問題がある可能性があるとマニュアルに書かれています。
+Liegt der Wert nicht zwischen −3 und +3, kann der Fehler laut Handbuch an anderer Stelle liegen.
+Selon le manuel, une valeur hors de la plage −3 à +3 indique que le problème peut venir d’ailleurs.
+
+存好之後再量一次，直到曝光差在 ±0.5 EV 以內。
+After saving, measure again until the exposure difference is within ±0.5 EV.
+保存したらもう一度測り、露出差が±0.5 EV以内になるまで繰り返します。
+Nach dem Speichern erneut messen, bis die Belichtungsabweichung innerhalb von ±0.5 EV liegt.
+Après l’enregistrement, mesurez à nouveau jusqu’à ce que l’écart soit dans les ±0.5 EV.
+
+{0} 時的 {1} 讀數
+{1} reading at {0}
+{0}での{1}の読み値
+Messwert {1} bei {0}
+Valeur {1} lue à {0}
+
+電源
+Power supply
+電源
+Stromversorgung
+Alimentation
+
+接上電源
+Connect the power supply
+電源をつなぐ
+Netzgerät anschließen
+Brancher l’alimentation
+
+假電池放進電池室，穩壓電源設成 6 V。
+Put the dummy battery in the battery chamber and set the power supply to 6 V.
+ダミーバッテリーを電池室に入れ、安定化電源を6 Vにします。
+Dummy-Batterie ins Batteriefach einlegen und das Netzgerät auf 6 V stellen.
+Placez la pile factice dans le logement et réglez l’alimentation sur 6 V.
+
+正負極不要接反。
+Do not reverse the polarity.
+プラスとマイナスを逆につながないでください。
+Nicht verpolen.
+N’inversez pas la polarité.
+
+降到 4.1 V
+Lower to 4.1 V
+4.1 Vに下げる
+Auf 4.1 V senken
+Descendre à 4.1 V
+
+電源慢慢降到 4.1 V，抄下主 LCD 的讀數。
+Slowly lower the supply to 4.1 V and note the reading on the Main LCD.
+電源をゆっくり4.1 Vまで下げ、メイン液晶の読み値を控えます。
+Das Netzgerät langsam auf 4.1 V senken und den Messwert von der Haupt-LCD notieren.
+Descendez lentement l’alimentation à 4.1 V et notez la valeur du LCD principal.
+
+調回 6 V
+Back to 6 V
+6 Vに戻す
+Zurück auf 6 V
+Revenir à 6 V
+
+電源調回 6 V。
+Set the supply back to 6 V.
+電源を6 Vに戻します。
+Das Netzgerät zurück auf 6 V stellen.
+Remettez l’alimentation sur 6 V.
+
+寫入時要用 6 V。
+Write at 6 V.
+書き込みは6 Vで行います。
+Geschrieben wird bei 6 V.
+L’écriture se fait à 6 V.
+
+A.B.C. 撥桿撥到「±1.0」，轉到 No. 23 和 24，抄下現有值。
+Set the A.B.C. Lever to “±1.0”, go to No. 23 and 24 and note the stored values.
+A.B.C.レバーを「±1.0」にし、No. 23と24の現在値を控えます。
+A.B.C.-Hebel auf „±1.0“, No. 23 und 24 wählen und die gespeicherten Werte notieren.
+Levier A.B.C. sur « ±1.0 », allez à No. 23 et 24 et notez les valeurs en mémoire.
+
+只看不改：主開關留在 ON，不要按快門。
+Reading only: leave the Main Switch at ON and do not press the shutter release.
+読み取りのみです。メインスイッチはONのまま、シャッターボタンは押しません。
+Nur ablesen: Hauptschalter auf ON lassen, Auslöser nicht drücken.
+Lecture seule : laissez l’interrupteur principal sur ON et n’appuyez pas sur le déclencheur.
+
+超出可以寫入的範圍。
+Outside the range that can be written.
+書き込める範囲を超えています。
+Außerhalb des schreibbaren Bereichs.
+Hors de la plage inscriptible.
+
+填入 4.1 V 時的讀數。
+Enter the reading at 4.1 V.
+4.1 Vでの読み値を入力します。
+Messwert bei 4.1 V eintragen.
+Saisissez la valeur lue à 4.1 V.
+
+讀數和 143 差很多。
+The reading is far from 143.
+読み値が143と大きく違います。
+Der Messwert liegt weit weg von 143.
+La valeur lue est loin de 143.
+
+確認電源真的在 4.1 V，不是 6 V。
+Check that the supply really is at 4.1 V, not 6 V.
+電源が6 Vではなく、確かに4.1 Vになっているか確認してください。
+Prüfen, ob das Netzgerät wirklich auf 4.1 V steht und nicht auf 6 V.
+Vérifiez que l’alimentation est bien à 4.1 V et non à 6 V.
+
+｜
+␠|␠
+｜
+␠|␠
+␠|␠
+
+Contax G2 校正
+Contax G2 calibration
+Contax G2 調整
+Contax G2 einstellen
+Réglage du Contax G2
