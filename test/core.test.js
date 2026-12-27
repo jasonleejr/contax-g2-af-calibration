@@ -109,7 +109,7 @@
   var B = ev('passive', { 11: '52e4', 12: '70d4', 13: '7f40', 14: '83e6' }, { 11: '00', 12: '00', 13: '00', 14: '00' });
   eq(B.rows.map(function (r) { return r.state; }), ['write', 'write', 'write', 'write'], '黑色 G2 不會被誤擋'); ok(Math.abs(at(B, 13).next - AF.signed8(0xD9)) <= 1, '黑色 G2 的 No. 13 和原廠值差 1 階內', at(B, 13).next);
   // 主動：已校正的相機不該被叫去改
-  eq(ev('active', { 19: '02df', 20: '01c7' }, { 19: '03', 20: 'F7' }).writes.length, 0, '主動在 ±10 內不動'); eq(at(ev('active', { 21: '013f' }, { 21: 'F7' }), 21).state, 'swapped', '把 2.00 m 填進 1.50 m 會被指出');
+  eq(ev('active', { 19: '02df', 20: '01c7' }, { 19: '03', 20: 'F7' }).writes.length, 0, '主動和基準差 10 以內不動（本站自訂，手冊沒有容差）'); eq(at(ev('active', { 21: '013f' }, { 21: 'F7' }), 21).state, 'swapped', '把 2.00 m 填進 1.50 m 會被指出');
 
   // 防呆
   eq(at(ev('passive', { 11: '72ee' }, { 11: '00' }), 11).state, 'swapped', '填錯距離'); eq(at(ev('passive', { 12: '72ee' }, {}), 12).known, false, '沒填現有值');
@@ -186,6 +186,10 @@
   for (var us = 170, off = 0; us <= 360; us++) { var q = AF.shutter(String(us), '0'); off = Math.max(off, Math.abs(us + 4 * (q.next || 0) - 244)); } ok(off <= 2, '改完離 244 µs 不超過 2 µs', off);
   eq([AF.shutter('1/1000', '0').state, AF.shutter('370', '').inRange, AF.shutter('371', '').inRange, AF.shutter('264', '').next], ['far', true, false, undefined], '快門時間的界線');
   AF.SPEEDS.forEach(function (r) { ok(Math.abs(Math.log(r[1] / r[2]) / Math.LN2 - r[4]) < 0.03 && Math.abs(Math.log(r[2] / r[3]) / Math.LN2 - r[4]) < 0.03, '容許範圍和 EV 一致 ' + r[0], r); });
+  // 抄錯一個數字也要抓得到：上下限 = 中心值 × 2^±容差，和手冊印的位數只能差在四捨五入
+  function unit(v) { var d = (String(v).split('.')[1] || '').length; return Math.pow(10, -d); }
+  AF.SPEEDS.forEach(function (r) { [[r[1], r[4]], [r[3], -r[4]]].forEach(function (q) { var c = r[2] * Math.pow(2, q[1]); ok(Math.abs(q[0] - c) <= 0.6 * unit(q[0]), '手冊容許範圍表 ' + r[0], [q[0], c]); }); });
+  eq(AF.SPEEDS[2].slice(1, 4), [258.8, 250, 241.5], '1/4 秒的上限是 258.8');
 
   // 測光：第一次只給方向，第二次推出下一個值
   eq([AF.meter([{ ev: '+0.8', v: '0' }]).up, AF.meter([{ ev: '-0.8', v: '0' }]).up], [false, true], '過曝改小，不足改大');
