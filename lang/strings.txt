@@ -280,11 +280,11 @@ Zero drift
 Nullpunktdrift
 Dérive du zéro
 
-同一台 G2 量了三天，每個點是一個距離還原之後的偏差。四個距離一起偏移，整組前後差了 10 階，代表漂的是整個零點，不是單一距離。
-One G2 measured on three days. Each dot is the raw deviation at one distance. All four distances move together, and the whole set shifted by 10 steps. What drifts is the zero point, not a single distance.
-同じG2を3日間測定した結果です。点は各距離の補正前のずれを示します。4つの距離がそろって動き、全体で10ステップずれました。動いているのは特定の距離ではなく、ゼロ点全体です。
-Eine G2, an drei Tagen gemessen. Jeder Punkt ist die Abweichung ohne Korrektur bei einer Entfernung. Alle vier wandern gemeinsam, insgesamt um 10 Stufen. Es driftet also der Nullpunkt, nicht eine einzelne Entfernung.
-Un même G2 mesuré sur trois jours. Chaque point est l’écart sans correction à une distance. Les quatre distances bougent ensemble, de 10 pas au total. C’est donc le zéro qui dérive, pas une distance isolée.
+本站的實測，不是手冊內容。同一台 G2 量了三天，每個點是一個距離還原之後的偏差。四個距離一起偏移，整組前後差了 10 階，代表漂的是整個零點，不是單一距離。
+Measured for this site; not from the manual. One G2 measured on three days. Each dot is the raw deviation at one distance. All four distances move together, and the whole set shifted by 10 steps. What drifts is the zero point, not a single distance.
+当サイトの実測で、マニュアルの内容ではありません。同じG2を3日間測定した結果です。点は各距離の補正前のずれを示します。4つの距離がそろって動き、全体で10ステップずれました。動いているのは特定の距離ではなく、ゼロ点全体です。
+Eigene Messung, nicht aus dem Handbuch. Eine G2, an drei Tagen gemessen. Jeder Punkt ist die Abweichung ohne Korrektur bei einer Entfernung. Alle vier wandern gemeinsam, insgesamt um 10 Stufen. Es driftet also der Nullpunkt, nicht eine einzelne Entfernung.
+Mesures faites pour ce site, absentes du manuel. Un même G2 mesuré sur trois jours. Chaque point est l’écart sans correction à une distance. Les quatre distances bougent ensemble, de 10 pas au total. C’est donc le zéro qui dérive, pas une distance isolée.
 
 所以照當天的讀數改，隔幾天可能又跑掉。<strong>寫入歷次的平均比較耐用</strong>，記下兩次以上，「校正紀錄」會列出平均。
 So a correction based on one day’s reading may be off again a few days later. <strong>The overall mean lasts longer.</strong> Once two or more rounds are recorded, “Calibration record” lists the mean.
@@ -298,11 +298,11 @@ Raw deviation in steps. Further left means the camera measures nearer.
 Abweichung ohne Korrektur in Stufen. Je weiter links, desto näher misst die Kamera.
 Écart sans correction, en pas. Plus on est à gauche, plus l’appareil mesure près.
 
-計算方式
-How it is calculated
-計算方法
-So wird gerechnet
-Méthode de calcul
+和手冊不同的地方
+Where this site differs from the manual
+マニュアルと異なる点
+Abweichungen vom Handbuch
+Différences avec le manuel
 
 現有值的處理
 How the stored value is used
@@ -310,11 +310,11 @@ How the stored value is used
 Umgang mit dem gespeicherten Wert
 Traitement de la valeur en mémoire
 
-手冊假設相機從沒調過。在一台機身上實測，<code>1A</code> 顯示的是套用現有值之後的讀數，所以要把算出的值加上去，不是蓋掉。
-The manual assumes a camera that has never been adjusted. Measurements on one body show that <code>1A</code> displays the reading with the stored value already applied. The result therefore has to be added to the stored value, not written over it.
-マニュアルは一度も調整されていないカメラを前提にしています。1台で実測したところ、<code>1A</code>に表示されるのは現在値を適用したあとの読み値でした。したがって、計算結果は現在値に置き換えるのではなく、足す必要があります。
-Das Handbuch geht von einer nie eingestellten Kamera aus. Messungen an einem Gehäuse zeigen, dass <code>1A</code> den Messwert bereits mit dem gespeicherten Wert anzeigt. Das Ergebnis muss deshalb zum gespeicherten Wert addiert werden und darf ihn nicht ersetzen.
-Le manuel suppose un appareil jamais réglé. Des mesures sur un boîtier montrent que <code>1A</code> affiche la valeur lue après application de la valeur en mémoire. Il faut donc ajouter le résultat à la valeur en mémoire, et non la remplacer.
+手冊的算式沒有提到現有值。在一台機身上實測，<code>1A</code> 的讀數已經包含現有值，<code>1F</code> 的讀數也吻合，所以要把算出的值加上去，不是蓋掉。
+The manual’s formulas do not mention the stored value. Measurements on one body show that the <code>1A</code> reading already includes it, and the <code>1F</code> readings are consistent with this. The result therefore has to be added to the stored value, not written over it.
+マニュアルの計算式は現在値に触れていません。1台で実測したところ、<code>1A</code>の読み値には現在値がすでに含まれており、<code>1F</code>の読み値もこれと合っていました。したがって、計算結果は現在値に置き換えるのではなく、足す必要があります。
+Die Formeln im Handbuch erwähnen den gespeicherten Wert nicht. Messungen an einem Gehäuse zeigen, dass der Messwert unter <code>1A</code> ihn bereits enthält; die Messwerte unter <code>1F</code> passen dazu. Das Ergebnis muss deshalb zum gespeicherten Wert addiert werden und darf ihn nicht ersetzen.
+Les formules du manuel ne mentionnent pas la valeur en mémoire. Des mesures sur un boîtier montrent que la valeur lue en <code>1A</code> la contient déjà ; celles de <code>1F</code> concordent. Il faut donc ajouter le résultat à la valeur en mémoire, et non la remplacer.
 
 同日讀數平均
 Averaging readings of the same day
@@ -334,11 +334,11 @@ Rounding
 Rundung
 Arrondi
 
-手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。差 1 階時，手冊的值會一併列出。
-The manual simply drops the remainder, which leaves an error of up to 15. Rounding to the nearest leaves at most 8. The two differ by 1 step at most and agree in both of the manual’s examples. When they differ, the manual’s value is shown as well.
-マニュアルは端数を切り捨てるため、最大15の誤差が残ります。四捨五入なら最大8です。両者の差は最大1ステップで、マニュアルの2つの例では同じ答えになります。1ステップ違うときは、マニュアルの値も併記します。
-Das Handbuch schneidet den Rest ab, dabei bleibt ein Fehler von bis zu 15. Beim Runden sind es höchstens 8. Beide Wege unterscheiden sich um höchstens 1 Stufe und stimmen in den zwei Beispielen des Handbuchs überein. Weichen sie voneinander ab, steht der Wert des Handbuchs dabei.
-Le manuel tronque, ce qui laisse une erreur allant jusqu’à 15. En arrondissant au plus proche, elle est de 8 au plus. Les deux méthodes diffèrent d’un pas au maximum et concordent dans les deux exemples du manuel. En cas d’écart, la valeur du manuel est aussi indiquée.
+手冊只取整數，最多留下 15 的誤差；就近取整最多 8。兩者最多差 1 階，手冊的兩個範例答案相同。只有一筆讀數時，差 1 階會一併列出手冊的值。
+The manual simply drops the remainder, which leaves an error of up to 15. Rounding to the nearest leaves at most 8. The two differ by 1 step at most and agree in both of the manual’s examples. With a single reading, the manual’s value is shown as well when the two differ by 1 step.
+マニュアルは端数を切り捨てるため、最大15の誤差が残ります。四捨五入なら最大8です。両者の差は最大1ステップで、マニュアルの2つの例では同じ答えになります。読み値が1回分だけのときは、1ステップ違えばマニュアルの値も併記します。
+Das Handbuch schneidet den Rest ab, dabei bleibt ein Fehler von bis zu 15. Beim Runden sind es höchstens 8. Beide Wege unterscheiden sich um höchstens 1 Stufe und stimmen in den zwei Beispielen des Handbuchs überein. Liegt nur ein Messwert vor, steht bei 1 Stufe Unterschied der Wert des Handbuchs dabei.
+Le manuel tronque, ce qui laisse une erreur allant jusqu’à 15. En arrondissant au plus proche, elle est de 8 au plus. Les deux méthodes diffèrent d’un pas au maximum et concordent dans les deux exemples du manuel. Avec une seule mesure, un écart de 1 pas fait aussi afficher la valeur du manuel.
 
 不需調整的範圍
 No adjustment needed within
@@ -346,11 +346,11 @@ No adjustment needed within
 Keine Einstellung nötig bei
 Pas de réglage nécessaire entre
 
-2 階以內是讀數本身的浮動，不需要調整。
-Up to 2 steps is normal scatter in the readings. No adjustment needed.
-2ステップ以内は読み値のばらつきなので、調整は不要です。
-Bis zu 2 Stufen sind normale Streuung der Messwerte und müssen nicht korrigiert werden.
-Jusqu’à 2 pas, c’est la dispersion normale des mesures. Aucun réglage nécessaire.
+手冊沒有給容許範圍。這裡自訂為被動 2 階以內、主動和基準差 10 以內（1 階是 16）。
+The manual gives no tolerance. This site uses its own: up to 2 steps for Passive AF, and up to 10 from the reference for Active AF (1 step is 16).
+マニュアルに許容範囲の記載はありません。当サイトでは、パッシブは2ステップ以内、アクティブは基準との差が10以内（1ステップは16）を独自の目安にしています。
+Das Handbuch nennt keine Toleranz. Diese Seite legt selbst fest: passiv bis 2 Stufen, aktiv bis 10 neben der Referenz (1 Stufe ist 16).
+Le manuel ne donne pas de tolérance. Ce site fixe la sienne : jusqu’à 2 pas en passif, et jusqu’à 10 d’écart avec la référence en actif (1 pas vaut 16).
 
 換算成光圈
 As an aperture
@@ -358,11 +358,11 @@ As an aperture
 In Blenden ausgedrückt
 Conversion en ouverture
 
-誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。
-Using a thin lens and a 0.03 mm circle of confusion, the error is expressed as the aperture needed for a sharp picture.
-薄肉レンズと0.03 mmの許容錯乱円を使い、ずれを「どこまで絞れば鮮明になるか」に換算します。
-Mit einer dünnen Linse und 0.03 mm Zerstreuungskreis wird der Fehler als die Blende angegeben, ab der das Bild scharf ist.
-Avec une lentille mince et un cercle de confusion de 0.03 mm, l’erreur est exprimée par l’ouverture nécessaire pour une image nette.
+手冊沒有這一項。誤差用薄透鏡和 0.03 mm 模糊圈，換成「要縮到多少光圈才清楚」。
+Not in the manual. Using a thin lens and a 0.03 mm circle of confusion, the error is expressed as the aperture needed for a sharp picture.
+マニュアルにはない項目です。薄肉レンズと0.03 mmの許容錯乱円を使い、ずれを「どこまで絞れば鮮明になるか」に換算します。
+Nicht im Handbuch enthalten. Mit einer dünnen Linse und 0.03 mm Zerstreuungskreis wird der Fehler als die Blende angegeben, ab der das Bild scharf ist.
+Absent du manuel. Avec une lentille mince et un cercle de confusion de 0.03 mm, l’erreur est exprimée par l’ouverture nécessaire pour une image nette.
 
 原廠基準值
 Factory reference values
@@ -418,17 +418,23 @@ Correction to the third Active AF point
 Berichtigung zum dritten Punkt des aktiven AF
 Correction du troisième point de l’AF actif
 
-手冊印的是 2.00&nbsp;m，應為 <strong>1.50&nbsp;m</strong>。用另外三個基準值反推，368 落在 <strong>1.501&nbsp;m</strong>。三台 G2 在 2.00&nbsp;m 實測的是 319 到 331，沒有一台接近 368。這是推算加實測，不是原廠更正。照 2.00&nbsp;m 去調，會把原本正常的主動 AF 調壞。
-The manual prints 2.00 m. It should be <strong>1.50 m</strong>. Working back from the other three reference values, 368 falls at <strong>1.501 m</strong>. Three G2 bodies measured at 2.00 m gave 319 to 331, none of them near 368. This rests on calculation and measurement; it is not a correction issued by the manufacturer. Adjusting at 2.00 m would spoil an Active AF that was working properly.
-マニュアルには2.00 mと印刷されていますが、正しくは<strong>1.50 m</strong>です。ほかの3つの基準値から逆算すると、368は<strong>1.501 m</strong>に当たります。3台のG2を2.00 mで実測した値は319から331で、368に近いものはありませんでした。これは計算と実測による判断で、メーカーの訂正ではありません。2.00 mで調整すると、正常だったアクティブAFを狂わせてしまいます。
-Im Handbuch steht 2.00 m, richtig ist <strong>1.50 m</strong>. Aus den drei anderen Referenzwerten zurückgerechnet liegt 368 bei <strong>1.501 m</strong>. Drei G2 ergaben bei 2.00 m Werte von 319 bis 331, keine kam in die Nähe von 368. Das beruht auf Rechnung und Messung, nicht auf einer Berichtigung des Herstellers. Wer bei 2.00 m einstellt, verstellt einen einwandfreien aktiven AF.
-Le manuel indique 2.00 m ; il faut lire <strong>1.50 m</strong>. En repartant des trois autres références, 368 correspond à <strong>1.501 m</strong>. Trois G2 mesurés à 2.00 m donnent de 319 à 331, aucun ne s’approche de 368. C’est le résultat d’un calcul et de mesures, pas une correction du fabricant. Régler à 2.00 m dérèglerait un AF actif qui fonctionnait bien.
+* 手冊印 2.00 m，原因見下方。
+* The manual prints 2.00 m; see below for the reason.
+* マニュアルの表記は2.00 mです。理由は下に記載しています。
+* Im Handbuch steht 2.00 m; Grund siehe unten.
+* Le manuel indique 2.00 m ; voir l’explication ci-dessous.
 
-<strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。舊版說 No.&nbsp;12、13 會牽動 0.50&nbsp;m 的讀數，也不對；每個項目只影響自己的距離。
-<strong>This page had the same error until 23 December 2026.</strong> If you changed No. 21 using the old version, put the original value back. The old version also said that No. 12 and 13 affect the 0.50 m reading. That was wrong: each item affects only its own distance.
-<strong>このページも2026年12月23日まで誤っていました。</strong>以前の版を見てNo. 21を変更した場合は、元の値に戻してください。以前の版にあった「No. 12と13が0.50 mの読み値に影響する」という説明も誤りです。各項目が影響するのは、その距離だけです。
-<strong>Auch diese Seite war bis zum 23. Dezember 2026 falsch.</strong> Wer No. 21 nach der alten Fassung geändert hat, sollte den ursprünglichen Wert zurückschreiben. Falsch war auch die Angabe, No. 12 und 13 würden den Messwert bei 0.50 m beeinflussen: Jeder Wert wirkt nur auf seine eigene Entfernung.
-<strong>Cette page contenait la même erreur jusqu’au 23 décembre 2026.</strong> Si vous avez modifié No. 21 avec l’ancienne version, remettez la valeur d’origine. L’ancienne version disait aussi que No. 12 et 13 influencent la valeur lue à 0.50 m. C’était faux : chaque réglage n’agit que sur sa propre distance.
+手冊各處都印 2.00&nbsp;m，這裡改用 <strong>1.50&nbsp;m</strong>。用另外三個基準值反推，368 落在 <strong>1.501&nbsp;m</strong>。三台 G2 在 2.00&nbsp;m 實測的是 319 到 331，沒有一台接近 368。這是推算加實測，不是原廠更正。
+The manual prints 2.00 m throughout; this site uses <strong>1.50 m</strong> instead. Working back from the other three reference values, 368 falls at <strong>1.501 m</strong>. Three G2 bodies measured at 2.00 m gave 319 to 331, none of them near 368. This rests on calculation and measurement; it is not a correction issued by the manufacturer.
+マニュアルではどの箇所も2.00 mと印刷されていますが、ここでは<strong>1.50 m</strong>を使います。ほかの3つの基準値から逆算すると、368は<strong>1.501 m</strong>に当たります。3台のG2を2.00 mで実測した値は319から331で、368に近いものはありませんでした。これは計算と実測による判断で、メーカーの訂正ではありません。
+Im Handbuch steht überall 2.00 m, hier gilt stattdessen <strong>1.50 m</strong>. Aus den drei anderen Referenzwerten zurückgerechnet liegt 368 bei <strong>1.501 m</strong>. Drei G2 ergaben bei 2.00 m Werte von 319 bis 331, keine kam in die Nähe von 368. Das beruht auf Rechnung und Messung, nicht auf einer Berichtigung des Herstellers.
+Le manuel indique partout 2.00 m ; ce site utilise <strong>1.50 m</strong>. En repartant des trois autres références, 368 correspond à <strong>1.501 m</strong>. Trois G2 mesurés à 2.00 m donnent de 319 à 331, aucun ne s’approche de 368. C’est le résultat d’un calcul et de mesures, pas une correction du fabricant.
+
+<strong>這一頁在 2026 年 12 月 23 日以前也印錯。</strong>如果你照舊版改過 No.&nbsp;21，請改回原本的值。舊版說 No.&nbsp;12、13 會牽動 0.50&nbsp;m 的讀數，也沒有根據；手冊裡每個項目各對應一個距離。
+<strong>This page had the same error until 23 December 2026.</strong> If you changed No. 21 using the old version, put the original value back. The old version also said that No. 12 and 13 affect the 0.50 m reading. There was no basis for that: in the manual, each item belongs to one distance.
+<strong>このページも2026年12月23日まで誤っていました。</strong>以前の版を見てNo. 21を変更した場合は、元の値に戻してください。以前の版にあった「No. 12と13が0.50 mの読み値に影響する」という説明にも根拠がありません。マニュアルでは、各項目がそれぞれ1つの距離に対応しています。
+<strong>Auch diese Seite war bis zum 23. Dezember 2026 falsch.</strong> Wer No. 21 nach der alten Fassung geändert hat, sollte den ursprünglichen Wert zurückschreiben. Auch für die Angabe, No. 12 und 13 würden den Messwert bei 0.50 m beeinflussen, gab es keinen Beleg: Im Handbuch gehört jeder Wert zu genau einer Entfernung.
+<strong>Cette page contenait la même erreur jusqu’au 23 décembre 2026.</strong> Si vous avez modifié No. 21 avec l’ancienne version, remettez la valeur d’origine. L’ancienne version disait aussi que No. 12 et 13 influencent la valeur lue à 0.50 m. Rien ne l’établit : dans le manuel, chaque réglage correspond à une seule distance.
 
 手冊公式
 Formulas from the manual
@@ -448,11 +454,11 @@ Passive: X = reading − reference. Active: X = reference − reading.
 Passiv: X = Messwert − Referenz. Aktiv: X = Referenz − Messwert.
 Passif : X = valeur lue − référence. Actif : X = référence − valeur lue.
 
-X 要在 −2033 和 2033 之間，否則得換 AF 模組。
-X must be between −2033 and 2033. Otherwise the AF module has to be replaced.
-Xは−2033から2033の範囲でなければなりません。外れる場合はAFモジュールの交換が必要です。
-X muss zwischen −2033 und 2033 liegen, sonst muss das AF-Modul getauscht werden.
-X doit être compris entre −2033 et 2033, sinon il faut remplacer le module AF.
+X 要在 −2033 和 2033 之間。被動 AF 超出這個範圍，得換 AF 模組。
+X must be between −2033 and 2033. If Passive AF is outside this range, the AF module has to be replaced.
+Xは−2033から2033の範囲でなければなりません。パッシブAFがこの範囲を外れる場合は、AFモジュールの交換が必要です。
+X muss zwischen −2033 und 2033 liegen. Liegt der passive AF außerhalb, muss das AF-Modul getauscht werden.
+X doit être compris entre −2033 et 2033. Si l’AF passif sort de cette plage, il faut remplacer le module AF.
 
 X 為正，Y = X；X 為負，Y = 4096 + X。
 If X is positive, Y = X. If X is negative, Y = 4096 + X.
@@ -640,11 +646,11 @@ Measure the shutter speed
 Verschlusszeit messen
 Mesurer la vitesse d’obturation
 
-只調高速端，其他檔位跟著走。
-Only the high-speed end is adjusted; the other speeds follow.
-調整するのは高速側だけで、ほかの速度もそれに従います。
-Eingestellt wird nur das kurze Ende, die übrigen Zeiten folgen.
-Seules les vitesses rapides sont réglées ; les autres suivent.
+只調高速端，也就是 1/4000 秒。
+Only the high-speed end is adjusted: 1/4000 s.
+調整するのは高速側、つまり1/4000秒だけです。
+Eingestellt wird nur das kurze Ende, also 1/4000 s.
+Seul le côté rapide est réglé, soit 1/4000 s.
 
 開始之前先抄下 02 的現有值，這是你的備份。
 Before you start, note the stored value at 02. It is your backup.
@@ -754,11 +760,11 @@ Writing requires an open back cover. Any film inside will be exposed.
 Zum Schreiben muss die Rückwand offen sein. Eingelegter Film wird belichtet.
 L’écriture se fait dos ouvert. Le film en place sera voilé.
 
-換過主 FPC 之後才需要做。
-Only needed after the main FPC has been replaced.
-メインFPCを交換したあとにだけ必要です。
-Nur nach einem Tausch der Haupt-FPC nötig.
-Nécessaire seulement après remplacement du FPC principal.
+換過主 FPC 之後要做。
+Required after the main FPC has been replaced.
+メインFPCを交換したあとに行います。
+Nach einem Tausch der Haupt-FPC durchführen.
+À faire après remplacement du FPC principal.
 
 可調穩壓電源、假電池
 Adjustable power supply, dummy battery
@@ -784,11 +790,11 @@ Power the camera at 6 V; take the reading at 4.1 V.
 Versorgung mit 6 V, abgelesen wird bei 4.1 V.
 Alimentez en 6 V ; relevez la valeur à 4.1 V.
 
-假電池的正負極接反可能燒壞相機。
-Reversing the polarity of the dummy battery can burn out the camera.
-ダミーバッテリーの極性を逆にすると、カメラが焼損するおそれがあります。
-Eine verpolte Dummy-Batterie kann die Kamera zerstören.
-Une pile factice branchée à l’envers peut griller l’appareil.
+假電池的正負極不要接反。
+Do not reverse the polarity of the dummy battery.
+ダミーバッテリーのプラスとマイナスを逆につながないでください。
+Die Dummy-Batterie nicht verpolen.
+N’inversez pas la polarité de la pile factice.
 
 有負載（No. 24）= 4.1 V 時的讀數 − 143。
 With load (No. 24) = reading at 4.1 V − 143.
@@ -1078,6 +1084,18 @@ Make sure there is no film inside. Set the Main Switch to “ON”.
 Sicherstellen, dass kein Film eingelegt ist. Hauptschalter auf „ON“.
 Assurez-vous qu’il n’y a pas de film. Mettez l’interrupteur principal sur « ON ».
 
+主開關撥到「ON」。
+Set the Main Switch to “ON”.
+メインスイッチを「ON」にします。
+Hauptschalter auf „ON“.
+Mettez l’interrupteur principal sur « ON ».
+
+打開背蓋後，裡面的底片會曝光。
+Opening the back cover exposes the film inside.
+裏ぶたを開けると、中のフィルムは感光します。
+Beim Öffnen der Rückwand wird der eingelegte Film belichtet.
+En ouvrant le dos, le film en place sera voilé.
+
 驅動模式
 Drive mode
 ドライブモード
@@ -1185,6 +1203,12 @@ This is Adjusting Mode III.
 これが調整モードIIIです。
 Das ist der Einstellmodus III.
 C’est le mode de réglage III.
+
+關過機或關上背蓋的話，要先重新進入調整模式。
+If the camera has been switched off or the back cover closed, enter the adjusting mode again first.
+電源を切ったり裏ぶたを閉じたりした場合は、先に調整モードに入り直してください。
+Wurde die Kamera ausgeschaltet oder die Rückwand geschlossen, zuerst wieder in den Einstellmodus gehen.
+Si l’appareil a été éteint ou le dos refermé, repassez d’abord en mode de réglage.
 
 A.B.C. 撥桿在「OFF」，主開關在「ON」。
 A.B.C. Lever at “OFF”, Main Switch at “ON”.
@@ -1576,6 +1600,12 @@ First check that the reading and stored value were copied correctly. If both are
 Zuerst prüfen, ob Messwert und gespeicherter Wert richtig notiert sind. Stimmen beide, ist laut Handbuch das AF-Modul zu tauschen.
 Vérifiez d’abord que la valeur lue et la valeur en mémoire sont bien recopiées. Si oui, le manuel demande de remplacer le module AF.
 
+確認讀數和現有值沒抄錯。
+Check that the reading and stored value were copied correctly.
+読み値と現在値の写し間違いがないか確認してください。
+Prüfen, ob Messwert und gespeicherter Wert richtig notiert sind.
+Vérifiez que la valeur lue et la valeur en mémoire sont bien recopiées.
+
 和今天稍早的讀數差了 {0} 階，多半是這次沒量好。
 This differs by {0} steps from today’s earlier reading. Most likely this measurement was off.
 今日の先の読み値と{0}ステップ違います。今回の測定がうまくいかなかった可能性が高いです。
@@ -1642,11 +1672,11 @@ Not sharp on the {0}mm even at f/22
 Mit dem {0}mm selbst bei f/22 nicht scharf
 Pas net avec le {0}mm, même à f/22
 
-和基準差 {0}，容許 10
-{0} from the reference; 10 is allowed
-基準との差 {0}、許容 10
-{0} neben der Referenz, erlaubt sind 10
-{0} d’écart avec la référence, 10 admis
+和基準差 {0}，10 以內不調整
+{0} from the reference; up to 10 is left as is
+基準との差 {0}、10以内は調整しない
+{0} neben der Referenz, bis 10 bleibt es so
+{0} d’écart avec la référence, inchangé jusqu’à 10
 
 和今天稍早的讀數差太多，只採用這次的
 Too far from today’s earlier readings; only this one is used
@@ -1714,23 +1744,23 @@ Valeur en mémoire manquante
 {0} {0:Wert|Werte} zu ändern
 {0} {0:valeur|valeurs} à modifier
 
-四個距離都在容許範圍內
-All four distances are within tolerance
-4つの距離はすべて許容範囲内です
-Alle vier Entfernungen liegen in der Toleranz
-Les quatre distances sont dans la tolérance
+四個距離都不需要調整
+None of the four distances needs adjusting
+4つの距離はすべて調整不要です
+Alle vier Entfernungen brauchen keine Korrektur
+Aucune des quatre distances n’est à régler
 
-已量的距離都在容許範圍內
-The measured distances are within tolerance
-測定した距離は許容範囲内です
-Die gemessenen Entfernungen liegen in der Toleranz
-Les distances mesurées sont dans la tolérance
+已量的距離都不需要調整
+None of the measured distances needs adjusting
+測定した距離は調整不要です
+Die gemessenen Entfernungen brauchen keine Korrektur
+Aucune des distances mesurées n’est à régler
 
-現有值在調整模式 III 的 No. {0}。只有確定從沒調過的相機才是 00。
-The stored value is at No. {0} in Adjusting Mode III. Only a camera that has definitely never been adjusted has 00 there.
-現在値は調整モードIIIのNo. {0}にあります。00なのは、一度も調整されていないことが確かなカメラだけです。
-Der gespeicherte Wert steht im Einstellmodus III unter No. {0}. Nur bei einer Kamera, die sicher nie eingestellt wurde, steht dort 00.
-La valeur en mémoire se trouve à No. {0} en mode de réglage III. Seul un appareil qui n’a, de façon certaine, jamais été réglé y affiche 00.
+現有值在調整模式 III 的 No. {0}，要從相機上抄，不要直接當成 00。
+The stored value is at No. {0} in Adjusting Mode III. Copy it from the camera; do not assume 00.
+現在値は調整モードIIIのNo. {0}にあります。00と決めつけず、カメラの表示を写してください。
+Der gespeicherte Wert steht im Einstellmodus III unter No. {0}. An der Kamera ablesen, nicht einfach 00 annehmen.
+La valeur en mémoire se trouve à No. {0} en mode de réglage III. Relevez-la sur l’appareil, ne supposez pas 00.
 
 這幾個距離一起往遠偏了約 {0} 階。這是整個零點在漂，不是某個距離壞掉。
 These distances have all shifted about {0} steps toward far. The whole zero point has drifted; no single distance is at fault.
@@ -1810,11 +1840,11 @@ The value just written becomes the stored value, and the readings are cleared. T
 Der eben geschriebene Wert gilt nun als gespeichert, die Messwerte werden gelöscht. Zur Kontrolle einen weiteren Durchgang messen; er wird mit diesem gemittelt.
 La valeur écrite devient la valeur en mémoire et les valeurs lues sont effacées. Pour vérifier, refaites une série ; elle sera moyennée avec celle-ci.
 
-第三點在 <strong>1.50 m</strong> 量，不是手冊印的 2.00 m（<a href="#fix150">原因</a>）。主動 AF 只負責先抓個大概，差 10 以內就不要動。
-Measure the third point at <strong>1.50 m</strong>, not at the 2.00 m printed in the manual (<a href="#fix150">why</a>). Active AF only finds the rough distance, so leave differences of up to 10 alone.
-3つ目の点は、マニュアルにある2.00 mではなく<strong>1.50 m</strong>で測ります（<a href="#fix150">理由</a>）。アクティブAFはおおよその距離を求めるだけなので、差が10以内なら変更しません。
-Den dritten Punkt bei <strong>1.50 m</strong> messen, nicht bei den im Handbuch gedruckten 2.00 m (<a href="#fix150">Grund</a>). Der aktive AF bestimmt nur die grobe Entfernung; Abweichungen bis 10 so lassen.
-Mesurez le troisième point à <strong>1.50 m</strong>, et non aux 2.00 m imprimés dans le manuel (<a href="#fix150">pourquoi</a>). L’AF actif ne donne qu’une distance approchée ; jusqu’à 10 d’écart, ne changez rien.
+第三點在 <strong>1.50 m</strong> 量，手冊印的是 2.00 m（<a href="#fix150">原因</a>）。
+Measure the third point at <strong>1.50 m</strong>; the manual prints 2.00 m (<a href="#fix150">why</a>).
+3つ目の点は<strong>1.50 m</strong>で測ります。マニュアルの表記は2.00 mです（<a href="#fix150">理由</a>）。
+Den dritten Punkt bei <strong>1.50 m</strong> messen; im Handbuch steht 2.00 m (<a href="#fix150">Grund</a>).
+Mesurez le troisième point à <strong>1.50 m</strong> ; le manuel indique 2.00 m (<a href="#fix150">pourquoi</a>).
 
 你用舊版寫過 No. 21，那個值是錯的，請改回原本的值。
 You wrote No. 21 using the old version. That value is wrong; put the original value back.
@@ -2302,11 +2332,11 @@ Outside the tolerance of {0}.
 Außerhalb der Toleranz von {0}.
 Hors de la tolérance de {0}.
 
-填入測試器顯示的時間。沒寫單位就當成 µs，寫 1/3968 也可以。
-Enter the time shown on the tester. Without a unit it is taken as µs; 1/3968 also works.
-テスターに表示された時間を入力します。単位がなければµsとみなします。1/3968の形でも入力できます。
-Vom Tester angezeigte Zeit eintragen. Ohne Einheit gilt µs; auch 1/3968 ist möglich.
-Saisissez le temps affiché par le testeur. Sans unité, il est compris en µs ; 1/3968 convient aussi.
+填入測試器顯示的時間，寫 1/3968 也可以。沒寫單位時，小於 10 算 ms，其他算 µs。
+Enter the time shown on the tester; 1/3968 also works. Without a unit, numbers below 10 are taken as ms, all others as µs.
+テスターに表示された時間を入力します。1/3968の形でも入力できます。単位がないときは、10未満はms、それ以外はµsとみなします。
+Vom Tester angezeigte Zeit eintragen; auch 1/3968 ist möglich. Ohne Einheit gelten Zahlen unter 10 als ms, alle anderen als µs.
+Saisissez le temps affiché par le testeur ; 1/3968 convient aussi. Sans unité, un nombre inférieur à 10 est compris en ms, les autres en µs.
 
 和 1/4000 秒差太多。
 Too far from 1/4000 s.
@@ -2530,6 +2560,12 @@ Mount the camera on the AE tester. Set the luminance to LV {0} and the K value t
 Kamera am AE-Tester ansetzen. Leuchtdichte LV {0}, K-Wert 1.3.
 Montez l’appareil sur le testeur AE. Réglez la luminance sur LV {0} et la constante K sur 1.3.
 
+手冊的順序是先把 LV 8 調好並存入，再量 LV 15。
+The manual’s order is to adjust and save LV 8 first, then measure LV 15.
+マニュアルの順序では、先にLV 8を調整して保存し、それからLV 15を測ります。
+Reihenfolge im Handbuch: zuerst LV 8 einstellen und speichern, dann LV 15 messen.
+Dans l’ordre du manuel : réglez et enregistrez d’abord LV 8, puis mesurez LV 15.
+
 按快門，抄下測試器顯示的曝光差（ΔEV）。
 Press the shutter release and note the exposure difference (ΔEV) shown on the tester.
 シャッターを切り、テスターに表示された露出差（ΔEV）を控えます。
@@ -2614,11 +2650,11 @@ Film speed
 Empfindlichkeit
 Sensibilité
 
-手冊的原則：LV 15 調基準，LV 8 調斜率。
-The manual’s principle: LV 15 sets the level, LV 8 sets the slope.
-マニュアルの考え方：LV 15で基準、LV 8で傾きを合わせます。
-Grundsatz im Handbuch: LV 15 stellt den Pegel ein, LV 8 die Steilheit.
-Principe du manuel : LV 15 règle le niveau, LV 8 règle la pente.
+手冊的原則：LV 15 調基準，LV 8 調斜率。先把 LV 8 調好並存入，再量 LV 15。
+The manual’s principle: LV 15 sets the level, LV 8 sets the slope. Adjust and save LV 8 first, then measure LV 15.
+マニュアルの考え方：LV 15で基準、LV 8で傾きを合わせます。先にLV 8を調整して保存し、それからLV 15を測ります。
+Grundsatz im Handbuch: LV 15 stellt den Pegel ein, LV 8 die Steilheit. Zuerst LV 8 einstellen und speichern, dann LV 15 messen.
+Principe du manuel : LV 15 règle le niveau, LV 8 règle la pente. Réglez et enregistrez d’abord LV 8, puis mesurez LV 15.
 
 手冊只寫往哪邊轉，沒有寫 1 階是幾 EV。填兩次，就能推算下一個值。
 The manual says only which way to turn, not how many EV one step is worth. With two rounds entered, the next value can be estimated.
@@ -2638,17 +2674,17 @@ Overexposed: lower the value (clockwise). Underexposed: raise it (counterclockwi
 Überbelichtet: Wert senken (im Uhrzeigersinn). Unterbelichtet: Wert erhöhen (gegen den Uhrzeigersinn).
 Surexposé : diminuez (sens horaire). Sous-exposé : augmentez (sens antihoraire).
 
-按快門，再量一次曝光差。
-Press the shutter release and measure the exposure difference again.
-シャッターを切り、もう一度露出差を測ります。
-Auslösen und die Belichtungsabweichung erneut messen.
-Déclenchez et mesurez à nouveau l’écart d’exposition.
+測試器亮度設成 LV {0}，按快門再量一次曝光差。
+Set the tester to LV {0}, press the shutter release and measure the exposure difference again.
+テスターの輝度をLV {0}にしてシャッターを切り、もう一度露出差を測ります。
+Tester auf LV {0} stellen, auslösen und die Belichtungsabweichung erneut messen.
+Réglez le testeur sur LV {0}, déclenchez et mesurez à nouveau l’écart d’exposition.
 
-接近 0 EV 就往下做，還差就重複上面幾步。
-When it is close to 0 EV, go on. Otherwise repeat the steps above.
-0 EVに近ければ次へ進み、まだ差があれば上の手順を繰り返します。
-Nahe 0 EV weitermachen, sonst die Schritte oben wiederholen.
-Si l’écart est proche de 0 EV, continuez ; sinon, répétez les étapes ci-dessus.
+接近 0 EV 就往下存入，還差就重複上面幾步。
+When it is close to 0 EV, go on to save. Otherwise repeat the steps above.
+0 EVに近ければ次に進んで保存し、まだ差があれば上の手順を繰り返します。
+Nahe 0 EV weiter zum Speichern, sonst die Schritte oben wiederholen.
+Si l’écart est proche de 0 EV, passez à l’enregistrement ; sinon, répétez les étapes ci-dessus.
 
 曝光差（ΔEV）
 Exposure difference (ΔEV)
