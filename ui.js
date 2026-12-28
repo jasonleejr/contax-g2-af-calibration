@@ -170,9 +170,9 @@
   }
 
   /* ---------- 共用步驟 ---------- */
-  function enter() {   // C-10：進入手動調整模式，停在模式 I
+  function enter(film) {   // C-10：進入手動調整模式，停在模式 I。film：裡面裝著底片（閃光燈量完要寫入時）
     return [
-      { group: T('進入調整模式'), name: T('開機'), t: T('確認裡面沒有底片。主開關撥到「ON」。'), spot: 'switch', main: 'AF  ', count: '00' },
+      { group: T('進入調整模式'), name: T('開機'), t: film ? T('主開關撥到「ON」。') : T('確認裡面沒有底片。主開關撥到「ON」。'), sub: film ? T('打開背蓋後，裡面的底片會曝光。') : '', spot: 'switch', main: 'AF  ', count: film ? '01' : '00' },
       { name: T('驅動模式'), t: T('驅動模式轉盤轉到 S、CL、CH 或自拍。'), sub: T('停在多重曝光會進不去。'), spot: 'drive', main: 'AF  ', count: '00' },
       { name: T('打開背蓋'), t: T('打開背蓋。'), spot: 'back', main: 'AF  ', count: '00' },
       { name: T('按 R 和快門'), t: T('按住機身左側下方的手動回捲鈕（R），2 秒內把快門按到底，按住 1 秒以上。'), sub: T('主 LCD 全亮後放開，計數器會閃 01。'), spot: ['rewind', 'shutter'], main: '8888', count: '01', blink: 'count' },
@@ -182,11 +182,17 @@
   function turnTo(no, main, sub, extra) { return Object.assign({ name: T('轉到 {0}', no), t: T('轉對焦轉盤，讓計數器顯示 {0}。', no), sub: sub, spot: 'dial', dir: 'ccw', main: main, count: no, blink: 'count' }, extra || {}); }
   function off() { return { name: T('關機'), t: T('關掉主開關，或關上背蓋。'), spot: 'all', main: 'AF  ', count: '00' }; }
   function four(v) { v = String(v === undefined || v === null || v === '' ? '--' : v).replace('−', '-'); return v !== '--' && v[0] === '-' ? '-' + ('   ' + v.slice(1)).slice(-3) : ('    ' + v).slice(-4); }   // 負號在最左邊那一位
-  /* C-11：改值並存入。cfg.mode 是 1 或 3；cfg.items 是要改的項目 { no, id, from, to, up }，沒有就用 cfg.demo 示範；cfg.after 是每改完一項要多做的步驟 */
+  /* C-11：改值並存入。cfg.mode 是 1 或 3；cfg.items 是要改的項目 { no, id, from, to, up }，沒有就用 cfg.demo 示範。
+     cfg.enter：前一段已經關機，要從進入調整模式開始；cfg.after(項目)：每改完一項要多做的步驟；cfg.each：每改完一項就存入一次 */
   function writeSteps(cfg) {
     var iii = cfg.mode === 3, label = iii ? 'No. ' : '', demo = !(cfg.items && cfg.items.length);
-    var out = [iii ? { name: T('調整模式 III'), t: T('A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。'), sub: T('這是調整模式 III。'), spot: 'abc', main: '----', count: '01', blink: 'count' }
-      : { name: T('調整模式 I'), t: T('A.B.C. 撥桿在「OFF」，主開關在「ON」。'), sub: T('這是調整模式 I。'), spot: 'abc', main: '----', count: '01', blink: 'count' }];
+    var again = T.sp + T('關過機或關上背蓋的話，要先重新進入調整模式。');
+    var out = cfg.enter ? enter(true) : [iii ? { name: T('調整模式 III'), t: T('A.B.C. 撥桿撥到「±1.0」，主開關在「ON」。'), sub: T('這是調整模式 III。') + again, spot: 'abc', main: '    ', count: '  ' }
+      : { name: T('調整模式 I'), t: T('A.B.C. 撥桿在「OFF」，主開關在「ON」。'), sub: T('這是調整模式 I。') + again, spot: 'abc', main: '----', count: '01', blink: 'count' }];
+    function store() {
+      out.push({ group: T('存入'), name: T('轉到 {0}', label + '00'), t: T('轉到 {0}。', label + '00'), sub: T('主 LCD 顯示 0000。'), spot: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
+      out.push({ name: T('按快門'), t: T('按快門鈕存入。'), sub: T('主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。'), spot: 'shutter', main: '----', count: '00', blink: 'count' });
+    }
     (demo ? [cfg.demo] : cfg.items).forEach(function (w) {
       var no = String(w.no), knows = w.from !== undefined, name = label + no, one = !w.any;   // any：示範時不指定項目
       out.push({ group: w.any ? T('要修改的項目') : demo ? name : name + '<span>' + (w.id ? '<i>' + w.id + T('，') + '</i>' : '') + (knows ? w.from + ' → ' + w.to : T('寫 {0}', w.to)) + '</span>', name: one ? T('轉到 {0}', name) : T('轉到該項目'),
@@ -195,10 +201,10 @@
       out.push({ name: demo ? T('修改數值') : T('改為 {0}', w.to), t: demo ? T('轉對焦轉盤，改成算出來的值。') : T('轉對焦轉盤，改成 {0}。', w.to), sub: w.hint ? w.hint : demo || w.up === undefined ? T('從正面看，順時針變小，逆時針變大。') : (w.up ? T('數值要變大：從正面看，逆時針。') : T('數值要變小：從正面看，順時針。')),
         spot: 'dial', dir: w.up ? 'ccw' : 'cw', main: four(w.to), count: no, blink: 'main' });
       out.push({ name: T('確認'), t: T('主開關撥回「ON」。'), sub: T('沒撥回就轉轉盤，剛改的值會跑掉。'), spot: 'switch', main: four(w.to), count: no, blink: 'count' });
-      if (cfg.after) out.push(Object.assign({ main: four(w.to), count: no, blink: 'count' }, cfg.after));
+      if (cfg.after) out.push(Object.assign({ main: four(w.to), count: no, blink: 'count' }, cfg.after(w)));
+      if (cfg.each) store();
     });
-    out.push({ group: T('存入'), name: T('轉到 {0}', label + '00'), t: T('轉到 {0}。', label + '00'), sub: T('主 LCD 顯示 0000。'), spot: 'dial', dir: 'cw', main: '0000', count: '00', blink: 'count' });
-    out.push({ name: T('按快門'), t: T('按快門鈕存入。'), sub: T('主 LCD 變成 ---- 才算存好。沒做這步就關機，剛才改的全部不算。'), spot: 'shutter', main: '----', count: '00', blink: 'count' });
+    if (!cfg.each) store();
     out.push(off());
     return out;
   }

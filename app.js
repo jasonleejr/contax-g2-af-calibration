@@ -107,7 +107,7 @@
     if (o.state === 'error') return '<p class="bad">' + T(o.error, esc(o.arg)) + '</p>';
     if (o.state === 'failed') return '<p class="bad">' + T('FFFF 代表相機沒量到。加強光線和圖表對比，再讀一次。') + '</p>';
     if (o.state === 'swapped') return '<p class="bad">' + T('這比較像 {0} m 的讀數。', o.other.id) + '</p><p>' + (state.sys === 'active' && o.no === 21 ? T('主動這一點要在 1.50 m 量。在 2.00 m 讀到 0140 上下是正常的。') : T('檢查是不是填錯格，或距離擺錯。')) + '</p>';
-    if (o.state === 'range') return '<p class="bad">' + T('超出可調範圍（±2033）。') + '</p><p>' + T('先確認讀數和現有值沒抄錯。都對的話，手冊的處置是更換 AF 模組。') + '</p>';
+    if (o.state === 'range') return '<p class="bad">' + T('超出可調範圍（±2033）。') + '</p><p>' + (state.sys === 'passive' ? T('先確認讀數和現有值沒抄錯。都對的話，手冊的處置是更換 AF 模組。') : T('確認讀數和現有值沒抄錯。')) + '</p>';
     if (o.state === 'recheck') return '<p class="bad">' + T(o.against === 'today' ? T.id('和今天稍早的讀數差了 {0} 階，多半是這次沒量好。') : T.id('和其他距離差了 {0} 階，多半是這次沒量好。'), Math.abs(Math.round(o.off))) + '</p><p>' + T('先不要寫。重擺距離再讀一次；數字還是一樣，就按「重讀過了」。') + '</p><button type="button" class="btn" data-confirm="' + o.no + '">' + T('重讀過了') + '</button>';
     if (o.followed) return '<p>' + T('沒有量，跟著其他距離一起移動 {0}。', step(o.change)) + '</p><p>' + change(o) + '</p>';
     if (o.state !== 'ok' && o.state !== 'write') return '';
@@ -119,7 +119,7 @@
       if (!v) extra.push(T('{0}mm 最近只到 {1} m，用不到這一點', lens.id, lens.near));
       else if (v.sharp) extra.push(T('{0} 全開也看不出來', lens.name));
       else extra.push(v.stop ? T('{0}mm 要縮到 f/{1} 才清楚', lens.id, v.stop) : T('{0}mm 縮到 f/22 也不清楚', lens.id));
-    } else extra.push(T('和基準差 {0}，容許 10', Math.abs(Math.round(o.gap * AF.STEP))));
+    } else extra.push(T('和基準差 {0}，10 以內不調整', Math.abs(Math.round(o.gap * AF.STEP))));
     if (o.dropped) extra.push(T('和今天稍早的讀數差太多，只採用這次的'));
     if (o.used > 1) extra.push(T('今天 {0} 次讀數平均', o.used));
     if (o.state === 'write' && o.known && o.used === 1 && o.manualNext !== o.next) extra.push(T('手冊取整數是 {0}', AF.hex8(o.manualNext)));
@@ -139,8 +139,8 @@
     if (ev.blocked.length) h = T('{0} 個距離需要確認', ev.blocked.length);
     else if (ev.needStored.length) h = T('缺少現有值');
     else if (n) h = T('需修改 {0} 項', n);
-    else h = ev.live.length === 4 ? T('四個距離都在容許範圍內') : T('已量的距離都在容許範圍內');
-    if (ev.needStored.length && !ev.blocked.length) p.push(T('現有值在調整模式 III 的 No. {0}。只有確定從沒調過的相機才是 00。', ev.needStored.map(function (o) { return o.no; }).join(T('、'))));
+    else h = ev.live.length === 4 ? T('四個距離都不需要調整') : T('已量的距離都不需要調整');
+    if (ev.needStored.length && !ev.blocked.length) p.push(T('現有值在調整模式 III 的 No. {0}，要從相機上抄，不要直接當成 00。', ev.needStored.map(function (o) { return o.no; }).join(T('、'))));
     if (ev.together) p.push(T(ev.shift > 0 ? T.id('這幾個距離一起往遠偏了約 {0} 階。這是整個零點在漂，不是某個距離壞掉。') : T.id('這幾個距離一起往近偏了約 {0} 階。這是整個零點在漂，不是某個距離壞掉。'), Math.abs(ev.shift).toFixed(0)));
     if (n && !ev.blocked.length && state.sys === 'passive') {
       var vs = ev.writes.map(function (o) { return AF.lensVerdict(o, lens); }).filter(Boolean);
@@ -177,7 +177,7 @@
 
   function drawNote() {
     var el = $('sys-note'), t = '';
-    if (state.sys === 'active') t = T('第三點在 <strong>1.50 m</strong> 量，不是手冊印的 2.00 m（<a href="#fix150">原因</a>）。主動 AF 只負責先抓個大概，差 10 以內就不要動。') +
+    if (state.sys === 'active') t = T('第三點在 <strong>1.50 m</strong> 量，手冊印的是 2.00 m（<a href="#fix150">原因</a>）。') +
       (state.fix21 ? ' <strong>' + T('你用舊版寫過 No. 21，那個值是錯的，請改回原本的值。') + '</strong>' : '');
     el.innerHTML = t; el.hidden = !t; keep(el);
   }

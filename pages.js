@@ -123,15 +123,15 @@
     read: function () {
       return UI.enter().concat([
         turnTo('02', '   3', T('主 LCD 是現有值，抄下來當備份。數字是十進位，左端有負號就是負數。'), { group: T('測量') }),
-        { name: T('快門轉盤'), t: T('快門轉盤轉到「4000」。'), spot: 'speed', main: '   3', count: '02', blink: 'count' },
         { name: T('裝上測試器'), t: T('背蓋開著，把相機裝上快門測試器。'), spot: 'back', main: '   3', count: '02', blink: 'count' },
+        { name: T('快門轉盤'), t: T('快門轉盤轉到「4000」。'), spot: 'speed', main: '   3', count: '02', blink: 'count' },
         { name: T('按快門'), t: T('按快門，抄下測試器顯示的時間。'), sub: T('停在 02 時快門會正常動作，不用離開調整模式。'), spot: 'shutter', main: '   3', count: '02', blink: 'count' }]);
     },
     update: function () {
       var o = AF.shutter(S.shutter.t, S.shutter.s), h = '', m = '', items = null;
       invalid('shutter.t', o.field === 'reading'); invalid('shutter.s', o.field === 'stored' || (o.state === 'range'));
       if (o.ev !== undefined) m = gauge(o.ev, 0.9, 0.6) + p(T(o.t > 244 ? T.id('{0} µs，比 {1} µs 慢 {2} µs。') : T.id('{0} µs，比 {1} µs 快 {2} µs。'), Math.round(o.t), 244, Math.abs(Math.round(o.t - 244))) + T.sp + (o.inRange ? T('在容許範圍內。') : '<span class="bad">' + T('超出容許範圍 {0}。', '161–370 µs') + '</span>'));
-      if (o.state === 'empty') h = '<p class="hint">' + T('填入測試器顯示的時間。沒寫單位就當成 µs，寫 1/3968 也可以。') + '</p>';
+      if (o.state === 'empty') h = '<p class="hint">' + T('填入測試器顯示的時間，寫 1/3968 也可以。沒寫單位時，小於 10 算 ms，其他算 µs。') + '</p>';
       else if (o.state === 'error') h = p(T(o.error), true);
       else if (o.state === 'far') h = p(T('和 1/4000 秒差太多。'), true) + p(T('確認快門轉盤在「4000」，單位也沒填錯。'));
       else if (o.state === 'ok') { m = gauge(o.ev, 0.9, 0.6) + p('<span class="good">' + T('已經在 244 µs，不用調') + '</span>'); h = '<h3>' + T('不需修改') + '</h3>' + btns('shutter'); }
@@ -141,7 +141,7 @@
         if (o.known) items = [{ no: '02', from: dec(o.stored), to: dec(o.next), up: o.change > 0 }];
       }
       $('shutter-msg').innerHTML = m; UI.keep($('shutter-msg')); verdict('shutter', h);
-      setWrite('shutter', { mode: 1, demo: { no: '02', hint: T('太慢就變小（順時針），太快就變大（逆時針）。') }, items: items, after: { name: T('再量一次'), t: T('按快門，再量一次時間。'), sub: T('接近 244 µs 就往下存入，還差就重複上面幾步。'), spot: 'shutter' } }, true);
+      setWrite('shutter', { mode: 1, demo: { no: '02', hint: T('太慢就變小（順時針），太快就變大（逆時針）。') }, items: items, after: function () { return { name: T('再量一次'), t: T('按快門，再量一次時間。'), sub: T('接近 244 µs 就往下存入，還差就重複上面幾步。'), spot: 'shutter' }; } }, true);
     },
     saved: function () { var o = AF.shutter(S.shutter.t, S.shutter.s); S.shutter = { t: '', s: dec(o.next) }; },
     clear: function () { S.shutter.t = ''; }
@@ -164,9 +164,9 @@
         { group: T('準備'), name: T('鏡頭'), t: ttl ? T('裝上 {0}，光圈轉到 {1}。', M.lens, '5.6') : T('裝上 {0}。', M.lens), spot: ttl ? 'aperture' : 'lens', main: 'AF  ', count: '00' },
         { name: T('快門轉盤'), t: T('快門轉盤轉到「AUTO」。'), spot: 'speed', main: 'AF  ', count: '00' },
         { name: 'ISO', t: T('底片感光度設成 ISO 100。'), spot: 'iso', main: ' 100', count: '00' }].concat(UI.enter());
-      M.items.forEach(function (it) {
+      M.items.forEach(function (it, i) {
         steps.push(turnTo(it[0], '   3', T('主 LCD 是現有值，抄下來當備份。數字是十進位。'), { group: 'LV ' + it[1] }));
-        steps.push({ name: T('測試器'), t: T('相機裝上 AE 測試器，亮度設成 LV {0}，K 值 1.3。', it[1]), spot: 'back', main: '   3', count: it[0], blink: 'count' });
+        steps.push({ name: T('測試器'), t: T('相機裝上 AE 測試器，亮度設成 LV {0}，K 值 1.3。', it[1]), sub: i ? T('手冊的順序是先把 LV 8 調好並存入，再量 LV 15。') : '', spot: 'back', main: '   3', count: it[0], blink: 'count' });
         steps.push({ name: T('按快門'), t: T('按快門，抄下測試器顯示的曝光差（ΔEV）。'), sub: T('停在這一項時快門會正常動作，不用離開調整模式。'), spot: 'shutter', main: '   3', count: it[0], blink: 'count' });
       });
       return steps;
@@ -189,11 +189,11 @@
         var r = document.querySelector('#meter [data-row="' + it[0] + '"]'); r.querySelector('.pt-out').innerHTML = res; r.querySelector('.pt-g').innerHTML = t; r.querySelectorAll('.pt-g > p').forEach(UI.keep);
       });
       var h = '<h3>' + T('測量條件') + '</h3><dl class="set"><div><dt>' + T('鏡頭') + '</dt><dd>' + M.lens + '</dd></div><div><dt>' + T('光圈') + '</dt><dd>f/' + M.f + '</dd></div><div><dt>' + T('快門') + '</dt><dd>AUTO</dd></div><div><dt>' + T('感光度') + '</dt><dd>ISO 100</dd></div><div><dt>' + T('容許範圍') + '</dt><dd>±0.5 EV</dd></div></dl>';
-      h += p(T('手冊的原則：LV 15 調基準，LV 8 調斜率。'));
+      h += p(T('手冊的原則：LV 15 調基準，LV 8 調斜率。先把 LV 8 調好並存入，再量 LV 15。'));
       if (first || guess) h += p(T('手冊只寫往哪邊轉，沒有寫 1 階是幾 EV。填兩次，就能推算下一個值。'));
       if (fine === 2) h += p(T('兩個亮度都在容許範圍內，不調也可以。'));
       verdict('meter', h + (any ? btns('meter', true) : ''));
-      setWrite('meter', { mode: 1, demo: { no: M.items[0][0], hint: T('過曝就變小（順時針），不足就變大（逆時針）。') }, items: items, after: { name: T('再量一次'), t: T('按快門，再量一次曝光差。'), sub: T('接近 0 EV 就往下做，還差就重複上面幾步。'), spot: 'shutter' } });
+      setWrite('meter', { mode: 1, each: true, demo: { no: M.items[0][0], hint: T('過曝就變小（順時針），不足就變大（逆時針）。') }, items: items, after: function (w) { return { name: T('再量一次'), t: T('測試器亮度設成 LV {0}，按快門再量一次曝光差。', M.items.filter(function (it) { return it[0] === w.no; })[0][1]), sub: T('接近 0 EV 就往下存入，還差就重複上面幾步。'), spot: 'shutter' }; } });
     },
     clear: function () { var f = fresh().meter; METER[S.meter.key].items.forEach(function (it) { S.meter[it[0]] = f[it[0]]; }); }
   };
@@ -225,7 +225,7 @@
         if (o.known) items = [{ no: '03', from: dec(o.stored), to: dec(o.next), up: o.change > 0 }];
       }
       $('flash-msg').innerHTML = m; UI.keep($('flash-msg')); verdict('flash', h);
-      setWrite('flash', { mode: 1, demo: { no: '03' }, items: items }, true);
+      setWrite('flash', { mode: 1, enter: true, demo: { no: '03' }, items: items }, true);
     },
     saved: function () { var o = AF.flash(S.flash.e, S.flash.s); S.flash = { e: '', s: dec(o.next) }; },
     clear: function () { S.flash.e = ''; }
@@ -239,7 +239,7 @@
     },
     read: function () {
       return [{ group: T('電源'), name: T('接上電源'), t: T('假電池放進電池室，穩壓電源設成 6 V。'), sub: T('正負極不要接反。'), spot: 'all', main: 'AF  ', count: '00' }].concat(UI.enter(), [
-        turnTo('14', ' 143', T('數字是十進位。'), { group: T('讀數') }),
+        turnTo('14', ' 209', T('數字是十進位。'), { group: T('讀數') }),
         { name: T('降到 4.1 V'), t: T('電源慢慢降到 4.1 V，抄下主 LCD 的讀數。'), spot: 'lcd', main: ' 143', count: '14', blink: 'count' },
         { name: T('調回 6 V'), t: T('電源調回 6 V。'), sub: T('寫入時要用 6 V。'), spot: 'all', main: ' 209', count: '14', blink: 'count' },
         { name: T('抄現有值'), t: T('A.B.C. 撥桿撥到「±1.0」，轉到 No. 23 和 24，抄下現有值。'), sub: T('只看不改：主開關留在 ON，不要按快門。'), spot: 'abc', main: '  00', count: '23', blink: 'count' }]);
